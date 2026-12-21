@@ -1,1 +1,8 @@
 
+{
+  "versionCode": 44,
+  "versionName": "3.14",
+  "apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/v3.14/MaradsaNour-3.14.apk",
+  "notes": "نظام تحديث داخل التطبيق: إشعار عند صدور نسخة جديدة والتحديث من داخل التطبيق.",
+  "mandatory": false
+}
