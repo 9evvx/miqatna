@@ -1,7 +1,7 @@
 {
-  "versionCode": 48,
-  "versionName": "3.18",
-  "apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/v3.18/MradssaNoor-3.18.apk",
-  "notes": "الآن في صفاقس حسب الولاية، وزر موقعي يعرف معتمديتك من معتمديات تونس الـ279 ويبدل المواقيت عليها، والموقع يبقى في هاتفك.",
+  "versionCode": 50,
+  "versionName": "3.20",
+  "apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/v3.20/MradssaNoor-3.20.apk",
+  "notes": "في الإعدادات تصفح البلايص بالترتيب: الولاية، وبعدها المعتمديات، وبعدها القرى، مع معتمديات تونس الـ279 الكل. ومواقيت كل قرية على مرجع ولايتها كيف الجوامع، وإصلاح البحث عن البلايص.",
   "mandatory": false
 }
