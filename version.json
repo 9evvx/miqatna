@@ -1,7 +1,7 @@
 {
-  "versionCode": 50,
-  "versionName": "3.20",
-  "apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/v3.20/MradssaNoor-3.20.2.apk",
-  "notes": "في الإعدادات تصفح البلايص بالترتيب: الولاية، وبعدها المعتمديات، وبعدها القرى، مع معتمديات تونس الـ279 الكل. ومواقيت كل قرية على مرجع ولايتها كيف الجوامع، وإصلاح البحث عن البلايص.",
+  "versionCode": 51,
+  "versionName": "3.21",
+  "apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/v3.21/Miqatna-3.21.apk",
+  "notes": "التطبيق ولّى اسمو ميقاتنا بلوجو جديد، وبنفس المواقيت والخصائص. إعداداتك وبلاصتك يبقاو كيف ما هما.",
   "mandatory": false
 }
