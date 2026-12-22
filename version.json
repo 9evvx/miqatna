@@ -1,7 +1,7 @@
 {
   "versionCode": 47,
   "versionName": "3.17",
-  "apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/v3.17/MradssaNoor-3.17.apk",
+  "apkUrl": ""apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/3.17/MradssaNoor-3.17.apk",",
   "notes": "مواقيت رسمية مطابقة للجوامع في الولايات الكل، والمرادسة على مرجع صفاقس/جامع التقى، وإضافة أولاد بوسمير والعجانقة وجيران المرادسة، وإصلاح الأذان المتأخر.",
   "mandatory": false
 }
