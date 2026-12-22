@@ -427,6 +427,23 @@ try{
   .cities{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; max-height:230px;
     overflow-y:auto; padding:2px; -webkit-overflow-scrolling:touch;}
   .cities .chip{text-align:center; font-size:12.5px;}
+  .crumb{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:4px 0 9px;
+    font-size:13px; font-weight:800;}
+  .crumb button{font-family:inherit; font-size:13px; font-weight:800; color:var(--accent2);
+    background:var(--surface2); border:1px solid var(--line2); border-radius:99px; padding:6px 13px;}
+  .crumb .sep{color:var(--dim); font-weight:400;}
+  .hier-list{display:flex; flex-direction:column; max-height:320px; overflow-y:auto;
+    border:1px solid var(--line2); border-radius:16px; background:var(--surface2);
+    -webkit-overflow-scrolling:touch;}
+  .hier-row{display:flex; align-items:center; gap:9px; width:100%; text-align:start;
+    font-family:inherit; background:transparent; border:0; border-bottom:1px solid var(--line2);
+    padding:13px 14px; font-size:14px; font-weight:700; color:var(--ink);}
+  .hier-row:last-child{border-bottom:0;}
+  .hier-row .grow{flex:1; min-width:0;}
+  .hier-row small{display:block; font-size:11px; color:var(--dim); font-weight:500; margin-top:2px;}
+  .hier-row .chev{color:var(--dim); font-size:16px; flex:0 0 auto;}
+  .hier-row.on{color:var(--accent2);}
+  .hier-row.sel{color:var(--accent2);}
   .opt-row{display:flex; align-items:center; gap:11px; width:100%; text-align:start;
     background:transparent; border:0; border-bottom:1px solid var(--line2);
     padding:13px 2px; font-size:14px; font-weight:700;}
@@ -802,10 +819,11 @@ try{
 <div class="backdrop" id="locBackdrop"></div>
 <div class="sheet" id="locSheet" role="dialog" aria-label="تحديد الموقع">
   <div class="grab"></div>
-  <h3 style="margin:4px 0 8px;font-size:18px">موقعي بالمعتمدية</h3>
+  <h3 style="margin:4px 0 8px;font-size:18px">موقعي بالضبط</h3>
   <p class="desc" style="line-height:1.9">كي تضغط الزر، يطلب التطبيق إذن الموقع من الهاتف مرة،
-  ويعرف معتمديتك في أي بلاصة في تونس، ويبدّل المواقيت عليها.
-  <b>موقعك يبقى في هاتفك</b>: حدود المعتمديات محفوظة داخل التطبيق،
+  ويعرف بلاصتك بالضبط كيف الخرائط — قريتك وإلا حيّك — مع معتمديتك وولايتك،
+  ويبدّل المواقيت عليها.
+  <b>موقعك يبقى في هاتفك</b>: أسماء البلايص وحدود المعتمديات محفوظة داخل التطبيق،
   وما يتبعث حتى شيء لأي خدمة خرائط ولا يتخزّن عند حد.</p>
   <p class="upd-status" id="locStatus"></p>
   <div class="upd-row">
@@ -826,7 +844,7 @@ try{
           <p id="gregDate">—</p>
         </div>
       </div>
-      <div style="display:flex;gap:7px;align-items:center;flex:0 0 auto"><button class="city-chip" id="locBtn" aria-label="تحديد موقعي بالمعتمدية" title="موقعي"></button><button class="city-chip" id="cityBtn" aria-label="تغيير المدينة"></button></div>
+      <div style="display:flex;gap:7px;align-items:center;flex:0 0 auto"><button class="city-chip" id="locBtn" aria-label="تحديد موقعي بالضبط" title="موقعي"></button><button class="city-chip" id="cityBtn" aria-label="تغيير المدينة"></button></div>
     </header>
 
     <section class="hero">
@@ -1086,6 +1104,25 @@ const CITIES = [
   {id:"nefta", n:"نفطة", g:"توزر", la:33.8733, lo:7.8783, el:50}
 ];
 
+/* مرجع مواقيت كل ولاية (مركز الولاية وارتفاعه): مواقيت كل قرية ومعتمدية
+   على مرجع ولايتها كيف الجوامع (Mawaqit)، مثلا المرادسة وجبنيانة وعقارب
+   الكل على مرجع صفاقس/جامع التقى. القبلة تبقى بإحداثيات البلاصة نفسها. */
+const GOV_REF = {
+  "تونس":{la:36.8065,lo:10.1815,el:10}, "أريانة":{la:36.8625,lo:10.1956,el:20},
+  "بن عروس":{la:36.7531,lo:10.2283,el:30}, "منوبة":{la:36.8081,lo:10.0972,el:50},
+  "بنزرت":{la:37.2744,lo:9.8739,el:10}, "نابل":{la:36.4513,lo:10.7357,el:10},
+  "زغوان":{la:36.4029,lo:10.1429,el:200}, "سوسة":{la:35.8256,lo:10.6084,el:10},
+  "المنستير":{la:35.7643,lo:10.8113,el:10}, "المهدية":{la:35.5047,lo:11.0622,el:10},
+  "القيروان":{la:35.6781,lo:10.0963,el:60}, "القصرين":{la:35.1676,lo:8.8365,el:665},
+  "سيدي بوزيد":{la:35.0382,lo:9.4849,el:310}, "سليانة":{la:36.0843,lo:9.3708,el:430},
+  "الكاف":{la:36.1742,lo:8.7049,el:750}, "جندوبة":{la:36.5011,lo:8.7802,el:140},
+  "باجة":{la:36.7256,lo:9.1817,el:240}, "صفاقس":{la:34.7406,lo:10.7603,el:20},
+  "قابس":{la:33.8815,lo:10.0982,el:10}, "مدنين":{la:33.3549,lo:10.5055,el:90},
+  "تطاوين":{la:32.9297,lo:10.4518,el:250}, "قفصة":{la:34.4250,lo:8.7842,el:300},
+  "توزر":{la:33.9197,lo:8.1335,el:40}, "قبلي":{la:33.7044,lo:8.9690,el:30}
+};
+const GOV_ORDER = ["صفاقس","تونس","أريانة","بن عروس","منوبة","بنزرت","نابل","زغوان","سوسة","المنستير","المهدية","القيروان","القصرين","سيدي بوزيد","سليانة","الكاف","جندوبة","باجة","قابس","مدنين","تطاوين","قفصة","توزر","قبلي"];
+
 const METHODS = {
   tunisia: {label:"تونس",                 fajr:18,   isha:18},
   mwl:     {label:"رابطة العالم الإسلامي", fajr:18,   isha:17},
@@ -1214,6 +1251,11 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
   }catch(e){}
   if(S.cityId !== "__loc" && !CITIES.some(c => c.id === S.cityId)) S.cityId = "maradsa";
   if(S.cityId === "__loc" && !S.custom) S.cityId = "maradsa";
+  /* ترحيل 3.20: البلاصة المحفوظة من 3.18/3.19 مواقيتها على مرجع ولايتها */
+  if(S.custom && GOV_REF[S.custom.g]){
+    const r = GOV_REF[S.custom.g];
+    S.custom.pla = r.la; S.custom.plo = r.lo; S.custom.el = r.el;
+  }
 })();
 /* الثيمات القديمة لم تعد موجودة: أي معرّف مجهول يرجع لملكي منتصف الليل بوضعه الداكن */
 if(["midnight","lavender","obsidian","burgundy","ocean","ivory"].indexOf(S.theme) < 0){ S.theme = "midnight"; S.appearance = "dark"; }
@@ -1225,6 +1267,14 @@ function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch
 function city(){
   if(S.cityId === "__loc" && S.custom) return S.custom;
   return CITIES.find(c => c.id === S.cityId) || CITIES[0];
+}
+/* الواجهة الرئيسية تظهر اسم البلاصة بالضبط كيف ما لقاها الـGPS، قرية وإلا
+   معتمدية («المرادسة — معتمدية جبنيانة · صفاقس»). الإخفاء والتصفح الهرمي
+   في الإعدادات برك، وين البحث عن البلاصة. */
+function placeContext(c){
+  if(!c) return "";
+  if(c.delegName && c.delegName !== c.n) return c.n + " — معتمدية " + c.delegName + " · " + c.g;
+  return c.g && c.g !== c.n ? c.n + " · " + c.g : c.n;
 }
 
 /* ---------- حساب فلكي ---------- */
@@ -1257,15 +1307,18 @@ function sunPos(jd){
 
 function prayerTimes(y, m, d, city, method, asrFactor){
   const tz = TN_OFFSET_MIN/60;         /* UTC+1 ثابت */
-  /* pla/plo إن وجدت هي مرجع المواقيت (المرادسة على مرجع صفاقس)، وإلا إحداثيات المدينة */
-  const lat = city.pla != null ? city.pla : city.la;
-  const lng = city.plo != null ? city.plo : city.lo;
+  /* المواقيت على مرجع الولاية (مركزها وارتفاعها) كيف الجوامع: pla/plo إن
+     وجدت، وإلا مرجع ولاية البلاصة، وإلا إحداثيات البلاصة نفسها */
+  const ref = GOV_REF[city.g];
+  const lat = city.pla != null ? city.pla : (ref ? ref.la : city.la);
+  const lng = city.plo != null ? city.plo : (ref ? ref.lo : city.lo);
+  const elev = city.pla != null ? (city.el || 0) : (ref ? ref.el : (city.el || 0));
   /* طريقة «تونس» هي التقويم الرسمي اللي تتبعو الجوامع: احتياط الظهر +7 دقائق
      بعد الزوال والمغرب +2 بعد الغروب، وانخفاض الأفق بالارتفاع
      (dip ≈ 0.0293×√الارتفاع) يقدّم الفجر/الشروق ويؤخّر المغرب/العشاء في الداخل.
      الطرق الأخرى تبقى حسابًا فلكيًا صافيًا بلا احتياط تونسي. */
   const official = !method || method === "tunisia" || !METHODS[method];
-  const dip = official ? 0.0293 * Math.sqrt(Math.max(0, city.el || 0)) : 0;
+  const dip = official ? 0.0293 * Math.sqrt(Math.max(0, elev)) : 0;
   const jd0 = julian(y, m, d) - lng/(15*24);
 
   const midDay = t => fixHour(12 - sunPos(jd0 + t).eqt);
@@ -1927,6 +1980,136 @@ const THEMES = [
   {id:"ivory",    label:"عاجي كلاسيكي",      mode:"light", a:"#f1e5cc", b:"#96702e", c:"#dec79a"}
 ];
 let playing = null, cityQuery = "";
+/* ---------- تصفح هرمي: ولاية ← معتمدية ← قرية ---------- */
+let HIER = null, hierLoading = false;
+let hierState = {gov:null, deleg:null};   /* فهارس في HIER */
+let hierBrowsing = false, searchDismissed = false;
+function cleanName(n){ return String(n).replace(/[\u200e\u200f\u202a-\u202e]/g, "").trim(); }
+function buildHier(delegs, places){
+  const byGov = {};
+  for(const d of delegs){
+    let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;
+    for(const ring of d.p) for(const pt of ring){
+      if(pt[0]<mnx)mnx=pt[0]; if(pt[0]>mxx)mxx=pt[0];
+      if(pt[1]<mny)mny=pt[1]; if(pt[1]>mxy)mxy=pt[1];
+    }
+    const dd = {n:cleanName(d.n), g:d.g, c:d.c, e:d.e||0, p:d.p, bb:[mnx,mny,mxx,mxy], places:[]};
+    (byGov[d.g] = byGov[d.g] || []).push(dd);
+  }
+  const all = [];
+  for(const g in byGov) for(const dd of byGov[g]) all.push(dd);
+  const assign = (name, la, lo, type) => {
+    let hit = null;
+    for(const dd of all){
+      const b = dd.bb;
+      if(lo<b[0]||lo>b[2]||la<b[1]||la>b[3]) continue;
+      for(const ring of dd.p){ if(inRing(lo, la, ring)){ hit = dd; break; } }
+      if(hit) break;
+    }
+    if(!hit){ /* أقرب معتمدية (تبسيط حدود/ساحل) */
+      let bd = 1e9;
+      for(const dd of all){
+        const dist = Math.hypot((dd.c[0]-la)*111, (dd.c[1]-lo)*92);
+        if(dist < bd){ bd = dist; hit = dd; }
+      }
+    }
+    if(hit && !hit.places.some(x => x.n === name))
+      hit.places.push({n:name, la:la, lo:lo, type:type});
+    return hit;
+  };
+  for(const x of places) assign(cleanName(x[0]), x[1], x[2], x[3]);
+  /* المرادسة وجيرانها المؤكدون عندنا (المرادسة موش في OSM) */
+  for(const c of CITIES.slice(0, 9)) assign(c.n, c.la, c.lo, 2);
+  const govs = GOV_ORDER.filter(g => byGov[g]).map(g => {
+    const ds = byGov[g].sort((a,b) => a.n.localeCompare(b.n, "ar"));
+    for(const dd of ds) dd.places.sort((a,b) => (a.type-b.type) || a.n.localeCompare(b.n, "ar"));
+    return {g:g, delegs:ds};
+  });
+  return govs;
+}
+function ensureHier(){
+  if(HIER || hierLoading) return;
+  hierLoading = true;
+  loadDelegations().then(([delegs, places]) => {
+    HIER = buildHier(delegs, places); hierLoading = false;
+    /* نحدّثو قائمة البلايص برك: إعادة بناء الإعدادات الكل تدمّر خانة
+       البحث وهي تتكتب فيها، فالكيبورد يتنحّى وحدو */
+    const hb = el("hierBox");
+    if(hb) hb.innerHTML = hierHTML();
+  }).catch(() => { hierLoading = false; });
+}
+function selectPlaceObj(o){
+  const r = GOV_REF[o.g] || {la:o.la, lo:o.lo, el:0};
+  S.custom = {id:"__loc", n:o.n, delegName:o.delegName || o.n, g:o.g,
+    la:o.la, lo:o.lo, pla:r.la, plo:r.lo, el:r.el, deleg:true};
+  S.cityId = "__loc";
+  cityQuery = ""; hierBrowsing = false; searchDismissed = false;
+  hierState = {gov:null, deleg:null};
+  commit(true);
+  toast("البلاصة: " + placeContext(S.custom));
+}
+function hierRow(attrs, title, sub, chev, on){
+  return `<button class="hier-row${on?" on":""}" ${attrs}><span class="grow">${title}` +
+    (sub ? `<small>${sub}</small>` : "") + `</span>` +
+    (chev ? `<span class="chev">‹</span>` : "") + `</button>`;
+}
+/* تطبيع للبحث: بلا تشكيل، الألفات كيف كيف، والفراغات الزايدة ما تهمّش،
+   باش «اولاد  بوسمير» تلقى «أولاد بوسمير» */
+function normSearch(s){
+  return String(s).replace(/[\u064b-\u0652\u0670\u0640]/g, "")
+    .replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/\s+/g, " ").trim();
+}
+function hierHTML(){
+  if(normSearch(cityQuery) && !searchDismissed){
+    if(!HIER){ ensureHier(); return `<p class="desc">نلوّجو في البلايص…</p>`; }
+    const q = normSearch(cityQuery), out = [];
+    HIER.forEach((gv, gi) => {
+      if(normSearch(gv.g).indexOf(q) >= 0)
+        out.push(hierRow(`data-hgov="${gi}"`, gv.g, "ولاية · " + gv.delegs.length + " معتمدية", true));
+      gv.delegs.forEach((dd, di) => {
+        if(normSearch(dd.n).indexOf(q) >= 0)
+          out.push(hierRow(`data-hdeleg="${gi},${di}"`, dd.n, "معتمدية · " + gv.g, true));
+        dd.places.forEach((pl, pi) => {
+          if(normSearch(pl.n).indexOf(q) >= 0 && out.length < 80)
+            out.push(hierRow(`data-hplace="${gi},${di},${pi}"`, pl.n, gv.g, false,
+              S.cityId==="__loc" && S.custom && S.custom.n===pl.n));
+        });
+      });
+    });
+    return `<div class="hier-list">` + (out.slice(0,80).join("") ||
+      `<p class="desc" style="margin:12px">ما لقينا حتى بلاصة بهذا الاسم.</p>`) + `</div>`;
+  }
+  if(!hierBrowsing)
+    return `<button class="big-btn plain" data-hopen="1" style="margin-top:2px">تصفّح الولايات والمعتمديات والقرى</button>`;
+  if(!HIER)
+    return `<p class="desc">نحضّرو في البلايص…</p>`;
+  const cur = city();
+  if(hierState.gov == null){
+    return `<p class="desc" style="margin:2px 0 8px">اختر الولاية، وبعدها المعتمدية، وبعدها قريتك:</p>
+    <div class="hier-list">` + HIER.map((gv, gi) =>
+      hierRow(`data-hgov="${gi}"`, gv.g, gv.delegs.length + " معتمدية", true, cur.g===gv.g)).join("") + `</div>`;
+  }
+  const gv = HIER[hierState.gov];
+  if(hierState.deleg == null){
+    return `<div class="crumb"><button data-hback="gov">الولايات</button><span class="sep">‹</span><span>${gv.g}</span></div>
+    <div class="hier-list">` +
+      hierRow(`data-hselgov="${hierState.gov}"`, gv.g + " (مركز الولاية)", "مواقيت الولاية", false) +
+      gv.delegs.map((dd, di) =>
+        hierRow(`data-hdeleg="${hierState.gov},${di}"`, dd.n,
+          dd.places.length ? dd.places.length + " بلاصة" : "", true,
+          cur.delegName===dd.n)).join("") + `</div>`;
+  }
+  const dd = gv.delegs[hierState.deleg];
+  return `<div class="crumb"><button data-hback="gov">الولايات</button><span class="sep">‹</span>
+    <button data-hback="deleg">${gv.g}</button><span class="sep">‹</span><span>${dd.n}</span></div>
+  <div class="hier-list">` +
+    hierRow(`data-hseldeleg="${hierState.gov},${hierState.deleg}"`, dd.n, gv.g, false, cur.n===dd.n) +
+    dd.places.filter(pl => pl.n !== dd.n).map(pl => {
+      const pi = dd.places.indexOf(pl);
+      return hierRow(`data-hplace="${hierState.gov},${hierState.deleg},${pi}"`, pl.n, gv.g, false, cur.n===pl.n);
+    }).join("") + `</div>`;
+}
 function chipRow(items){ return `<div class="chips">${items}</div>`; }
 function switchBlock(key, title, desc, on){
   return `<div class="set-block"><div class="switch-row">
@@ -1937,21 +2120,21 @@ function switchBlock(key, title, desc, on){
 function renderSettings(){
   const exactOk = bridge(a => a.canScheduleExact ? !!a.canScheduleExact() : true);
   const showWarn = S.adhan && exactOk === false;
-  const cities = CITIES.filter(c => !cityQuery || (c.list || c.n).indexOf(cityQuery) >= 0);
-  const customChip = (S.custom && (!cityQuery || (S.custom.n + " — " + S.custom.g).indexOf(cityQuery) >= 0))
-    ? `<button class="chip${S.cityId==="__loc"?" on":""}" data-city="__loc">${S.custom.n} — ${S.custom.g} · موقعي</button>` : "";
+  const favs = CITIES.slice(0, 9);
+  const customChip = (S.custom && S.cityId === "__loc")
+    ? `<button class="chip on" data-city="__loc">${placeContext(S.custom)} · موقعي</button>` : "";
   el("settingsBody").innerHTML = `
   <section class="set-group" id="grp-city">
     <h2>${icon("pin")} المدينة والحساب</h2>
     <div class="set-card">
       <div class="set-block">
-        <p class="cap">المدينة</p>
-        <p class="desc">اختر بلاصتك وإلا حدّد موقعك بالمعتمدية. مواقيت المرادسة على مرجع صفاقس الرسمي كيف جامع التقى والجيران.</p>
-        <button class="big-btn" id="locBtn2" style="margin-bottom:10px">${icon("pin")} حدّد موقعي بالمعتمدية</button>
-        <input class="search" id="citySearch" type="search" placeholder="ابحث عن مدينة…" value="${cityQuery}">
-        <div class="cities">${customChip}${cities.map(c =>
-          `<button class="chip${c.id===S.cityId?" on":""}" data-city="${c.id}">${c.list || c.n}</button>`).join("")
-          || `<p class="desc" style="margin:4px">ما لقينا حتى مدينة بهذا الاسم.</p>`}</div>
+        <p class="cap">البلاصة</p>
+        <p class="desc">اختر بلاصتك بالترتيب: الولاية، وبعدها المعتمدية، وبعدها قريتك، وإلا حدّد موقعك بالضبط. مواقيت كل قرية على مرجع ولايتها كيف الجوامع، مثلا المرادسة وجبنيانة وعقارب الكل على مواقيت صفاقس وجامع التقى.</p>
+        <button class="big-btn" id="locBtn2" style="margin-bottom:10px">${icon("pin")} حدّد موقعي بالضبط</button>
+        <div class="chips" style="margin-bottom:10px">${customChip}${favs.map(c =>
+          `<button class="chip${c.id===S.cityId?" on":""}" data-city="${c.id}">${c.n}</button>`).join("")}</div>
+        <input class="search" id="citySearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث عن قرية، معتمدية، ولاية…" value="${cityQuery.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">
+        <div id="hierBox">${hierHTML()}</div>
       </div>
       <div class="set-block">
         <p class="cap">طريقة الحساب</p><p class="desc">«تونس» هي المعتمدة محليًا.</p>
@@ -2095,10 +2278,8 @@ function renderSettings(){
       <img class="about-logo" src="logo-transparent.webp" alt="جامع المرادسة">
       <p class="about"><b>${APP_NAME}</b> — مواقيت الصلاة والأذان والأذكار والتسبيح لأهل المرادسة وكل تونس.
       هذي نسخة الويب من التطبيق، تنفع خاصة لجماعة iPhone. تُحسب المواقيت فلكيًا داخل الهاتف بتوقيت تونس (UTC+1) وبدون إنترنت بعد أول زيارة،
-      والموقع يُحسب داخل الهاتف ولا يُرسل لأي جهة،
-      وحدود معتمديات تونس الـ279 (تقسيم 2024): Map data © OpenStreetMap contributors ·
-      Map Tunisia by Alaa Taieb (ODbL)،
-      والأذكار من «حصن المسلم». قد تختلف المواقيت بدقيقة أو دقيقتين عن التقويم الرسمي،
+      والموقع يُحسب داخل الهاتف ولا يُرسل لأي جهة.
+      قد تختلف المواقيت بدقيقة أو دقيقتين عن التقويم الرسمي،
       فاجعل أذان الجامع هو المرجع عند الشك.</p>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
@@ -2111,17 +2292,29 @@ function renderSettings(){
         <button class="big-btn plain" id="webNotifBtn" style="margin-top:10px">${icon("bell")} فعّل الإشعارات</button>
         <p class="upd-status" id="updStatus"></p>
       </div>
-      <p class="about" style="margin-top:12px">powered by <b>Ahmed Yassine Mansour</b> · نسخة الويب 1.1</p>
+      <p class="about" style="margin-top:12px">powered by <b>Ahmed Yassine Mansour</b> · نسخة الويب 1.2</p>
+      <p style="margin-top:8px;font-size:10px;opacity:.5;text-align:center">© OpenStreetMap contributors · ODbL</p>
     </div></div>
   </section>`;
 
   const cs = el("citySearch");
   cs.addEventListener("input", () => {
-    cityQuery = cs.value.trim();
-    const pos = cs.selectionStart;
-    renderSettings();
-    const n = el("citySearch"); n.focus();
-    try{ n.setSelectionRange(pos, pos); }catch(e){}
+    /* ما نقصّوش الفراغات وما نعاودوش بناء الإعدادات: خانة البحث تبقى
+       هي نفسها، فالفراغ بين كلمتين يتكتب والكيبورد يقعد محلول.
+       نحدّثو قائمة النتائج برك. */
+    cityQuery = cs.value;
+    searchDismissed = false;
+    if(normSearch(cityQuery)){ ensureHier(); }
+    else { hierBrowsing = false; hierState = {gov:null, deleg:null}; }
+    const hb = el("hierBox");
+    if(hb) hb.innerHTML = hierHTML();
+  });
+  cs.addEventListener("focus", () => {
+    if(searchDismissed && normSearch(cityQuery)){
+      searchDismissed = false;
+      const hb = el("hierBox");
+      if(hb) hb.innerHTML = hierHTML();
+    }
   });
   const qs = el("quietStart"), qe = el("quietEnd");
   if(qs) qs.addEventListener("change", () => { if(qs.value){ S.quiet.start = qs.value; commit(true); } });
@@ -2149,7 +2342,7 @@ function commit(reschedule){
   dayCache = null;
   if(currentTab === "settings") renderSettings();
   refreshBells(); lastDayKey = ""; lastMinuteKey = ""; tick(); updateQibla();
-  el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>";
+  el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>"; el("cityBtn").title = placeContext(city());
   if(ramRenderedKey) renderRamadan(); else renderRamCompact(ramadanCalc(Date.now()), fastState(Date.now()));
   renderTabs();
   if(reschedule) scheduleIfNeeded(true); else sendWidget();
@@ -2288,7 +2481,7 @@ el("tabs").addEventListener("click", e => {
 document.querySelector("[data-ornament]").innerHTML = icon("star");
 el("monthBtn").innerHTML = icon("cal") + "جدول الشهر";
 el("shareBtn").innerHTML = icon("share") + "مشاركة المواقيت";
-el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>";
+el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>"; el("cityBtn").title = placeContext(city());
 el("cityBtn").addEventListener("click", () => {
   goTab("settings");
   const g = el("grp-city"); if(g) g.scrollIntoView({behavior:"smooth", block:"start"});
@@ -2296,17 +2489,45 @@ el("cityBtn").addEventListener("click", () => {
 
 /* ---------- الموقع بالمعتمدية (داخل الهاتف، بلا إرسال) ---------- */
 let delegLoading = null;
-function loadDelegations(){
-  if(window.DELEGATIONS) return Promise.resolve(window.DELEGATIONS);
-  if(delegLoading) return delegLoading;
-  delegLoading = new Promise((resolve, reject) => {
+function loadScriptOnce(src, globalName){
+  if(window[globalName]) return Promise.resolve(window[globalName]);
+  return new Promise((resolve, reject) => {
     const sc = document.createElement("script");
-    sc.src = "delegations.js";
-    sc.onload = () => window.DELEGATIONS ? resolve(window.DELEGATIONS) : reject(new Error("empty"));
-    sc.onerror = () => { delegLoading = null; reject(new Error("load")); };
+    sc.src = src;
+    sc.onload = () => window[globalName] ? resolve(window[globalName]) : reject(new Error("empty"));
+    sc.onerror = () => reject(new Error("load"));
     document.head.appendChild(sc);
   });
+}
+function loadDelegations(){
+  if(window.DELEGATIONS && window.LOCALITIES)
+    return Promise.resolve([window.DELEGATIONS, window.LOCALITIES]);
+  if(delegLoading) return delegLoading;
+  delegLoading = Promise.all([
+    loadScriptOnce("delegations.js", "DELEGATIONS"),
+    loadScriptOnce("localities.js", "LOCALITIES")
+  ]).catch(e => { delegLoading = null; throw e; });
   return delegLoading;
+}
+/* أقرب بلاصة (قرية/حي/مدينة) كيف الخرائط، داخل الهاتف فقط.
+   الأنواع: 0 مدينة، 1 بلدة، 2 قرية، 3 دوّار، 4 حي كبير، 5 حي.
+   نفضّلو البلاصة الأكبر إذا المسافة متقاربة، وما ندّعوش اسم بلاصة بعيدة:
+   إذا أقرب بلاصة أبعد من حدّها، نرجعو لاسم المعتمدية. */
+const LOC_RADIUS = [7, 6, 4.5, 3, 2.2, 1.8];   /* كم */
+const LOC_BONUS  = [1.4, 1.1, 0.6, 0.25, 0, 0];
+function findLocality(lat, lon, list){
+  let best = null, bestScore = 1e9, bestDist = 1e9;
+  const consider = (name, la, lo, type, extraBonus) => {
+    const dist = Math.hypot((la - lat) * 111, (lo - lon) * 92);
+    const score = dist - LOC_BONUS[type] - (extraBonus || 0);
+    if(score < bestScore){ bestScore = score; bestDist = dist; best = {n:name, type:type, dist:dist}; }
+  };
+  for(const x of list) consider(x[0], x[1], x[2], x[3], 0);
+  /* المرادسة وجيرانها: موش الكل في OSM، وإحداثياتهم مؤكدة عندنا،
+     فنعطيوهم أولوية باش ماتا يلقى «المرادسة» بالضبط موش أقرب قرية أخرى */
+  for(const c of CITIES.slice(0, 9)) consider(c.n, c.la, c.lo, 2, 1.2);
+  if(!best || bestDist > LOC_RADIUS[best.type]) return null;
+  return best;
 }
 function inRing(lon, lat, ring){
   let inside = false;
@@ -2332,22 +2553,23 @@ function locStatus(msg){ const e = el("locStatus"); if(e) e.textContent = msg ||
 function openLoc(){ el("locBackdrop").classList.add("show"); el("locSheet").classList.add("show"); locStatus(""); }
 function closeLoc(){ el("locBackdrop").classList.remove("show"); el("locSheet").classList.remove("show"); }
 function applyLocation(lat, lon){
-  loadDelegations().then(list => {
+  loadDelegations().then(([list, places]) => {
     const d = findDelegation(lat, lon, list);
     if(!d){ locStatus("يظهر موقعك خارج تونس، فما بدّلنا حتى شيء. اختر مدينتك يدويًا من القائمة."); return; }
-    const sfaxRef = d.g === "صفاقس";
-    S.custom = {id:"__loc", n:d.n, g:d.g, la:d.c[0], lo:d.c[1],
-      pla: sfaxRef ? 34.7406 : d.c[0], plo: sfaxRef ? 10.7603 : d.c[1],
-      el: sfaxRef ? 20 : (d.e || 0), deleg:true};
+    const loc = findLocality(lat, lon, places);
+    const name = loc ? loc.n : d.n;
+    const r = GOV_REF[d.g] || {la:d.c[0], lo:d.c[1], el:d.e || 0};
+    S.custom = {id:"__loc", n:name, delegName:d.n, g:d.g, la:lat, lo:lon,
+      pla: r.la, plo: r.lo, el: r.el, deleg:true};
     S.cityId = "__loc";
     closeLoc(); commit(true);
-    toast("موقعك: معتمدية " + d.n + "، ولاية " + d.g);
+    toast("موقعك: " + placeContext(S.custom).replace(" — ", "، "));
     goTab("home");
-  }).catch(() => locStatus("ما نجّمناش نقراو بيانات المعتمديات. عاود جرّب."));
+  }).catch(() => locStatus("ما نجّمناش نقراو بيانات البلايص. عاود جرّب."));
 }
 window.__locationEvent = function(json){
   let ev; try{ ev = JSON.parse(json); }catch(e){ return; }
-  if(ev.ok){ locStatus("لقينا موقعك، نثبّتو في المعتمدية…"); applyLocation(ev.lat, ev.lon); }
+  if(ev.ok){ locStatus("لقينا موقعك، نثبّتو في بلاصتك…"); applyLocation(ev.lat, ev.lon); }
   else if(ev.error === "denied") locStatus("ما عطيتش إذن الموقع، فما بدّلنا حتى شيء. تنجّم تختار مدينتك يدويًا، وإلا تسمح بالموقع من إعدادات الهاتف.");
   else if(ev.error === "off") locStatus("الموقع (GPS) مسكّر في الهاتف. شغّلو وعاود، وإلا اختر مدينتك يدويًا.");
   else locStatus("ما نجّمناش نلقاو موقعك توّا. قرّب من بلاصة مفتوحة وعاود، وإلا اختر مدينتك يدويًا.");
@@ -2455,6 +2677,23 @@ el("settingsBody").addEventListener("click", e => {
   }
   if(t.closest("#webInstallBtn")){ if(window.__webInstall) window.__webInstall(); return; }
   if(t.closest("#webNotifBtn")){ if(window.__webAskNotif) window.__webAskNotif(); return; }
+  const hb = t.closest("[data-hopen],[data-hgov],[data-hdeleg],[data-hplace],[data-hselgov],[data-hseldeleg],[data-hback]");
+  if(hb){
+    const hd = hb.dataset;
+    if(hd.hopen){ hierBrowsing = true; searchDismissed = false; ensureHier(); }
+    else if(hd.hback === "gov"){ hierState = {gov:null, deleg:null}; }
+    else if(hd.hback === "deleg"){ hierState.deleg = null; }
+    else if(hd.hgov != null){ hierState = {gov:+hd.hgov, deleg:null}; cityQuery = ""; hierBrowsing = true; searchDismissed = false; }
+    else if(hd.hdeleg){ const x = hd.hdeleg.split(","); hierState = {gov:+x[0], deleg:+x[1]}; cityQuery = ""; hierBrowsing = true; searchDismissed = false; }
+    else if(hd.hselgov != null){ const gv = HIER[+hd.hselgov]; const r = GOV_REF[gv.g];
+      selectPlaceObj({n:gv.g, delegName:gv.g, g:gv.g, la:r.la, lo:r.lo}); return; }
+    else if(hd.hseldeleg){ const x = hd.hseldeleg.split(","); const dd = HIER[+x[0]].delegs[+x[1]];
+      selectPlaceObj({n:dd.n, delegName:dd.n, g:dd.g, la:dd.c[0], lo:dd.c[1]}); return; }
+    else if(hd.hplace){ const x = hd.hplace.split(","); const dd = HIER[+x[0]].delegs[+x[1]];
+      const pl = dd.places[+x[2]];
+      selectPlaceObj({n:pl.n, delegName:dd.n, g:dd.g, la:pl.la, lo:pl.lo}); return; }
+    renderSettings(); return;
+  }
   const d = (t.closest("button") || {}).dataset || {};
   if(d.city){ S.cityId = d.city; commit(true); }
   else if(d.method){ S.method = d.method; commit(true); }
@@ -2471,10 +2710,26 @@ el("settingsBody").addEventListener("click", e => {
     S.theme = d.theme; if(th) S.appearance = th.mode;
     save(); applyTheme(); renderSettings(); }
 });
+/* نقرة في بلاصة فارغة تسكّر قائمة البلايص والكيبورد، بلا ما تعاود
+   بناء الإعدادات ولا تمسّ خانة البحث */
+document.addEventListener("click", e => {
+  const cs = el("citySearch"), hb = el("hierBox");
+  if(!cs || !hb) return;
+  if(e.target.closest && e.target.closest("#citySearch, #hierBox")) return;
+  const listOpen = hb.querySelector(".hier-list") || (normSearch(cityQuery) && !searchDismissed);
+  if(!listOpen) return;
+  searchDismissed = true;
+  hierBrowsing = false;
+  hierState = {gov:null, deleg:null};
+  hb.innerHTML = hierHTML();
+  if(document.activeElement === cs) cs.blur();
+});
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible"){
     tick(); scheduleIfNeeded(false);
-    if(currentTab === "settings") renderSettings();
+    /* ما نعاودوش البناء والبحث مفتوح، باش ما يهربش التركيز والكيبورد */
+    if(currentTab === "settings" && !(document.activeElement && document.activeElement.id === "citySearch"))
+      renderSettings();
   }
 });
 

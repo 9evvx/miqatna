@@ -8,7 +8,7 @@
    ============================================================ */
 (function(){
 "use strict";
-var WEB_VERSION = "1.1";
+var WEB_VERSION = "1.2";
 var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
             (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 var isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
@@ -28,6 +28,19 @@ window.toast = function(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3600);
 };
+
+/* ---------- ترحيل البلاصة المحفوظة: مواقيتها على مرجع ولايتها ----------
+   زائر النسخة القديمة عندو بلاصة محفوظة بمرجع معتمديتها؛ من توّا
+   مواقيت كل قرية على مرجع ولايتها كيف الجوامع. */
+try{
+  if(typeof S !== "undefined" && S.custom && typeof GOV_REF !== "undefined" && GOV_REF[S.custom.g]){
+    var _r = GOV_REF[S.custom.g];
+    if(S.custom.pla !== _r.la || S.custom.plo !== _r.lo || S.custom.el !== _r.el){
+      S.custom.pla = _r.la; S.custom.plo = _r.lo; S.custom.el = _r.el;
+      if(typeof save === "function") save();
+    }
+  }
+}catch(e){}
 
 /* ---------- الصوت: عنصر واحد، يُفتح بأول لمسة (قاعدة Safari) ---------- */
 var SHORT_MS = {tunisia:15200, makkah:17500, alafasy:20000,
@@ -240,7 +253,7 @@ document.addEventListener("visibilitychange", function(){
 
 /* ---------- أول زيارة: ورقة ترحيب بالموقع ----------
    الزائر الجديد ما يلزمش يلقى المرادسة وخلاص: نعرضولو يحدّد
-   معتمديتو وإلا يختار بلاصتو وحدو، ونتذكّروا اختيارو فما نعاودوش
+   بلاصتو بالضبط وإلا يختارها وحدو، ونتذكّروا اختيارو فما نعاودوش
    نزعجوه. اللي عندو بلاصة محفوظة يمشي لها طول. */
 var PLACE_KEY = "mradssa_web_place_v1";
 var welcomeOpen = false;
@@ -252,7 +265,8 @@ function markPlace(v){
 }
 /* اختيار يدوي من قائمة البلايص في أي وقت = اختيار محفوظ */
 document.addEventListener("click", function(e){
-  if(e.target && e.target.closest && e.target.closest("[data-city]"))
+  if(e.target && e.target.closest &&
+     e.target.closest("[data-city],[data-hplace],[data-hselgov],[data-hseldeleg]"))
     markPlace("manual");
 });
 function needsWelcome(){
@@ -281,8 +295,8 @@ function showWelcome(){
     '<div class="grab"></div>' +
     '<h3 style="margin:4px 0 8px;font-size:19px">مرحبًا بيك في المرادسة نور</h3>' +
     '<p class="desc" style="line-height:1.95">باش تكون المواقيت صحيحة وين ما كنت في تونس، ' +
-    'ينجّم التطبيق يعرف <b>معتمديتك</b> ويبدّل المواقيت عليها، موش ديما المرادسة. ' +
-    '<b>موقعك يبقى في هاتفك</b>: حدود المعتمديات محفوظة داخل التطبيق، ' +
+    'ينجّم التطبيق يعرف <b>بلاصتك بالضبط</b> — قريتك وإلا حيّك — مع معتمديتك وولايتك، ويبدّل المواقيت عليها، موش ديما المرادسة. ' +
+    '<b>موقعك يبقى في هاتفك</b>: أسماء البلايص وحدود المعتمديات محفوظة داخل التطبيق، ' +
     'وما يتبعث حتى شيء لأي جهة.</p>' +
     '<p class="upd-status" id="webWelcomeStatus" role="status"></p>' +
     '<button type="button" class="big-btn" id="webWelcomeLoc">حدّد موقعي</button>' +
@@ -330,24 +344,26 @@ function showWelcome(){
     setStatus(msg);
   }
   function applyWelcomeLocation(lat, lon){
-    loadDelegations().then(function(list){
+    loadDelegations().then(function(pair){
+      var list = pair[0], places = pair[1];
       var d = findDelegation(lat, lon, list);
       if(!d){
         failWelcome("يظهر موقعك خارج تونس، فما بدّلنا حتى شيء. اختر بلاصتك يدويًا من القائمة.", "outside");
         return;
       }
-      var sfaxRef = d.g === "صفاقس";
-      S.custom = {id:"__loc", n:d.n, g:d.g, la:d.c[0], lo:d.c[1],
-        pla: sfaxRef ? 34.7406 : d.c[0], plo: sfaxRef ? 10.7603 : d.c[1],
-        el: sfaxRef ? 20 : (d.e || 0), deleg:true};
+      var loc = (typeof findLocality === "function") ? findLocality(lat, lon, places) : null;
+      var name = loc ? loc.n : d.n;
+      var r = (typeof GOV_REF !== "undefined" && GOV_REF[d.g]) || {la:d.c[0], lo:d.c[1], el:d.e || 0};
+      S.custom = {id:"__loc", n:name, delegName:d.n, g:d.g, la:lat, lo:lon,
+        pla:r.la, plo:r.lo, el:r.el, deleg:true};
       S.cityId = "__loc";
       markPlace("location");
       closeWelcome();
       commit(true);
-      toast("موقعك: معتمدية " + d.n + "، ولاية " + d.g);
+      toast("موقعك: " + placeContext(S.custom).replace(" — ", "، "));
       try{ goTab("home"); }catch(e){}
     }).catch(function(){
-      failWelcome("ما نجّمناش نقراو بيانات المعتمديات. عاود جرّب، وإلا اختر بلاصتك يدويًا.", null);
+      failWelcome("ما نجّمناش نقراو بيانات البلايص. عاود جرّب، وإلا اختر بلاصتك يدويًا.", null);
     });
   }
   locBtn.addEventListener("click", function(){
@@ -359,7 +375,7 @@ function showWelcome(){
     setStatus("نطلبو إذن الموقع من المتصفح…");
     navigator.geolocation.getCurrentPosition(
       function(pos){
-        setStatus("لقينا موقعك، نثبّتو في المعتمدية…");
+        setStatus("لقينا موقعك، نثبّتو في بلاصتك…");
         applyWelcomeLocation(pos.coords.latitude, pos.coords.longitude);
       },
       function(err){

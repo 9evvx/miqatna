@@ -4,13 +4,13 @@
    - بقية الملفات: الذاكرة مع تحديث في الخلفية.
    كل إصدار جديد: بدّل رقم النسخة تحت، والذاكرات القديمة تتمسح وحدها. */
 "use strict";
-var VERSION = "mradssa-web-v2";
+var VERSION = "mradssa-web-v3";
 var SHELL = [
   "./", "index.html", "web.js", "manifest.webmanifest",
   "fontone.woff2", "mihrab.webp", "mosque.webp", "logo-transparent.webp",
   "icon-facebook.png", "icon-github.png",
   "icon-192.png", "apple-touch-icon.png",
-  "delegations.js"
+  "delegations.js", "localities.js"
 ];
 
 self.addEventListener("install", function(e){
