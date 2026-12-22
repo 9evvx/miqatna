@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f1429">
-<meta name="description" content="المرادسة نور — مواقيت الصلاة الرسمية في تونس، الأذان، الأذكار والتسبيح ورمضان. يخدم بلا إنترنت بعد أول زيارة.">
+<meta name="description" content="ميقاتنا — مواقيت الصلاة الرسمية في تونس، الأذان، الأذكار والتسبيح ورمضان. يخدم بلا إنترنت بعد أول زيارة.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="المرادسة نور">
+<meta name="apple-mobile-web-app-title" content="ميقاتنا">
 <meta name="format-detection" content="telephone=no">
-<title>المرادسة نور</title>
+<title>ميقاتنا</title>
 
 <script>
 /* تطبيق المظهر قبل أول رسم حتى لا تومض الشاشة */
@@ -585,9 +585,9 @@ try{
   }
 
   /* ============ الشعار الدائري: جامع المرادسة مرسومًا ============ */
-  .logo{ width:56px; height:54px; border-radius:0; border:none; box-shadow:none;
+  .logo{ width:54px; height:54px; border-radius:14px; border:none; box-shadow:none;
     object-fit:contain; }
-  .about-logo{ width:min(62%,220px); height:auto; object-fit:contain; border-radius:0;
+  .about-logo{ width:min(62%,220px); height:auto; object-fit:contain; border-radius:22px;
     margin:4px auto 16px; border:none; box-shadow:none; }
 
   /* ============ البطاقة الرئيسية: محراب الجامع في المنتصف ============ */
@@ -751,7 +751,7 @@ try{
     left:0; transform:translateX(-220%) skewX(-18deg); pointer-events:none;
     background:linear-gradient(90deg, transparent, rgba(246,223,164,.55), rgba(255,255,255,.65), transparent);
     animation:sSweep .85s .2s cubic-bezier(.4,0,.2,1) both; }
-  .splash-card img{ width:132px; height:132px; border-radius:50%; object-fit:cover;
+  .splash-card img{ width:132px; height:132px; border-radius:26px; object-fit:cover;
     border:2px solid var(--spec); box-shadow:0 14px 34px rgba(0,0,0,.3), 0 0 0 2px var(--accent);
     animation:sImg .8s cubic-bezier(.22,.9,.25,1) both; }
   .splash-card .s-cres{ width:30px; height:30px; margin:10px auto 0; color:var(--accent);
@@ -838,9 +838,9 @@ try{
   <main class="page on" id="page-home">
     <header>
       <div class="brand">
-        <img class="logo" src="logo-transparent.webp" alt="جامع المرادسة">
+        <img class="logo" src="logo-miqatna.webp" alt="ميقاتنا">
         <div>
-          <h1>المرادسة نور</h1>
+          <h1>ميقاتنا</h1>
           <p id="gregDate">—</p>
         </div>
       </div>
@@ -998,9 +998,9 @@ try{
 
 <div id="splash" aria-hidden="true"><div class="s-blur"></div>
   <div class="splash-card">
-    <img src="mosque.webp" alt="">
+    <img src="logo-miqatna.webp" alt="">
     <div class="s-cres" id="splashCres"></div>
-    <h1>المرادسة نور</h1><p>مواقيت الصلاة والأذان والأذكار</p>
+    <h1>ميقاتنا</h1><p>مواقيت الصلاة والأذان والأذكار</p>
   </div>
 </div>
 
@@ -1026,7 +1026,7 @@ try{
   <p class="upd-notes" id="updNotes"></p>
   <div class="upd-perm" id="updPerm">
     <p>حتى يثبّت التطبيق تحديثاته بنفسه، يحتاج إذنًا من الهاتف مرة واحدة:
-    في الشاشة الموالية فعّل «السماح بتثبيت التطبيقات» للمرادسة نور،
+    في الشاشة الموالية فعّل «السماح بتثبيت التطبيقات» لميقاتنا،
     ثم ارجع إلى هنا واضغط «حدّث توّا».</p>
     <button class="big-btn" id="updPermBtn">فتح إذن التثبيت</button>
   </div>
@@ -1043,11 +1043,11 @@ try{
 <script>
 "use strict";
 /* ==========================================================
-   المرادسة نور
+   ميقاتنا
    كل الحسابات بتوقيت تونس الرسمي: UTC+1 ثابت طول السنة (بدون توقيت صيفي)
    ========================================================== */
 const TN_OFFSET_MIN = 60;
-const APP_NAME = "المرادسة نور";
+const APP_NAME = "ميقاتنا";
 const FB_URL = "https://www.facebook.com/9evvvx";
 const GH_URL = "https://github.com/9evvx/mradssa-noor";
 
@@ -2275,8 +2275,8 @@ function renderSettings(){
   <section class="set-group">
     <h2>${icon("info")} حول التطبيق</h2>
     <div class="set-card"><div class="set-block">
-      <img class="about-logo" src="logo-transparent.webp" alt="جامع المرادسة">
-      <p class="about"><b>${APP_NAME}</b> — مواقيت الصلاة والأذان والأذكار والتسبيح لأهل المرادسة وكل تونس.
+      <img class="about-logo" src="logo-miqatna.webp" alt="ميقاتنا">
+      <p class="about"><b>${APP_NAME}</b> — مواقيت الصلاة والأذان والأذكار والتسبيح لأهل تونس الكل.
       هذي نسخة الويب من التطبيق، تنفع خاصة لجماعة iPhone. تُحسب المواقيت فلكيًا داخل الهاتف بتوقيت تونس (UTC+1) وبدون إنترنت بعد أول زيارة،
       والموقع يُحسب داخل الهاتف ولا يُرسل لأي جهة.
       قد تختلف المواقيت بدقيقة أو دقيقتين عن التقويم الرسمي،
@@ -2292,7 +2292,7 @@ function renderSettings(){
         <button class="big-btn plain" id="webNotifBtn" style="margin-top:10px">${icon("bell")} فعّل الإشعارات</button>
         <p class="upd-status" id="updStatus"></p>
       </div>
-      <p class="about" style="margin-top:12px">powered by <b>Ahmed Yassine Mansour</b> · نسخة الويب 1.2</p>
+      <p class="about" style="margin-top:12px">powered by <b>Ahmed Yassine Mansour</b> · نسخة الويب 1.3</p>
       <p style="margin-top:8px;font-size:10px;opacity:.5;text-align:center">© OpenStreetMap contributors · ODbL</p>
     </div></div>
   </section>`;

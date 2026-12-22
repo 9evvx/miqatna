@@ -1,5 +1,5 @@
 /* ============================================================
-   المرادسة نور — نسخة الويب (PWA)
+   ميقاتنا — نسخة الويب (PWA)
    طبقة المتصفح فوق نفس واجهة وحساب تطبيق أندرويد:
    أذان كامل كي تكون الصفحة محلولة، إشعارات وهي محلولة/في الخلفية،
    تثبيت على الشاشة الرئيسية، وخدمة بلا إنترنت بعد أول زيارة.
@@ -125,7 +125,7 @@ function playFile(file, label, stopAfterMs){
   try{
     if("mediaSession" in navigator){
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: label, artist: "المرادسة نور", album: "مواقيت الصلاة",
+        title: label, artist: "ميقاتنا", album: "مواقيت الصلاة",
         artwork: [{src:"icon-192.png", sizes:"192x192", type:"image/png"}]
       });
       navigator.mediaSession.setActionHandler("pause", function(){ window.__webStop(); });
@@ -197,7 +197,7 @@ window.__webTestNotif = function(){
     window.__webAskNotif();
     return;
   }
-  showNotif("المرادسة نور", "هذي تجربة إشعار. في وقت الصلاة يوصلك إشعار كيف هكا، والأذان الكامل يأذّن والتطبيق محلول.");
+  showNotif("ميقاتنا", "هذي تجربة إشعار. في وقت الصلاة يوصلك إشعار كيف هكا، والأذان الكامل يأذّن والتطبيق محلول.");
   toast("بعثنا إشعار تجربة.");
 };
 
@@ -213,7 +213,7 @@ function fireAlarm(al){
     showNotif("قريب وقت " + name, "باقي " + (al.preMin || "") + " دقائق على أذان " + name + " في " + al.city + ".");
     if(al.mode !== "silent") playFile("chime.m4a", "تذكير: قريب وقت " + name, 0);
   }else{
-    showNotif("حان وقت " + name, "أذان " + name + " في " + al.city + " — المرادسة نور");
+    showNotif("حان وقت " + name, "أذان " + name + " في " + al.city + " — ميقاتنا");
     if(al.mode === "full")
       playFile("adhan_" + al.voice + ".m4a", "أذان " + name + " — " + al.city, 0);
     else if(al.mode === "short")
@@ -290,10 +290,10 @@ function showWelcome(){
   sheet.id = "webWelcome";
   sheet.setAttribute("role", "dialog");
   sheet.setAttribute("aria-modal", "true");
-  sheet.setAttribute("aria-label", "مرحبًا بيك في المرادسة نور");
+  sheet.setAttribute("aria-label", "مرحبًا بيك في ميقاتنا");
   sheet.innerHTML =
     '<div class="grab"></div>' +
-    '<h3 style="margin:4px 0 8px;font-size:19px">مرحبًا بيك في المرادسة نور</h3>' +
+    '<h3 style="margin:4px 0 8px;font-size:19px">مرحبًا بيك في ميقاتنا</h3>' +
     '<p class="desc" style="line-height:1.95">باش تكون المواقيت صحيحة وين ما كنت في تونس، ' +
     'ينجّم التطبيق يعرف <b>بلاصتك بالضبط</b> — قريتك وإلا حيّك — مع معتمديتك وولايتك، ويبدّل المواقيت عليها، موش ديما المرادسة. ' +
     '<b>موقعك يبقى في هاتفك</b>: أسماء البلايص وحدود المعتمديات محفوظة داخل التطبيق، ' +
@@ -448,7 +448,7 @@ function maybeIosBanner(){
   var bar = document.createElement("div");
   bar.className = "web-install-bar";
   bar.innerHTML =
-    '<span>ثبّت «المرادسة نور» على شاشتك: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</span>' +
+    '<span>ثبّت «ميقاتنا» على شاشتك: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</span>' +
     '<button type="button" class="web-install-x" aria-label="إغلاق">✕</button>';
   bar.querySelector(".web-install-x").addEventListener("click", function(){
     bar.remove();

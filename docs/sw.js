@@ -1,13 +1,13 @@
-/* المرادسة نور — عامل الخدمة (نسخة الويب)
+/* ميقاتنا — عامل الخدمة (نسخة الويب)
    - الصفحة الرئيسية: الشبكة أولًا (تحديثات توصل بالخف)، والذاكرة عند غياب الإنترنت.
    - الصور/الخط/الصوت: الذاكرة أولًا (سرعة وتوفير بيانات).
    - بقية الملفات: الذاكرة مع تحديث في الخلفية.
    كل إصدار جديد: بدّل رقم النسخة تحت، والذاكرات القديمة تتمسح وحدها. */
 "use strict";
-var VERSION = "mradssa-web-v3";
+var VERSION = "miqatna-web-v4";
 var SHELL = [
   "./", "index.html", "web.js", "manifest.webmanifest",
-  "fontone.woff2", "mihrab.webp", "mosque.webp", "logo-transparent.webp",
+  "fontone.woff2", "mihrab.webp", "logo-miqatna.webp",
   "icon-facebook.png", "icon-github.png",
   "icon-192.png", "apple-touch-icon.png",
   "delegations.js", "localities.js"
