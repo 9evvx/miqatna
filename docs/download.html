@@ -96,11 +96,93 @@ footer .links a:hover{text-decoration:underline}
   .btn{width:100%;max-width:340px}
   .phone{width:min(238px,78vw)}
 }
+
+/* ===== v2: liquid glass + motion ===== */
+body{background:
+ radial-gradient(820px 520px at 85% -80px,rgba(29,122,110,.28),transparent 65%),
+ radial-gradient(760px 560px at 8% 34%,rgba(217,169,63,.10),transparent 65%),
+ radial-gradient(900px 620px at 90% 78%,rgba(29,122,110,.16),transparent 65%),
+ var(--bg);background-attachment:fixed}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none;opacity:.55}
+.orb-a{width:280px;height:280px;background:rgba(45,190,165,.5);top:-90px;inset-inline-start:-70px;animation:drift 11s ease-in-out infinite alternate}
+.orb-b{width:220px;height:220px;background:rgba(240,199,94,.42);bottom:-70px;inset-inline-end:-50px;animation:drift 13s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,34px) scale(1.14)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 6px rgba(217,169,63,.08),0 0 34px rgba(240,199,94,.22)}50%{box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 8px rgba(217,169,63,.13),0 0 58px rgba(240,199,94,.42)}}
+@keyframes shine{from{transform:translateX(160%) skewX(-18deg)}to{transform:translateX(-260%) skewX(-18deg)}}
+@keyframes goldFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>.logo{animation:rise .9s cubic-bezier(.2,.7,.2,1) both,floaty 6s ease-in-out 1s infinite,glowPulse 5s ease-in-out 1s infinite}
+.hero>h1{animation-delay:.10s;background:linear-gradient(100deg,#fff 20%,var(--gold2) 42%,#fff 60%,var(--gold2) 82%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s .10s cubic-bezier(.2,.7,.2,1) both,goldFlow 7s ease-in-out 1.2s infinite}
+.hero>.tagline{animation-delay:.20s}.hero>.lead{animation-delay:.30s}
+.hero>.cta{animation-delay:.42s}.hero>.badges{animation-delay:.54s}
+.btn{position:relative;overflow:hidden;isolation:isolate;
+ transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:42%;inset-inline-start:0;z-index:1;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+ transform:translateX(160%) skewX(-18deg);pointer-events:none}
+.btn:hover::after,.btn:focus-visible::after{animation:shine .85s ease}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-android{box-shadow:0 14px 34px rgba(217,169,63,.35),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(120,80,0,.35)}
+.btn-android:hover{box-shadow:0 20px 44px rgba(217,169,63,.5),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 6px rgba(120,80,0,.35)}
+.btn-web,.badge,.card,.panel,.privacy{
+ background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 46%,rgba(29,122,110,.10));
+ -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.05),0 16px 38px rgba(0,0,0,.34)}
+.btn-web:hover{border-color:rgba(240,199,94,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 44px rgba(0,0,0,.42),0 0 30px rgba(29,122,110,.35)}
+.card,.panel{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
+.card:hover,.panel:hover{transform:translateY(-5px);border-color:rgba(240,199,94,.45);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 24px 48px rgba(0,0,0,.45),0 0 34px rgba(217,169,63,.16)}
+.card .ic{display:inline-block;filter:drop-shadow(0 4px 10px rgba(240,199,94,.35));transition:transform .3s ease}
+.card:hover .ic{transform:translateY(-3px) scale(1.12)}
+.badge{transition:transform .25s ease,border-color .25s ease}
+.badge:hover{transform:translateY(-2px);border-color:rgba(240,199,94,.5)}
+h2::after{width:88px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+ background-size:200% 100%;animation:goldFlow 4.5s ease-in-out infinite;box-shadow:0 0 14px rgba(240,199,94,.45)}
+.phone{border:1px solid rgba(255,255,255,.24);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 26px 56px rgba(0,0,0,.62),0 0 36px rgba(29,122,110,.22);
+ transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;animation:floaty 7s ease-in-out infinite}
+.shots figure:nth-child(2) .phone{animation-delay:1.4s}
+.shots figure:nth-child(3) .phone{animation-delay:2.8s}
+.phone:hover{transform:translateY(-8px) rotate(-1.2deg) scale(1.025);animation-play-state:paused;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 34px 66px rgba(0,0,0,.66),0 0 48px rgba(240,199,94,.28)}
+.note{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+/* scroll reveal (only when JS is on; content stays visible without it) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+/* footer: golden line + ornament (app's second option) */
+footer{border-top:none}
+.gold-line{display:flex;align-items:center;gap:14px;max-width:460px;margin:6px auto 20px}
+.gold-line::before,.gold-line::after{content:"";flex:1;height:1px;
+ background:linear-gradient(90deg,transparent,var(--gold),var(--gold2));background-size:200% 100%;
+ animation:goldFlow 5s ease-in-out infinite;box-shadow:0 0 10px rgba(240,199,94,.5)}
+.gold-line::after{background:linear-gradient(90deg,var(--gold2),var(--gold),transparent);background-size:200% 100%}
+.gold-line .orn{width:11px;height:11px;flex:none;transform:rotate(45deg);border-radius:2px;
+ background:linear-gradient(135deg,var(--gold2),var(--gold));
+ box-shadow:0 0 0 4px rgba(217,169,63,.14),0 0 18px rgba(240,199,94,.75);
+ animation:ornPulse 3.2s ease-in-out infinite}
+@keyframes ornPulse{0%,100%{box-shadow:0 0 0 4px rgba(217,169,63,.12),0 0 12px rgba(240,199,94,.55)}50%{box-shadow:0 0 0 7px rgba(217,169,63,.20),0 0 26px rgba(240,199,94,.95)}}
+footer .powered{color:var(--ink);font-weight:700;letter-spacing:.6px;font-size:1rem}
+footer .osm{margin-top:6px;font-size:.72rem;color:var(--muted);opacity:.62;letter-spacing:.3px}
+footer .links a{transition:color .25s ease,text-shadow .25s ease}
+footer .links a:hover{text-decoration:none;color:#fff;text-shadow:0 0 16px rgba(240,199,94,.8)}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .js .reveal{opacity:1;transform:none}
+ .hero>h1{color:#fff}
+}
 </style>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__mqReveal)document.documentElement.classList.remove('js')},3500);</script>
 </head>
 <body>
 
 <header class="hero">
+  <span class="orb orb-a" aria-hidden="true"></span><span class="orb orb-b" aria-hidden="true"></span>
   <img class="logo" src="logo-miqatna.webp" alt="شعار تطبيق ميقاتنا">
   <h1>ميقاتنا</h1>
   <p class="tagline">مواقيت الصلاة والأذان في تونس</p>
@@ -191,8 +273,22 @@ footer .links a:hover{text-decoration:underline}
     <a href="https://www.facebook.com/9evvvx">فيسبوك</a>
     <a href="https://github.com/9evvx/miqatna">GitHub</a>
   </div>
-  <p>powered by Ahmed Yassine Mansour</p>
+  <div class="gold-line" aria-hidden="true"><span class="orn"></span></div>
+  <p class="powered">powered by Ahmed Yassine Mansour</p>
+  <p class="osm">© OpenStreetMap contributors · ODbL</p>
 </footer>
 
+<script>
+(function(){
+  window.__mqReveal=true;
+  var els=document.querySelectorAll('section h2,section .sub,.card,.shots figure,.panel,.privacy,.final h2,.final .sub,.final .cta,footer');
+  if(!('IntersectionObserver' in window)){return;}
+  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*70)+'ms';});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.10,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
