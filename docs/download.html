@@ -225,6 +225,16 @@ h2::after,.gold-line::before,.gold-line::after,.gold-line .orn{animation:none}
 .shots .phone{width:202px}
 .shot-cap{color:var(--gold2);font-weight:800;font-size:1rem}
 @media(max-width:560px){.shots{gap:16px}.shots .phone{width:min(158px,42vw)}.hero-shot{width:min(252px,72vw)}}
+
+/* ===== v6: powered by (mata choice 1 footer + 4 top) ===== */
+.powered-top{font-family:"Thmanyah Sans","Segoe UI",Tahoma,sans-serif;direction:ltr;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0 auto 26px;padding-inline-start:.34em}
+.powered-top b{color:var(--ink);font-weight:700}
+.hero{padding-top:44px}
+footer .powered-wrap{margin-top:22px}
+footer .powered-rule{width:56px;height:1px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+footer .powered-by{font-family:"Thmanyah Sans","Segoe UI",Tahoma,sans-serif;direction:ltr;font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);padding-inline-start:.42em}
+footer .powered{font-family:"Thmanyah Sans","Segoe UI",Tahoma,sans-serif;direction:ltr;margin-top:8px;color:var(--ink);font-weight:800;letter-spacing:.28em;text-transform:uppercase;font-size:.92rem;padding-inline-start:.28em}
+@media(max-width:560px){.powered-top{font-size:.58rem;letter-spacing:.24em;margin-bottom:20px}footer .powered{font-size:.8rem;letter-spacing:.2em}}
 </style>
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__mqReveal)document.documentElement.classList.remove('js')},3500);</script>
 </head>
@@ -232,6 +242,7 @@ h2::after,.gold-line::before,.gold-line::after,.gold-line .orn{animation:none}
 
 <header class="hero">
   <span class="orb orb-a" aria-hidden="true"></span><span class="orb orb-b" aria-hidden="true"></span>
+  <p class="powered-top">Powered by <b>Ahmed Yassine Mansour</b></p>
   <img class="logo" width="128" height="128" fetchpriority="high" src="logo-miqatna.webp" alt="شعار تطبيق ميقاتنا">
   <h1>ميقاتنا</h1>
   <p class="tagline">مواقيت الصلاة والأذان في تونس</p>
@@ -325,8 +336,11 @@ h2::after,.gold-line::before,.gold-line::after,.gold-line .orn{animation:none}
     <a href="https://www.facebook.com/9evvvx">فيسبوك</a>
     <a href="https://github.com/9evvx/miqatna">GitHub</a>
   </div>
-  <div class="gold-line" aria-hidden="true"><span class="orn"></span></div>
-  <p class="powered">powered by Ahmed Yassine Mansour</p>
+  <div class="powered-wrap">
+    <div class="powered-rule" aria-hidden="true"></div>
+    <p class="powered-by">Powered by</p>
+    <p class="powered">Ahmed Yassine Mansour</p>
+  </div>
   <p class="osm">© OpenStreetMap contributors · ODbL</p>
 </footer>
 
