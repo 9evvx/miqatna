@@ -184,19 +184,19 @@ try{
     background:
       radial-gradient(900px 470px at 50% -12%, var(--glow) 0%, transparent 62%),
       linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
-    background-attachment:fixed;
     font-family:"Fontone","Noto Naskh Arabic","Droid Arabic Naskh","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;
     padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + var(--navH) + 26px);
     transition:background .35s, color .35s;
   }
-  .wrap{max-width:540px; margin:0 auto;}
+  .wrap{max-width:540px; margin:0 auto; position:relative;}
   button{font-family:inherit; cursor:pointer; color:inherit;}
   svg.ic{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
   .num{font-variant-numeric:tabular-nums;}
   .page{display:none;}
-  .page.on{display:block; animation:fade .28s ease;}
-  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .zikr,.set-group,.page .card{content-visibility:auto; contain-intrinsic-size:auto 180px;}
+  .page.on{display:block; animation:fade .16s ease;}
+  @keyframes fade{from{opacity:.45;} to{opacity:1;}}
 
   /* ============ الترويسة ============ */
   header{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;}
@@ -978,7 +978,7 @@ try{
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.7</div>
+        <div class="credit-ver">نسخة الويب 1.8</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -1982,8 +1982,11 @@ function hijriOfMs(ms){
   const p = tnParts(ms + (S.hijriOffset||0)*86400000);
   return toHijri(p.y, p.m, p.d);
 }
+let ramCalcCache=null, ramCalcKey="";
 function ramadanCalc(now){
   now = now || Date.now();
+  const ck = tnDateKey(now) + "|" + (S.hijriOffset||0);
+  if(ramCalcCache && ck === ramCalcKey) return ramCalcCache;
   const today0 = tnDayStart(now), hj = hijriOfMs(today0 + 12*3600000);
   let start0 = null;
   if(hj.m === 9) start0 = today0 - (hj.d - 1)*86400000;
@@ -1993,8 +1996,10 @@ function ramadanCalc(now){
   }
   const sy = hijriOfMs(start0 + 12*3600000).y;
   const len = hijriOfMs(start0 + 29*86400000 + 12*3600000).m === 9 ? 30 : 29;
-  return {start0:start0, year:sy, len:len, inRam:hj.m === 9, day:hj.m === 9 ? hj.d : 0,
+  ramCalcKey = ck;
+  ramCalcCache = {start0:start0, year:sy, len:len, inRam:hj.m === 9, day:hj.m === 9 ? hj.d : 0,
           daysUntil:Math.round((start0 - today0)/86400000), today0:today0};
+  return ramCalcCache;
 }
 function ramadanActive(R){ return S.ramadan === "on" || (S.ramadan !== "off" && R.inRam); }
 function hms(ms){
@@ -2313,6 +2318,7 @@ function switchBlock(key, title, desc, on){
   </div></div>`;
 }
 function renderSettings(){
+  settingsDirty = false;
   const exactOk = bridge(a => a.canScheduleExact ? !!a.canScheduleExact() : true);
   const showWarn = S.adhan && exactOk === false;
   const favs = CITIES.slice(0, 9);
@@ -2498,9 +2504,9 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صارت مواقيت كل قرية على مرجع معتمديتها، فالقرية تتبع معتمديتها في الوقت
-        والولاية للتصنيف فقط، لتطابق المواقيت أوقات مساجد جهتك بدقة أكبر.
-        ويبقى رصد التحديثات سريعًا عند كل دخول إلى التطبيق، وبياناتك تبقى في هاتفك.</p>
+        <p class="desc">صار التنقّل بين أقسام التطبيق أسرع وأخفّ، حتى مع التنقّل المتكرّر بسرعة،
+        مع بقاء مواقيت كل قرية على مرجع معتمديتها وفق النموذج الرسمي.
+        ميقاتنا يعمل دون إنترنت، وبياناتك تبقى في هاتفك.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2515,7 +2521,7 @@ function renderSettings(){
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.7</div>
+        <div class="credit-ver">نسخة الويب 1.8</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
@@ -2568,7 +2574,7 @@ function stopPreview(){
 function commit(reschedule){
   save();
   dayCache = null;
-  if(currentTab === "settings") renderSettings();
+  if(currentTab === "settings") renderSettings(); else settingsDirty = true;
   refreshBells(); lastDayKey = ""; lastMinuteKey = ""; tick(); updateQibla();
   el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>"; el("cityBtn").title = placeContext(city());
   renderFriday();
@@ -2601,7 +2607,9 @@ const TABS = [
   {id:"settings", label:"الإعدادات", icon:"gear"}
 ];
 let currentTab = "home";
+let tabBtns = [], pillGeom = {};
 let azRendered = false, tsRendered = false;
+let settingsDirty = true, settingsWarn = null;
 const scrollAt = {};
 function goTab(id){
   if(id === currentTab) return;
@@ -2609,11 +2617,18 @@ function goTab(id){
   if(currentTab === "settings" && playing) stopPreview();
   currentTab = id;
   TABS.forEach(t => el("page-" + t.id).classList.toggle("on", t.id === id));
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
+  tabBtns.forEach(b => b.classList.toggle("on", b.dataset.tab === id));
   movePill(true);
   window.scrollTo(0, scrollAt[id] || 0);
-  if(id === "settings") renderSettings();   /* حالة إذن المنبّهات قد تكون تغيّرت */
-  if(id === "ramadan") renderRamadan();
+  if(id === "settings"){
+    const warn = S.adhan && bridge(a => a.canScheduleExact ? !!a.canScheduleExact() : true) === false;
+    if(settingsDirty || warn !== settingsWarn){ settingsWarn = warn; renderSettings(); }
+  }
+  if(id === "ramadan"){
+    const rk = [tnDateKey(), fastState(Date.now()).k, ramadanActive(ramadanCalc(Date.now())),
+      S.cityId, S.custom ? S.custom.n : "", S.method, S.asr, S.h12, S.ramadan, S.hijriOffset].join("|");
+    if(rk !== ramRenderedKey) renderRamadan();
+  }
   if(id === "azkar" && !azRendered){ azRendered = true; renderAzkar(); }
   if(id === "tasbih" && !tsRendered){ tsRendered = true; renderTasbih(); }
 }
@@ -2624,16 +2639,23 @@ function renderTabs(){
     TABS.forEach(t => el("page-" + t.id).classList.toggle("on", t.id === "home")); }
   el("tabs").innerHTML = '<span class="nav-pill" id="navPill"></span>' + list.map(t =>
     `<button data-tab="${t.id}" class="${t.id===currentTab?"on":""}">${icon(t.icon)}${t.label}</button>`).join("");
-  requestAnimationFrame(() => movePill(false));
+  tabBtns = Array.from(el("tabs").querySelectorAll("button[data-tab]"));
+  requestAnimationFrame(() => { measurePill(); movePill(false); });
+}
+function measurePill(){
+  pillGeom = {};
+  tabBtns.forEach(b => { pillGeom[b.dataset.tab] = {x:b.offsetLeft, w:b.offsetWidth}; });
 }
 /* مؤشّر زجاجي ينزلق بين الأيقونات ويتبع الصبع عند السحب */
 let pillX = 0, pillStretchTimer = null;
 function pillBtn(){ return document.querySelector('#tabs button[data-tab="' + currentTab + '"]'); }
 function movePill(animate){
-  const pill = el("navPill"), b = pillBtn();
-  if(!pill || !b) return;
-  const target = b.offsetLeft;
-  pill.style.width = b.offsetWidth + "px";
+  const pill = el("navPill");
+  if(!pill) return;
+  let g = pillGeom[currentTab];
+  if(!g){ const b = pillBtn(); if(!b) return; g = {x:b.offsetLeft, w:b.offsetWidth}; }
+  const target = g.x;
+  pill.style.width = g.w + "px";
   if(!animate){ pill.style.transition = "none"; }
   const dist = Math.abs(target - pillX);
   const stretch = animate && dist > 4 ? 1 + Math.min(.16, dist / 900) : 1;
@@ -2648,7 +2670,7 @@ function movePill(animate){
   }
 }
 renderTabs();
-window.addEventListener("resize", () => movePill(false));
+window.addEventListener("resize", () => { measurePill(); movePill(false); });
 let suppressTabClick = false;
 el("tabs").addEventListener("click", e => {
   if(suppressTabClick){ suppressTabClick = false; return; }
