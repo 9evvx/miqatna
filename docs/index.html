@@ -880,11 +880,7 @@ try{
 <div class="sheet" id="locSheet" role="dialog" aria-label="تحديد الموقع">
   <div class="grab"></div>
   <h3 style="margin:4px 0 8px;font-size:18px">موقعي بالضبط</h3>
-  <p class="desc" style="line-height:1.9">كي تضغط الزر، يطلب التطبيق إذن الموقع من الهاتف مرة،
-  ويعرف بلاصتك بالضبط كيف الخرائط — قريتك وإلا حيّك — مع معتمديتك وولايتك،
-  ويبدّل المواقيت عليها.
-  <b>موقعك يبقى في هاتفك</b>: أسماء البلايص وحدود المعتمديات محفوظة داخل التطبيق،
-  وما يتبعث حتى شيء لأي خدمة خرائط ولا يتخزّن عند حد.</p>
+  <p class="desc" style="line-height:1.9">اختر مكانك أو حدّده عبر الموقع للحصول على مواقيت منطقتك.</p>
   <p class="upd-status" id="locStatus"></p>
   <div class="upd-row">
     <button class="big-btn" id="locGo">حدّد موقعي</button>
@@ -980,11 +976,11 @@ try{
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.9</div>
+        <div class="credit-ver">نسخة الويب 1.10</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
-      <div style="margin-top:10px">المواقيت محسوبة على الهاتف بتوقيت تونس (UTC+1) · يخدم بلا إنترنت بعد أول زيارة، والموقع يبقى في هاتفك</div>
+      <div style="margin-top:10px">المواقيت محسوبة على الهاتف بتوقيت تونس (UTC+1) · يعمل دون إنترنت بعد أول زيارة</div>
     </footer>
   </main>
 
@@ -1057,7 +1053,7 @@ try{
   <!-- ================= الإعدادات ================= -->
   <main class="page" id="page-settings">
     <h2 class="page-title">الإعدادات</h2>
-    <p class="page-sub">نسخة الويب: كل شيء يُحفظ على هاتفك فقط، والموقع لا يخرج من هاتفك، ويخدم التطبيق بلا إنترنت بعد أول زيارة.</p>
+    <p class="page-sub">نسخة الويب: اضبط المكان والتنبيهات وبقية الخيارات.</p>
     <div id="settingsBody"></div>
   </main>
 </div>
@@ -1129,7 +1125,7 @@ const APP_NAME = "ميقاتنا";
 const FB_URL = "https://www.facebook.com/9evvvx";
 const GH_URL = "https://github.com/9evvx/miqatna";
 
-/* صفاقس هي الافتراضية عند أول فتح. la/lo إحداثيات البلاصة للقبلة،
+/* la/lo إحداثيات المكان للقبلة،
    وpla/plo/el مرجع معتمديتها للمواقيت إذا وُجد، خاطر القرية تتبع
    معتمديتها في الوقت، والولاية للتصنيف برك. el = الارتفاع بالمتر. */
 const CITIES = [
@@ -1314,7 +1310,7 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
       if(!("placeChosen" in p)) S.placeChosen = null;
     } else {
     /* النسخة القديمة: كانت تحفظ المدينة كرقم في القائمة. نرحّل طريقة الحساب
-       والمذهب والتاريخ الهجري ونظام الوقت والتذكير، والمدينة الافتراضية صفاقس. */
+       والمذهب والتاريخ الهجري ونظام الوقت والتذكير. */
     const old = localStorage.getItem("zaka_adhan_maradssa");
     if(old){
       const o = JSON.parse(old);
@@ -1328,8 +1324,7 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
     localStorage.setItem(STORE_KEY, JSON.stringify(S));
     }
   }catch(e){}
-  /* ترحيل الخصوصية 3.27: الافتراضي القديم يرجع لصفاقس العامة؛
-     اللي حدّد موقعو (__loc) يقعد على بلاصتو هو */
+  /* توافق الإعدادات المحفوظة من الإصدارات السابقة */
   if(S.placeChosen == null) S.placeChosen = !(S.cityId === "maradsa" || S.cityId === "sfax");
   if(S.cityId === "maradsa") S.cityId = "sfax";
   if(S.cityId !== "__loc" && !CITIES.some(c => c.id === S.cityId)) S.cityId = "sfax";
@@ -1350,10 +1345,7 @@ function city(){
   if(S.cityId === "__loc" && S.custom) return S.custom;
   return CITIES.find(c => c.id === S.cityId) || CITIES[0];
 }
-/* الواجهة الرئيسية تظهر اسم البلاصة بالضبط كيف ما لقاها الـGPS، قرية وإلا
-   معتمدية («قرية — معتمدية كذا · ولاية كذا»). الإخفاء والتصفح الهرمي
-   في الإعدادات برك، وين البحث عن البلاصة. */
-/* بلا تحديد موقع/اختيار: الوسم «موقعي بالضبط» والمواقيت على صفاقس داخليًا */
+/* اسم المكان المعروض في الواجهة الرئيسية */
 function displayPlace(){ return S.placeChosen ? city().n : "موقعي بالضبط"; }
 function refreshPlaceBtn(){
   const b = el("cityBtn"); if(!b) return;
@@ -2246,6 +2238,7 @@ function ensureHier(){
   loadDelegations().then(([delegs, places]) => {
     HIER = buildHier(delegs, places); hierLoading = false;
     refreshDelegRef(delegs);
+    const nb0 = el("nearbyBox"); if(nb0) nb0.innerHTML = nearbyHTML();
     /* نحدّثو قائمة البلايص برك: إعادة بناء الإعدادات الكل تدمّر خانة
        البحث وهي تتكتب فيها، فالكيبورد يتنحّى وحدو */
     const hb = el("hierBox");
@@ -2261,6 +2254,31 @@ function selectPlaceObj(o){
   hierState = {gov:null, deleg:null};
   commit(true);
   toast("البلاصة: " + placeContext(S.custom));
+}
+let nearbyCache = {key:"", html:""};
+function nearbyHTML(){
+  if(!S.placeChosen) return "";
+  const cur = city();
+  if(!cur || cur.la == null || cur.lo == null) return "";
+  if(!HIER){ ensureHier(); return `<p class="cap" style="margin-top:12px">أماكن قريبة</p><p class="desc">جارٍ تحميل الأماكن القريبة…</p>`; }
+  const key = cur.la.toFixed(4) + "," + cur.lo.toFixed(4) + "," + cur.n;
+  if(nearbyCache.key === key) return nearbyCache.html;
+  const seen = {}, all = [];
+  HIER.forEach((gv, gi) => gv.delegs.forEach((dd, di) => dd.places.forEach((pl, pi) => {
+    const dist = Math.hypot((pl.la - cur.la) * 111, (pl.lo - cur.lo) * 92);
+    if(dist < 0.35) return;
+    const id = pl.n + "|" + dd.n;
+    if(seen[id] != null){ if(all[seen[id]].dist <= dist) return; all[seen[id]] = {n:pl.n, dist:dist, gi:gi, di:di, pi:pi}; return; }
+    seen[id] = all.length;
+    all.push({n:pl.n, dist:dist, gi:gi, di:di, pi:pi});
+  })));
+  all.sort((a,b) => a.dist - b.dist);
+  let near = all.filter(x => x.dist <= 30).slice(0, 8);
+  if(near.length < 4) near = all.slice(0, 6);
+  const html = near.length ? `<p class="cap" style="margin-top:12px">أماكن قريبة</p><div class="chips" style="margin-bottom:10px">` +
+    near.map(x => `<button class="chip" data-nearby="${x.gi},${x.di},${x.pi}">${x.n} · ${x.dist < 1 ? x.dist.toFixed(1) : Math.round(x.dist)} كم</button>`).join("") + `</div>` : "";
+  nearbyCache = {key:key, html:html};
+  return html;
 }
 function hierRow(attrs, title, sub, chev, on){
   return `<button class="hier-row${on?" on":""}" ${attrs}><span class="grow">${title}` +
@@ -2343,11 +2361,12 @@ function renderSettings(){
     <h2>${icon("pin")} المدينة والحساب</h2>
     <div class="set-card">
       <div class="set-block">
-        <p class="cap">البلاصة</p>
-        <p class="desc">المواقيت افتراضيًا على صفاقس ويظهر «موقعي بالضبط» حتى تحدّد موقعك فتظهر بلاصتك أنت، أو اخترها يدويًا؛ ومواقيت كل قرية على مرجع معتمديتها.</p>
+        <p class="cap">المكان</p>
+        <p class="desc">اختر مكانك أو حدّده عبر الموقع للحصول على مواقيت منطقتك.</p>
         <button class="big-btn" id="locBtn2" style="margin-bottom:10px">${icon("pin")} حدّد موقعي بالضبط</button>
         <div class="chips" style="margin-bottom:10px">${customChip}${favs.map(c =>
           `<button class="chip${c.id===S.cityId?" on":""}" data-city="${c.id}">${c.n}</button>`).join("")}</div>
+        <div id="nearbyBox">${nearbyHTML()}</div>
         <input class="search" id="citySearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث عن قرية، معتمدية، ولاية…" value="${cityQuery.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">
         <div id="hierBox">${hierHTML()}</div>
       </div>
@@ -2512,15 +2531,14 @@ function renderSettings(){
       <img class="about-logo" src="logo-miqatna.webp" alt="ميقاتنا">
       <p class="about"><b>${APP_NAME}</b> — مواقيت الصلاة والأذان والأذكار والتسبيح لأهل تونس الكل.
       هذي نسخة الويب من التطبيق، تنفع خاصة لجماعة iPhone. تُحسب المواقيت فلكيًا داخل الهاتف بتوقيت تونس (UTC+1) وبدون إنترنت بعد أول زيارة،
-      والموقع يُحسب داخل الهاتف ولا يُرسل لأي جهة.
+      ويعمل دون إنترنت بعد أول زيارة.
       قد تختلف المواقيت بدقيقة أو دقيقتين عن التقويم الرسمي،
       فاجعل أذان الجامع هو المرجع عند الشك.</p>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صارت المواقيت افتراضيًا على صفاقس مع وسم «موقعي بالضبط» عند أول فتح،
-        فإذا حدّدت موقعك ظهرت بلاصتك أنت بمواقيت معتمديتها، وإذا لم تحدّده بقيت المواقيت على صفاقس حتى تختار بلاصتك.
-        ميقاتنا يعمل دون إنترنت، وبياناتك تبقى في هاتفك.</p>
+        <p class="desc">أضيفت اقتراحات للأماكن القريبة عند اختيار المكان، مع تحسينات في صياغة النصوص والاستقرار والخفة.
+        ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2535,7 +2553,7 @@ function renderSettings(){
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.9</div>
+        <div class="credit-ver">نسخة الويب 1.10</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
@@ -2952,6 +2970,10 @@ el("settingsBody").addEventListener("click", e => {
   }
   if(t.closest("#webInstallBtn")){ if(window.__webInstall) window.__webInstall(); return; }
   if(t.closest("#webNotifBtn")){ if(window.__webAskNotif) window.__webAskNotif(); return; }
+  const nb = t.closest("[data-nearby]");
+  if(nb && HIER){ const x = nb.dataset.nearby.split(","); const dd = HIER[+x[0]].delegs[+x[1]];
+    const pl = dd.places[+x[2]];
+    selectPlaceObj({n:pl.n, delegName:dd.n, g:dd.g, la:pl.la, lo:pl.lo, ref:dd.r?{la:dd.r[0],lo:dd.r[1],el:dd.r[2]}:{la:dd.c[0], lo:dd.c[1], el:dd.e||0}}); return; }
   const hb = t.closest("[data-hopen],[data-hgov],[data-hdeleg],[data-hplace],[data-hselgov],[data-hseldeleg],[data-hback]");
   if(hb){
     const hd = hb.dataset;

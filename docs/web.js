@@ -298,14 +298,11 @@ function showWelcome(){
   sheet.innerHTML =
     '<div class="grab"></div>' +
     '<h3 style="margin:4px 0 8px;font-size:19px">مرحبًا بيك في ميقاتنا</h3>' +
-    '<p class="desc" style="line-height:1.95">باش تكون المواقيت صحيحة وين ما كنت في تونس، ' +
-    'ينجّم التطبيق يعرف <b>بلاصتك بالضبط</b> — قريتك وإلا حيّك — مع معتمديتك وولايتك، ويبدّل المواقيت عليها، موش ديما صفاقس. ' +
-    '<b>موقعك يبقى في هاتفك</b>: أسماء البلايص وحدود المعتمديات محفوظة داخل التطبيق، ' +
-    'وما يتبعث حتى شيء لأي جهة.</p>' +
+    '<p class="desc" style="line-height:1.95">اختر مكانك أو حدّده عبر الموقع للحصول على مواقيت منطقتك.</p>' +
     '<p class="upd-status" id="webWelcomeStatus" role="status"></p>' +
     '<button type="button" class="big-btn" id="webWelcomeLoc">حدّد موقعي</button>' +
-    '<button type="button" class="big-btn plain" id="webWelcomeManual" style="margin-top:10px">نختار بلاصتي وحدي</button>' +
-    '<button type="button" class="web-welcome-skip" id="webWelcomeSkip">تخطّي — خلّي صفاقس</button>';
+    '<button type="button" class="big-btn plain" id="webWelcomeManual" style="margin-top:10px">اختيار المكان يدويًا</button>' +
+    '<button type="button" class="web-welcome-skip" id="webWelcomeSkip">تخطّي</button>';
   document.body.appendChild(back);
   document.body.appendChild(sheet);
   requestAnimationFrame(function(){
@@ -396,7 +393,7 @@ function showWelcome(){
   skipBtn.addEventListener("click", function(){
     markPlace("skip");
     closeWelcome();
-    toast("قعدت المواقيت على صفاقس. تنجّم تبدّل بلاصتك في أي وقت بزرار «موقعي» وإلا من الإعدادات.");
+    toast("يمكنك اختيار مكانك في أي وقت من الإعدادات.");
   });
   back.addEventListener("click", function(){
     markPlace("skip");
