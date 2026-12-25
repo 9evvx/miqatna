@@ -716,6 +716,34 @@ try{
   .inspire-ref b{ color:var(--accent2); }
   .share-mini{ display:flex; align-items:center; gap:6px; }
   .share-mini svg{ width:15px; height:15px; }
+  .friday-card{ display:none; padding:16px 17px 15px; }
+  .friday-card.show{ display:block; }
+  .friday-head{ display:flex; align-items:center; gap:9px; margin-bottom:6px; }
+  .friday-head h3{ margin:0; font-size:14.5px; font-weight:800; color:var(--accent2); flex:1; }
+  .friday-head svg{ width:20px; height:20px; color:var(--accent); }
+  .friday-sub{ font-size:12px; color:var(--dim); line-height:1.8; margin:0 0 12px; }
+  .friday-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .friday-cell{ background:var(--surface2); border:1px solid var(--line2); border-radius:16px; padding:12px 13px; }
+  .friday-cell .k{ display:block; font-size:11px; color:var(--dim); font-weight:800; }
+  .friday-cell .v{ display:block; font-size:19px; font-weight:800; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .friday-cell .s{ display:block; font-size:11px; color:var(--dim); margin-top:2px; line-height:1.6; }
+  .friday-actions{ display:flex; gap:10px; margin-top:12px; }
+  .friday-actions .big-btn{ flex:1; margin-top:0; }
+  .friday-bar{ height:8px; border-radius:99px; background:var(--track); overflow:hidden; margin-top:10px; }
+  .friday-bar i{ display:block; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg, var(--accent), var(--accent2)); transition:width .4s ease; }
+  .salawat-btn{ width:100%; margin-top:12px; border:1px solid var(--line); border-radius:16px;
+    background:var(--surface2); color:var(--ink); font-family:inherit; padding:13px 14px;
+    font-size:15px; font-weight:800; cursor:pointer; transition:transform .08s; }
+  .salawat-btn:active{ transform:scale(.985); }
+  .salawat-btn small{ display:block; font-size:11.5px; color:var(--dim); font-weight:700; margin-top:3px; }
+  .kahf-ayah{ font-size:19px; line-height:2.25; padding:12px 6px; border-bottom:1px solid var(--line2);
+    cursor:pointer; border-radius:12px; }
+  .kahf-ayah .no{ display:inline-grid; place-items:center; min-width:26px; height:26px; padding:0 4px;
+    border:1px solid var(--line); border-radius:99px; font-size:11px; font-weight:800;
+    color:var(--accent2); margin-inline-start:8px; vertical-align:middle; }
+  .kahf-ayah.read{ opacity:.55; }
+  .kahf-ayah.last{ background:var(--surface2); opacity:1; }
   .ram-compact{ display:none; padding:15px 17px; cursor:pointer; position:relative; overflow:hidden; }
   .ram-compact.show{ display:block; }
   .ram-compact .rc-in{ display:flex; align-items:center; gap:13px; }
@@ -903,6 +931,8 @@ try{
 
     <section class="card" id="timesCard"></section>
 
+    <section class="card friday-card" id="fridayCard"></section>
+
     <section class="card inspire" id="inspireCard"></section>
 
     <section class="card">
@@ -949,7 +979,7 @@ try{
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.4</div>
+        <div class="credit-ver">نسخة الويب 1.5</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -1051,6 +1081,17 @@ try{
   </div>
   <div id="mBody"></div>
   <button class="big-btn" id="mClose" style="margin-top:15px">تمّ</button>
+</div>
+
+<div class="backdrop" id="kahfBackdrop"></div>
+<div class="sheet" id="kahfSheet" role="dialog" aria-label="سورة الكهف">
+  <div class="grab"></div>
+  <div class="mnav"><span class="ttl">سورة الكهف</span><span id="kahfProgTxt" style="font-size:12px;font-weight:800;color:var(--dim)"></span></div>
+  <div class="friday-bar" style="margin:0 0 8px"><i id="kahfBar"></i></div>
+  <p class="friday-sub">اضغط على آخر آية وصلت إليها ليُحفظ تقدّمك، وتكمل من حيث توقّفت.</p>
+  <div id="kahfBody"></div>
+  <button class="big-btn" id="kahfDone" style="margin-top:14px">أتممت القراءة</button>
+  <button class="big-btn plain" id="kahfClose" style="margin-top:10px">إغلاق</button>
 </div>
 
 <div class="backdrop" id="updBackdrop"></div>
@@ -1186,7 +1227,7 @@ const PRAYERS = [
   {key:"isha",    name:"العشاء", icon:"isha"}
 ];
 const REAL_PRAYERS = ["fajr","dhuhr","asr","maghrib","isha"];
-const PRAYER_NAME = {fajr:"الفجر", sunrise:"الشروق", dhuhr:"الظهر", asr:"العصر", maghrib:"المغرب", isha:"العشاء"};
+const PRAYER_NAME = {fajr:"الفجر", sunrise:"الشروق", dhuhr:"الظهر", jumuah:"الجمعة", asr:"العصر", maghrib:"المغرب", isha:"العشاء"};
 
 const VOICES = [
   {id:"tunisia", label:"أذان تونس",                        sub:"الأذان المألوف في جوامع تونس"},
@@ -1255,7 +1296,8 @@ const DEFAULTS = {
   per:{fajr:"default", dhuhr:"default", asr:"default", maghrib:"default", isha:"default"},
   perPrev:{},
   quiet:{on:false, start:"23:00", end:"05:00", action:"vibrate"},
-  theme:"midnight", appearance:"dark", ramadan:"auto", custom:null
+  theme:"midnight", appearance:"dark", ramadan:"auto", custom:null,
+  friday:{khutba:"", iqama:"", kahf:true, salawat:true}
 };
 let S = JSON.parse(JSON.stringify(DEFAULTS));
 (function loadSettings(){
@@ -1267,6 +1309,7 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
       S.per = Object.assign({}, DEFAULTS.per, p.per || {});
       S.perPrev = p.perPrev || {};
       S.quiet = Object.assign({}, DEFAULTS.quiet, p.quiet || {});
+      S.friday = Object.assign({}, DEFAULTS.friday, p.friday || {});
       return;
     }
     /* النسخة القديمة: كانت تحفظ المدينة كرقم في القائمة. نرحّل طريقة الحساب
@@ -1295,6 +1338,7 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
 /* الثيمات القديمة لم تعد موجودة: أي معرّف مجهول يرجع لملكي منتصف الليل بوضعه الداكن */
 if(["midnight","lavender","obsidian","burgundy","ocean","ivory"].indexOf(S.theme) < 0){ S.theme = "midnight"; S.appearance = "dark"; }
 if(["auto","on","off"].indexOf(S.ramadan) < 0) S.ramadan = "auto";
+if(!S.friday || typeof S.friday !== "object") S.friday = JSON.parse(JSON.stringify(DEFAULTS.friday));
 /* ترحيل للإعدادات المحفوظة قبل إضافة المذهب: ظلّ ١ يصبح المالكي الأساسي */
 if(!MADHHABS[S.madhhab]) S.madhhab = S.asr === 2 ? "hanafi" : "maliki";
 S.asr = MADHHABS[S.madhhab].asr;
@@ -1492,12 +1536,111 @@ function applyQuiet(mode, localMinutes){
   }
   return {mode:mode, vibrate: mode === "silent" ? true : !!S.vibrate};
 }
+/* ---------- يوم الجمعة ---------- */
+function isFridayWd(wd){ return wd === 5; }
+function hmHours(s){ const m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? (+m[1]) + (+m[2])/60 : null; }
+function fridayTimes(tt){
+  const kh = hmHours(S.friday.khutba);
+  const iq = hmHours(S.friday.iqama);
+  return {khutba: kh != null ? kh : tt.dhuhr, khutbaSet: kh != null,
+          iqama: iq, dhuhr: tt.dhuhr};
+}
+function prayerLabel(key, wd){
+  return (key === "dhuhr" && isFridayWd(wd)) ? "صلاة الجمعة" : PRAYER_NAME[key];
+}
+const FRIDAY_KEY = "miqatna_friday";
+let FRI = {date:"", kahf:0, salawat:0};
+try{ const r = JSON.parse(localStorage.getItem(FRIDAY_KEY) || "null"); if(r) FRI = Object.assign(FRI, r); }catch(e){}
+function friSave(){ try{ localStorage.setItem(FRIDAY_KEY, JSON.stringify(FRI)); }catch(e){} }
+function friState(){
+  const key = tnDateKey();
+  if(FRI.date !== key && isFridayWd(tnParts(Date.now()).wd)){
+    FRI = {date:key, kahf:0, salawat:0}; friSave();
+  }
+  return FRI;
+}
+function renderFriday(){
+  const card = el("fridayCard"); if(!card) return;
+  const now = Date.now(), p = tnParts(now);
+  if(!isFridayWd(p.wd)){ card.classList.remove("show"); card.innerHTML = ""; return; }
+  const D = getDay(), ft = fridayTimes(D.tt), st = friState();
+  const kahfPct = Math.round(st.kahf/110*100);
+  card.innerHTML =
+    '<div class="friday-head">' + icon("mosque") + '<h3>يوم الجمعة</h3>' +
+    '<small style="font-size:11px;color:var(--dim);font-weight:800">جمعة مباركة</small></div>' +
+    '<p class="friday-sub">صلاة الجمعة اليوم بدل الظهر. الأذان في وقت الظهر كالمعتاد، والخطبة والإقامة كما ضبطتهما في الإعدادات.</p>' +
+    '<div class="friday-grid">' +
+      '<div class="friday-cell"><span class="k">الخطبة</span><span class="v">' + fmtTime(ft.khutba) + '</span>' +
+      '<span class="s">' + (ft.khutbaSet ? "كما ضبطتها" : "على وقت الظهر، وتُضبط من الإعدادات") + '</span></div>' +
+      '<div class="friday-cell"><span class="k">الإقامة</span><span class="v">' + (ft.iqama != null ? fmtTime(ft.iqama) : "—") + '</span>' +
+      '<span class="s">' + (ft.iqama != null ? "إقامة صلاة الجمعة" : "اضبطها من الإعدادات إن شئت") + '</span></div>' +
+      '<div class="friday-cell"><span class="k">سورة الكهف</span><span class="v">' + st.kahf + ' / 110</span>' +
+      '<span class="s">' + (st.kahf >= 110 ? "أتممت قراءتها، تقبّل الله" : st.kahf > 0 ? "أكمل من حيث توقّفت" : "نورٌ ما بين الجمعتين") + '</span></div>' +
+      '<div class="friday-cell"><span class="k">الصلاة على النبي ﷺ</span><span class="v">' + st.salawat + ' / 100</span>' +
+      '<span class="s">' + (st.salawat >= 100 ? "بلغت المئة، تقبّل الله" : "أكثروا من الصلاة عليه يوم الجمعة") + '</span></div>' +
+    '</div>' +
+    '<div class="friday-bar"><i style="width:' + kahfPct + '%"></i></div>' +
+    '<div class="friday-actions">' +
+      '<button class="big-btn" id="kahfOpen">' + icon("book") + ' ' + (st.kahf > 0 && st.kahf < 110 ? "إكمال سورة الكهف" : "قراءة سورة الكهف") + '</button>' +
+      '<button class="big-btn plain" id="salawatReset">تصفير العدّاد</button>' +
+    '</div>' +
+    '<button class="salawat-btn" id="salawatTap">اللهم صلِّ وسلِّم على نبينا محمد<small>اضغط مع كل صلاة على النبي ﷺ — العدد محفوظ ليوم الجمعة</small></button>';
+  card.classList.add("show");
+  el("kahfOpen").addEventListener("click", openKahf);
+  el("salawatTap").addEventListener("click", () => {
+    const s2 = friState(); s2.salawat += 1; friSave();
+    vibrate(s2.salawat === 100 ? 140 : 14);
+    if(s2.salawat === 100) toast("بلغت مئة صلاة على النبي ﷺ، تقبّل الله");
+    renderFriday();
+  });
+  el("salawatReset").addEventListener("click", () => { friState().salawat = 0; friSave(); renderFriday(); });
+}
+let kahfLoading = null;
+function openKahf(){
+  const show = () => {
+    const st = friState();
+    el("kahfBody").innerHTML = window.KAHF.map((t,i) =>
+      '<div class="kahf-ayah' + (i < st.kahf ? " read" : "") + (i === st.kahf - 1 ? " last" : "") +
+      '" data-ayah="' + (i+1) + '">' + t + '<span class="no">' + (i+1) + '</span></div>').join("");
+    kahfPaint();
+    el("kahfBackdrop").classList.add("show"); el("kahfSheet").classList.add("show");
+    const last = el("kahfSheet").querySelector(".kahf-ayah.last");
+    if(last) setTimeout(() => last.scrollIntoView({block:"center"}), 60);
+  };
+  if(window.KAHF){ show(); return; }
+  if(!kahfLoading) kahfLoading = loadScriptOnce("kahf.js", "KAHF").catch(e => { kahfLoading = null; throw e; });
+  kahfLoading.then(show).catch(() => toast("تعذّر فتح سورة الكهف"));
+}
+function kahfPaint(){
+  const st = friState();
+  el("kahfProgTxt").textContent = st.kahf + " / 110 آية";
+  el("kahfBar").style.width = (st.kahf/110*100) + "%";
+  document.querySelectorAll(".kahf-ayah").forEach(a => {
+    const n = +a.dataset.ayah;
+    a.classList.toggle("read", n <= st.kahf);
+    a.classList.toggle("last", n === st.kahf);
+  });
+}
+function closeKahf(){ el("kahfBackdrop").classList.remove("show"); el("kahfSheet").classList.remove("show"); }
+
 function buildAlarms(){
   const c = city(), now = Date.now(), out = [], base0 = tnDayStart(now);
   for(let i = 0; i < 7; i++){
     const dayStart = base0 + i*86400000;
     const p = tnParts(dayStart + 12*3600000);
     const tt = prayerTimes(p.y, p.m, p.d, c, S.method, S.asr);
+    const fri = isFridayWd(p.wd);
+    if(fri && S.friday.kahf && tt.fajr != null){
+      const at = Math.round(dayStart + (tt.fajr + 0.5)*3600000);
+      if(at > now) out.push({t:at, p:"kahf", kind:"kahf", mode:"silent", voice:S.voice,
+        city:c.n, vibrate:!!S.vibrate, respectDnd:!!S.respectDnd});
+    }
+    if(fri && S.friday.salawat){
+      const at = Math.round(dayStart + 9*3600000);
+      if(at > now) out.push({t:at, p:"salawat", kind:"salawat", mode:"silent", voice:S.voice,
+        city:c.n, vibrate:!!S.vibrate, respectDnd:!!S.respectDnd});
+    }
+    if(!S.adhan) continue;
     for(const k of REAL_PRAYERS){
       if(tt[k] == null) continue;
       const mode = effectiveMode(k);
@@ -1505,7 +1648,7 @@ function buildAlarms(){
       const at = Math.round(dayStart + tt[k]*3600000);
       if(at > now){
         const q = applyQuiet(mode, tt[k]*60);
-        out.push({t:at, p:k, kind:"adhan", mode:q.mode, voice:S.voice, city:c.n,
+        out.push({t:at, p:(fri && k === "dhuhr") ? "jumuah" : k, kind:"adhan", mode:q.mode, voice:S.voice, city:c.n,
                   vibrate:q.vibrate, respectDnd:!!S.respectDnd});
       }
       if(S.pre > 0){
@@ -1513,7 +1656,7 @@ function buildAlarms(){
         if(preAt > now){
           /* تذكير قصير منفصل؛ الأذان نفسه لا يتقدّم أبدًا */
           const q = applyQuiet("chime", tt[k]*60 - S.pre);
-          out.push({t:preAt, p:k, kind:"pre", mode:q.mode, voice:S.voice, city:c.n,
+          out.push({t:preAt, p:(fri && k === "dhuhr") ? "jumuah" : k, kind:"pre", mode:q.mode, voice:S.voice, city:c.n,
                     vibrate:q.vibrate, respectDnd:!!S.respectDnd, preMin:S.pre});
         }
       }
@@ -1524,7 +1667,7 @@ function buildAlarms(){
 let lastScheduleKey = "";
 function scheduleIfNeeded(force){
   const key = JSON.stringify([S.cityId,S.custom,S.method,S.asr,S.adhan,S.mode,S.voice,S.pre,S.vibrate,
-    S.respectDnd,S.per,S.quiet,tnDateKey()]);
+    S.respectDnd,S.per,S.quiet,S.friday,tnDateKey()]);
   if(!force && key === lastScheduleKey) return;
   lastScheduleKey = key;
   sendWidget();
@@ -1551,8 +1694,8 @@ function getDay(){
 function buildRows(){
   el("timesCard").innerHTML = PRAYERS.map(p =>
     '<div class="row" data-k="' + p.key + '">' +
-      '<div class="ico">' + icon(p.icon) + '</div>' +
-      '<div class="name">' + p.name + '<div class="tag" data-tag></div></div>' +
+      '<div class="ico" data-ico>' + icon(p.icon) + '</div>' +
+      '<div class="name"><span data-name>' + p.name + '</span><div class="tag" data-tag></div></div>' +
       '<div class="time" data-time>—</div>' +
       (REAL_PRAYERS.indexOf(p.key) >= 0
         ? '<button class="bell" data-bell="' + p.key + '" aria-label="تنبيه ' + p.name + '"></button>'
@@ -1584,6 +1727,8 @@ function tick(){
   }
   const abs = {};
   for(const k in D.tt) abs[k] = D.today0 + D.tt[k]*3600000;
+  const friToday = isFridayWd(p.wd), ft = fridayTimes(D.tt);
+  if(friToday) abs.dhuhr = D.today0 + ft.khutba*3600000;
   let nextKey = null, nextMs = null, tomorrow = false;
   for(const k of REAL_PRAYERS){
     if(abs[k] != null && abs[k] > now){ nextKey = k; nextMs = abs[k]; break; }
@@ -1592,9 +1737,11 @@ function tick(){
     nextKey = "fajr"; tomorrow = true;
     nextMs = D.tomorrow0 + D.tt2.fajr*3600000;
   }
-  el("nextName").textContent = PRAYER_NAME[nextKey];
+  el("nextName").textContent = prayerLabel(nextKey, tomorrow ? (p.wd+1)%7 : p.wd);
   el("nextAt").innerHTML = (tomorrow ? "غدًا على الساعة <b>" : "على الساعة <b>")
-    + fmtTime(tomorrow ? D.tt2.fajr : D.tt[nextKey]) + "</b> · " + c.n;
+    + fmtTime(tomorrow ? D.tt2.fajr : (friToday && nextKey === "dhuhr" ? ft.khutba : D.tt[nextKey])) + "</b> · " + c.n
+    + (friToday && nextKey === "dhuhr"
+        ? " · الخطبة" + (ft.iqama != null ? " · الإقامة <b>" + fmtTime(ft.iqama) + "</b>" : "") : "");
   const diff = Math.max(0, nextMs - now);
   el("countdown").textContent =
     String(Math.floor(diff/3600000)).padStart(2,"0") + ":" +
@@ -1622,14 +1769,18 @@ function tick(){
     row.classList.toggle("next", isNext);
     const passed = ms != null && ms <= now;
     row.classList.toggle("passed", passed && !isNext);
-    row.querySelector("[data-time]").textContent = fmtTime(D.tt[k]);
+    const friRow = friToday && k === "dhuhr";
+    row.querySelector("[data-name]").textContent = prayerLabel(k, p.wd);
+    row.querySelector("[data-ico]").innerHTML = icon(friRow ? "mosque" : PRAYERS.find(x => x.key === k).icon);
+    row.querySelector("[data-time]").textContent = fmtTime(friRow ? ft.khutba : D.tt[k]);
     const tag = row.querySelector("[data-tag]");
-    if(isNext) tag.textContent = "الصلاة القادمة";
-    else if(passed) tag.textContent = "مضت";
+    const friTag = friRow ? "الخطبة" + (ft.iqama != null ? " · الإقامة " + fmtTime(ft.iqama) : "") : "";
+    if(isNext) tag.textContent = friRow ? friTag + " · الصلاة القادمة" : "الصلاة القادمة";
+    else if(passed) tag.textContent = friRow ? friTag + " · مضت" : "مضت";
     else if(ms != null){
       const dd = ms - now, h2 = Math.floor(dd/3600000), m2 = Math.floor((dd%3600000)/60000);
-      tag.textContent = "بعد " + (h2 > 0 ? h2 + " س " : "") + m2 + " د";
-    } else tag.textContent = "";
+      tag.textContent = (friRow ? friTag + " · " : "") + "بعد " + (h2 > 0 ? h2 + " س " : "") + m2 + " د";
+    } else tag.textContent = friTag;
   });
 
   const nightLen = (D.tt2.fajr + 24) - D.tt.maghrib;
@@ -1706,7 +1857,7 @@ function shareTimes(){
   const D = getDay(), c = city(), p = tnParts(Date.now());
   const txt = "مواقيت الصلاة — " + c.n + "\n" +
     DAYS_AR[p.wd] + " " + p.d + " " + MONTHS_AR[p.m-1] + " " + p.y + "\n\n" +
-    PRAYERS.map(x => x.name + ": " + fmtTime(D.tt[x.key])).join("\n") +
+    PRAYERS.map(x => prayerLabel(x.key, p.wd) + ": " + fmtTime(isFridayWd(p.wd) && x.key === "dhuhr" ? fridayTimes(D.tt).khutba : D.tt[x.key]) + (isFridayWd(p.wd) && x.key === "dhuhr" && fridayTimes(D.tt).iqama != null ? " (الإقامة " + fmtTime(fridayTimes(D.tt).iqama) + ")" : "")).join("\n") +
     "\n\n" + APP_NAME + " — powered by Ahmed Yassine Mansour";
   const done = bridge(a => { if(a.share){ a.share(txt); return true; } });
   if(!done && navigator.share) navigator.share({text:txt}).catch(() => {});
@@ -1823,6 +1974,7 @@ function tsTap(){
 }
 function onNewDay(){
   renderInspiration();
+  renderFriday();
   if(ramRenderedKey) renderRamadan();
   if(azState.date !== tnDateKey()){ azState = {date:tnDateKey(), morning:{}, evening:{}}; azSave(); if(azRendered) renderAzkar(); }
   if(T.date !== tnDateKey()){ T.date = tnDateKey(); T.today = 0; tsSave(); if(tsRendered) tsPaint(); }
@@ -1996,8 +2148,10 @@ function sendWidget(){
       const dstr = p.y + "-" + String(p.m).padStart(2,"0") + "-" + String(p.d).padStart(2,"0");
       for(const k of REAL_PRAYERS){
         if(tt[k] == null) continue;
-        items.push({p:k, name:PRAYER_NAME[k], t:Math.round(ds + tt[k]*3600000),
-                    time:fmtTime(tt[k]), d:dstr});
+        const friW = isFridayWd(p.wd) && k === "dhuhr";
+        const wh = friW ? fridayTimes(tt).khutba : tt[k];
+        items.push({p:k, name:prayerLabel(k, p.wd), t:Math.round(ds + wh*3600000),
+                    time:fmtTime(wh), d:dstr});
       }
     }
     items.sort((x,y) => x.t - y.t);
@@ -2277,6 +2431,25 @@ function renderSettings(){
 
 
   <section class="set-group">
+    <h2>${icon("mosque")} يوم الجمعة</h2>
+    <div class="set-card">
+      <div class="set-block">
+        <p class="cap">وقت الخطبة والإقامة</p>
+        <p class="desc">يوم الجمعة تحلّ صلاة الجمعة محلّ الظهر في الواجهة، ويبقى الأذان في وقت الظهر كالمعتاد وبنفس إعداد تنبيهه. اترك وقت الخطبة فارغًا ليكون على وقت الظهر، أو اضبطه على وقت جامعك، وكذلك الإقامة إن شئت.</p>
+        <div class="time-row">
+          <div class="time-box"><label>الخطبة</label>
+            <input type="time" id="friKhutba" value="${S.friday.khutba}"></div>
+          <div class="time-box"><label>الإقامة</label>
+            <input type="time" id="friIqama" value="${S.friday.iqama}"></div>
+        </div>
+        <button class="ghost-btn" id="friClear" style="margin-top:10px">إرجاع الخطبة إلى وقت الظهر</button>
+      </div>
+      ${switchBlock("fridayKahf", "تذكير سورة الكهف", "إشعار صباح الجمعة بعد الفجر بنصف ساعة يذكّرك بقراءة سورة الكهف، وتقرؤها داخل التطبيق مع حفظ تقدّمك.", S.friday.kahf)}
+      ${switchBlock("fridaySalawat", "تذكير الصلاة على النبي ﷺ", "إشعار صباح الجمعة على الساعة التاسعة، وعدّاد في الصفحة الرئيسية هدفه مئة صلاة على النبي ﷺ.", S.friday.salawat)}
+    </div>
+  </section>
+
+  <section class="set-group">
     <h2>${icon("lantern")} رمضان</h2>
     <div class="set-card"><div class="set-block">
       <p class="cap">وضع رمضان</p>
@@ -2318,6 +2491,12 @@ function renderSettings(){
       فاجعل أذان الجامع هو المرجع عند الشك.</p>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
+        <p class="cap">ما الجديد في هذا الإصدار</p>
+        <p class="desc">يوم الجمعة صار له حضوره في ميقاتنا: تحلّ صلاة الجمعة محلّ الظهر مع وقتَي الخطبة والإقامة القابلين للضبط على وقت جامعك،
+        وتذكير بسورة الكهف صباح الجمعة مع قراءتها كاملة داخل التطبيق وحفظ تقدّم القراءة،
+        وعدّاد للصلاة على النبي ﷺ هدفه مئة مع تذكير صباحي. كل ذلك يعمل دون إنترنت، وبياناتك تبقى في هاتفك.</p>
+      </div>
+      <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
         <p class="desc">ثبّتو على الشاشة الرئيسية يولّي كيف أي تطبيق، ويخدم بلا إنترنت.
         على iPhone: زر المشاركة في Safari ← «إضافة إلى الشاشة الرئيسية».
@@ -2330,7 +2509,7 @@ function renderSettings(){
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.4</div>
+        <div class="credit-ver">نسخة الويب 1.5</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
@@ -2358,6 +2537,10 @@ function renderSettings(){
   const qs = el("quietStart"), qe = el("quietEnd");
   if(qs) qs.addEventListener("change", () => { if(qs.value){ S.quiet.start = qs.value; commit(true); } });
   if(qe) qe.addEventListener("change", () => { if(qe.value){ S.quiet.end = qe.value; commit(true); } });
+  const fk = el("friKhutba"), fi = el("friIqama"), fc = el("friClear");
+  if(fk) fk.addEventListener("change", () => { S.friday.khutba = fk.value || ""; commit(true); });
+  if(fi) fi.addEventListener("change", () => { S.friday.iqama = fi.value || ""; commit(true); });
+  if(fc) fc.addEventListener("click", () => { S.friday.khutba = ""; S.friday.iqama = ""; commit(true); });
   const ex = el("exactBtn");
   if(ex) ex.addEventListener("click", () => bridge(a => { if(a.requestExactAlarmPermission) a.requestExactAlarmPermission(); }));
   el("testAdhan").addEventListener("click", () => {
@@ -2382,6 +2565,7 @@ function commit(reschedule){
   if(currentTab === "settings") renderSettings();
   refreshBells(); lastDayKey = ""; lastMinuteKey = ""; tick(); updateQibla();
   el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>"; el("cityBtn").title = placeContext(city());
+  renderFriday();
   if(ramRenderedKey) renderRamadan(); else renderRamCompact(ramadanCalc(Date.now()), fastState(Date.now()));
   renderTabs();
   if(reschedule) scheduleIfNeeded(true); else sendWidget();
@@ -2638,6 +2822,16 @@ el("backdrop2").addEventListener("click", closeMonth);
 el("mPrev").addEventListener("click", () => { cursor.m--; if(cursor.m<1){cursor.m=12;cursor.y--;} renderMonth(); });
 el("mNext").addEventListener("click", () => { cursor.m++; if(cursor.m>12){cursor.m=1;cursor.y++;} renderMonth(); });
 el("shareBtn").addEventListener("click", shareTimes);
+el("kahfClose").addEventListener("click", closeKahf);
+el("kahfBackdrop").addEventListener("click", closeKahf);
+el("kahfDone").addEventListener("click", () => {
+  friState().kahf = 110; friSave(); kahfPaint(); renderFriday();
+  toast("تقبّل الله، أتممت سورة الكهف"); closeKahf();
+});
+el("kahfBody").addEventListener("click", e => {
+  const a = e.target.closest("[data-ayah]"); if(!a) return;
+  friState().kahf = +a.dataset.ayah; friSave(); kahfPaint(); renderFriday(); vibrate(10);
+});
 document.addEventListener("click", e => {
   const f = e.target.closest("[data-fb]");
   if(f){ e.preventDefault(); openFb(); return; }
@@ -2709,6 +2903,8 @@ el("settingsBody").addEventListener("click", e => {
   if(sw){
     const k = sw.dataset.switch;
     if(k === "quiet") S.quiet.on = !S.quiet.on;
+    else if(k === "fridayKahf") S.friday.kahf = !S.friday.kahf;
+    else if(k === "fridaySalawat") S.friday.salawat = !S.friday.salawat;
     else S[k] = !S[k];
     if(k === "adhan" && S.adhan && window.__webAskNotif) window.__webAskNotif();
     commit(true); return;

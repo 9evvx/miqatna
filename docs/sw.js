@@ -4,13 +4,13 @@
    - بقية الملفات: الذاكرة مع تحديث في الخلفية.
    كل إصدار جديد: بدّل رقم النسخة تحت، والذاكرات القديمة تتمسح وحدها. */
 "use strict";
-var VERSION = "miqatna-web-v7";
+var VERSION = "miqatna-web-v8";
 var SHELL = [
   "./", "index.html", "web.js", "manifest.webmanifest",
   "fontone.woff2", "mihrab.webp", "logo-miqatna.webp",
   "icon-facebook.png", "icon-github.png",
   "icon-192.png", "apple-touch-icon.png",
-  "delegations.js", "localities.js"
+  "delegations.js", "localities.js", "kahf.js"
 ];
 
 self.addEventListener("install", function(e){

@@ -8,7 +8,7 @@
    ============================================================ */
 (function(){
 "use strict";
-var WEB_VERSION = "1.2";
+var WEB_VERSION = "1.5";
 var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
             (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 var isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
@@ -208,8 +208,12 @@ function fireAlarm(al){
   try{ name = PRAYER_NAME[al.p] || al.p; }catch(e){ name = al.p; }
   var lateMs = Date.now() - al.t;
   /* نفس حارس النسخة الأندرويد: متأخّر أكثر من 5 دقائق (تذكير: دقيقتين) = سكوت */
-  if(lateMs > (al.kind === "pre" ? 2 : 5) * 60000) return;
-  if(al.kind === "pre"){
+  if(lateMs > (al.kind === "pre" ? 2 : (al.kind === "kahf" || al.kind === "salawat") ? 60 : 5) * 60000) return;
+  if(al.kind === "kahf"){
+    showNotif("سورة الكهف", "جمعة مباركة. لا تنسَ قراءة سورة الكهف، فهي نورٌ ما بين الجمعتين.");
+  }else if(al.kind === "salawat"){
+    showNotif("الصلاة على النبي ﷺ", "أكثروا من الصلاة على النبي ﷺ يوم الجمعة، وعدّادها في الصفحة الرئيسية.");
+  }else if(al.kind === "pre"){
     showNotif("قريب وقت " + name, "باقي " + (al.preMin || "") + " دقائق على أذان " + name + " في " + al.city + ".");
     if(al.mode !== "silent") playFile("chime.m4a", "تذكير: قريب وقت " + name, 0);
   }else{
@@ -228,7 +232,7 @@ function fireAlarm(al){
 window.__webSchedule = function(){
   if(schedTimer){ clearTimeout(schedTimer); schedTimer = null; }
   var alarms = [];
-  try{ if(typeof S !== "undefined" && S.adhan) alarms = buildAlarms(); }catch(e){}
+  try{ if(typeof S !== "undefined") alarms = buildAlarms(); }catch(e){}
   if(!alarms.length) return;
   var now = Date.now();
   var next = null;

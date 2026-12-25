@@ -1,7 +1,1 @@
-{
-  "versionCode": 52,
-  "versionName": "3.22",
-  "apkUrl": "https://github.com/9evvx/mradssa-noor/releases/download/v3.22/Miqatna-3.22.apk",
-  "notes": "تحسينات داخلية باش التحديثات تقعد توصلّك ديما.",
-  "mandatory": false
-}
+{"apkUrl":"https://github.com/9evvx/miqatna/releases/download/v3.23/Miqatna-3.23.apk","mandatory":false,"notes":"يوم الجمعة صار له حضوره في ميقاتنا: صلاة الجمعة بوقتَي الخطبة والإقامة، وسورة الكهف كاملة داخل التطبيق مع حفظ تقدّم القراءة، وعدّاد الصلاة على النبي ﷺ، وتذييل جديد بخط ذهبي.","versionCode":53,"versionName":"3.23"}
