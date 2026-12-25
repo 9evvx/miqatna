@@ -8,7 +8,7 @@
    ============================================================ */
 (function(){
 "use strict";
-var WEB_VERSION = "1.5";
+var WEB_VERSION = "1.6";
 var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
             (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 var isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
@@ -493,6 +493,19 @@ setTimeout(maybeCompassButton, 900);
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("sw.js").then(function(reg){
+      /* رصد سريع للنسخة الجديدة: عند الفتح وعند كل رجوع للصفحة،
+         بمهلة خمس دقائق ضد التكرار المتلاحق */
+      var lastUpdCheck = 0;
+      function checkWebUpdate(){
+        var now = Date.now();
+        if(now - lastUpdCheck < 5 * 60 * 1000) return;
+        lastUpdCheck = now;
+        try{ reg.update(); }catch(e){}
+      }
+      checkWebUpdate();
+      document.addEventListener("visibilitychange", function(){
+        if(document.visibilityState === "visible") checkWebUpdate();
+      });
       reg.addEventListener("updatefound", function(){
         var nw = reg.installing;
         if(!nw) return;

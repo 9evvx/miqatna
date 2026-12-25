@@ -1,1 +1,7 @@
-{"apkUrl":"https://github.com/9evvx/miqatna/releases/download/v3.23/Miqatna-3.23.apk","mandatory":false,"notes":"يوم الجمعة صار له حضوره في ميقاتنا: صلاة الجمعة بوقتَي الخطبة والإقامة، وسورة الكهف كاملة داخل التطبيق مع حفظ تقدّم القراءة، وعدّاد الصلاة على النبي ﷺ، وتذييل جديد بخط ذهبي.","versionCode":53,"versionName":"3.23"}
+{
+    "apkUrl": "https://github.com/9evvx/miqatna/releases/download/v3.24/Miqatna-3.24.apk",
+    "mandatory": false,
+    "notes": "صار رصد التحديثات أسرع في ميقاتنا: يتحقّق التطبيق من وجود إصدار جديد عند كل دخول إليه، فإذا صدر تحديث ظهر لك عند فتح التطبيق دون انتظار، مع بقاء الفحص اليومي في الخلفية وإشعاره.",
+    "versionCode": 54,
+    "versionName": "3.24"
+}
