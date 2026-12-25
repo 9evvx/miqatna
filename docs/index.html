@@ -305,15 +305,14 @@ try{
   footer{margin-top:20px; text-align:center; font-size:11px; color:var(--dim); line-height:1.9;}
   .credit{margin-top:16px; text-align:center;}
   footer .credit{margin-top:2px;}
-  .credit-rule{display:flex; align-items:center; gap:12px; margin:0 34px;}
-  .credit-rule::before,.credit-rule::after{content:""; flex:1; height:1px; opacity:.75;
-    background:linear-gradient(90deg, transparent, var(--accent));}
-  .credit-rule::after{background:linear-gradient(90deg, var(--accent), transparent);}
-  .credit-dia{width:7px; height:7px; flex:0 0 auto; background:var(--accent);
-    transform:rotate(45deg); border-radius:1.5px; opacity:.9;}
-  .credit-name{margin-top:12px; font-size:12.5px; color:var(--dim); letter-spacing:.02em;}
-  .credit-name b{color:var(--accent2); font-weight:800;}
-  .credit-ver{margin-top:5px; font-size:11px; color:var(--dim); opacity:.85;}
+  .credit-rule{width:56px; height:1px; margin:0 auto 18px;
+    background:linear-gradient(90deg, transparent, var(--accent), transparent);}
+  .credit-powered{font-size:10.5px; letter-spacing:.42em; text-transform:uppercase;
+    color:var(--dim); padding-inline-start:.42em;}
+  .credit-name{margin-top:8px; font-size:14px; font-weight:800; color:var(--ink);
+    letter-spacing:.28em; text-transform:uppercase; padding-inline-start:.28em;}
+  @media(max-width:380px){.credit-name{font-size:12px; letter-spacing:.2em; padding-inline-start:.2em;}}
+  .credit-ver{margin-top:10px; font-size:11px; color:var(--dim); opacity:.85;}
   .credit-osm{margin-top:3px; font-size:9.5px; color:var(--dim); opacity:.5;}
   .socials{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:12px;}
   .social-link{display:block; width:46px; height:46px; text-decoration:none; border-radius:50%;
@@ -861,13 +860,6 @@ try{
   .web-welcome-back{ z-index:80; }
   .web-welcome{ z-index:81; max-width:560px; margin:0 auto; background:var(--solid); }
   .web-welcome .big-btn:disabled{ opacity:.55; }
-  /* تذييل الويب: شارة صغيرة باسم صاحب التطبيق (معاينة طلبها mata 2026-12-24) */
-  .credit-powered{ font-size:10.5px; color:var(--dim); opacity:.8; letter-spacing:.04em; }
-  .credit-badge{ display:inline-flex; align-items:center; gap:7px; margin-top:5px;
-    padding:5px 13px; border-radius:10px; background:var(--surface2);
-    border:1px solid var(--line); color:var(--ink);
-    font-size:12.5px; font-weight:800; letter-spacing:.01em; }
-  .credit-badge svg{ width:15px; height:15px; flex:0 0 auto; color:var(--accent); }
   .web-welcome-skip{ display:block; margin:14px auto 2px; border:none;
     background:transparent; color:var(--dim); font-family:inherit;
     font-size:13.5px; font-weight:700; padding:8px 14px; cursor:pointer;
@@ -973,9 +965,10 @@ try{
 
     <footer>
       <div class="credit">
-        <div class="credit-powered" dir="ltr">powered by</div>
-        <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.12</div>
+        <div class="credit-rule" aria-hidden="true"></div>
+        <div class="credit-powered" dir="ltr">Powered by</div>
+        <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
+        <div class="credit-ver">نسخة الويب 1.13</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -2536,8 +2529,7 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صفحة ميقاتنا على فيسبوك صارت مرتبطة بالتطبيق والموقع، مع تحسينات في الاستقرار والخفة.
-        ميقاتنا يعمل دون إنترنت.</p>
+        <p class="desc">تحسينات في مظهر التطبيق والاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2550,9 +2542,10 @@ function renderSettings(){
         <p class="upd-status" id="updStatus"></p>
       </div>
       <div class="credit">
-        <div class="credit-powered" dir="ltr">powered by</div>
-        <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.12</div>
+        <div class="credit-rule" aria-hidden="true"></div>
+        <div class="credit-powered" dir="ltr">Powered by</div>
+        <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
+        <div class="credit-ver">نسخة الويب 1.13</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
