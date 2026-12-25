@@ -256,7 +256,7 @@ document.addEventListener("visibilitychange", function(){
 });
 
 /* ---------- أول زيارة: ورقة ترحيب بالموقع ----------
-   الزائر الجديد ما يلزمش يلقى المرادسة وخلاص: نعرضولو يحدّد
+   الزائر الجديد يلقى «موقعي بالضبط» والمواقيت على صفاقس: نعرضولو يحدّد
    بلاصتو بالضبط وإلا يختارها وحدو، ونتذكّروا اختيارو فما نعاودوش
    نزعجوه. اللي عندو بلاصة محفوظة يمشي لها طول. */
 var PLACE_KEY = "mradssa_web_place_v1";
@@ -276,7 +276,7 @@ document.addEventListener("click", function(e){
 function needsWelcome(){
   if(placeChoice()) return false;
   try{
-    if(typeof S !== "undefined" && S && (S.cityId !== "maradsa" || S.custom)){
+    if(typeof S !== "undefined" && S && (S.cityId !== "sfax" || S.custom)){
       markPlace("saved");
       return false;
     }
@@ -299,13 +299,13 @@ function showWelcome(){
     '<div class="grab"></div>' +
     '<h3 style="margin:4px 0 8px;font-size:19px">مرحبًا بيك في ميقاتنا</h3>' +
     '<p class="desc" style="line-height:1.95">باش تكون المواقيت صحيحة وين ما كنت في تونس، ' +
-    'ينجّم التطبيق يعرف <b>بلاصتك بالضبط</b> — قريتك وإلا حيّك — مع معتمديتك وولايتك، ويبدّل المواقيت عليها، موش ديما المرادسة. ' +
+    'ينجّم التطبيق يعرف <b>بلاصتك بالضبط</b> — قريتك وإلا حيّك — مع معتمديتك وولايتك، ويبدّل المواقيت عليها، موش ديما صفاقس. ' +
     '<b>موقعك يبقى في هاتفك</b>: أسماء البلايص وحدود المعتمديات محفوظة داخل التطبيق، ' +
     'وما يتبعث حتى شيء لأي جهة.</p>' +
     '<p class="upd-status" id="webWelcomeStatus" role="status"></p>' +
     '<button type="button" class="big-btn" id="webWelcomeLoc">حدّد موقعي</button>' +
     '<button type="button" class="big-btn plain" id="webWelcomeManual" style="margin-top:10px">نختار بلاصتي وحدي</button>' +
-    '<button type="button" class="web-welcome-skip" id="webWelcomeSkip">تخطّي — خلّي المرادسة</button>';
+    '<button type="button" class="web-welcome-skip" id="webWelcomeSkip">تخطّي — خلّي صفاقس</button>';
   document.body.appendChild(back);
   document.body.appendChild(sheet);
   requestAnimationFrame(function(){
@@ -357,10 +357,10 @@ function showWelcome(){
       }
       var loc = (typeof findLocality === "function") ? findLocality(lat, lon, places) : null;
       var name = loc ? loc.n : d.n;
-      var r = (typeof GOV_REF !== "undefined" && GOV_REF[d.g]) || {la:d.c[0], lo:d.c[1], el:d.e || 0};
+      var rr = d.r || [d.c[0], d.c[1], d.e || 0];
       S.custom = {id:"__loc", n:name, delegName:d.n, g:d.g, la:lat, lo:lon,
-        pla:r.la, plo:r.lo, el:r.el, deleg:true};
-      S.cityId = "__loc";
+        pla:rr[0], plo:rr[1], el:rr[2] || 0, deleg:true, refDeleg:true};
+      S.cityId = "__loc"; S.placeChosen = true;
       markPlace("location");
       closeWelcome();
       commit(true);
@@ -396,7 +396,7 @@ function showWelcome(){
   skipBtn.addEventListener("click", function(){
     markPlace("skip");
     closeWelcome();
-    toast("قعدت المواقيت على المرادسة. تنجّم تبدّل بلاصتك في أي وقت بزرار «موقعي» وإلا من الإعدادات.");
+    toast("قعدت المواقيت على صفاقس. تنجّم تبدّل بلاصتك في أي وقت بزرار «موقعي» وإلا من الإعدادات.");
   });
   back.addEventListener("click", function(){
     markPlace("skip");

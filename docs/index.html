@@ -10,12 +10,14 @@
 <meta property="og:title" content="ميقاتنا — مواقيت الصلاة والأذان في تونس">
 <meta property="og:description" content="مواقيت مطابقة للجوامع في كل تونس، أذان كامل، ويعمل دون إنترنت. نزّل التطبيق للأندرويد أو افتح نسخة الويب.">
 <meta property="og:url" content="https://9evvx.github.io/miqatna/">
-<meta property="og:image" content="https://9evvx.github.io/miqatna/share.png">
+<meta property="og:image" content="https://9evvx.github.io/miqatna/share-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:secure_url" content="https://9evvx.github.io/miqatna/share-v2.jpg">
+<meta property="og:image:alt" content="ميقاتنا — مواقيت الصلاة والأذان في تونس">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://9evvx.github.io/miqatna/share.png">
+<meta name="twitter:image" content="https://9evvx.github.io/miqatna/share-v2.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ميقاتنا","operatingSystem":"Android, Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TND"},"author":{"@type":"Person","name":"Ahmed Yassine Mansour"},"url":"https://9evvx.github.io/miqatna/","downloadUrl":"https://9evvx.github.io/miqatna/download.html","description":"ميقاتنا — مواقيت الصلاة والأذان في تونس، مواقيت مطابقة للجوامع ويعمل دون إنترنت."}
 </script>
@@ -607,7 +609,7 @@ try{
     .splash-card{ background:var(--solid) !important; }
   }
 
-  /* ============ الشعار الدائري: جامع المرادسة مرسومًا ============ */
+  /* ============ الشعار الدائري ============ */
   .logo{ width:54px; height:54px; border-radius:14px; border:none; box-shadow:none;
     object-fit:contain; }
   .about-logo{ width:min(62%,220px); height:auto; object-fit:contain; border-radius:22px;
@@ -978,7 +980,7 @@ try{
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.8</div>
+        <div class="credit-ver">نسخة الويب 1.9</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -1127,13 +1129,13 @@ const APP_NAME = "ميقاتنا";
 const FB_URL = "https://www.facebook.com/9evvvx";
 const GH_URL = "https://github.com/9evvx/miqatna";
 
-/* المرادسة أولاً وهي الافتراضية: إحداثياتها من Plus Code ‏3WXW+PW, Ouled Bousmir
-   (la/lo للقبلة). أما مواقيتها فعلى مرجع معتمديتها جبنيانة (pla/plo/el)،
-   خاطر القرية تتبع معتمديتها في الوقت، والولاية للتصنيف برك. el = الارتفاع بالمتر. */
+/* صفاقس هي الافتراضية عند أول فتح. la/lo إحداثيات البلاصة للقبلة،
+   وpla/plo/el مرجع معتمديتها للمواقيت إذا وُجد، خاطر القرية تتبع
+   معتمديتها في الوقت، والولاية للتصنيف برك. el = الارتفاع بالمتر. */
 const CITIES = [
+  {id:"sfax", n:"صفاقس", g:"صفاقس", la:34.7406, lo:10.7603, el:20},
   {id:"maradsa", n:"المرادسة", g:"صفاقس", list:"المرادسة — صفاقس", la:35.0993125, lo:10.9473125, pla:35.03513, plo:10.90905, el:37, delegName:"جبنيانة"},
-  /* جيران المرادسة في معتمدية جبنيانة/العامرة، ولاية صفاقس: la/lo إحداثيات
-     البلاصة للقبلة، والمواقيت على مرجع معتمدية كل بلاصة (pla/plo). */
+  /* بلايص بمرجع معتمدية صريح (pla/plo) لمواقيتها */
   {id:"ouled-bousmir", n:"أولاد بوسمير", g:"صفاقس", list:"أولاد بوسمير — صفاقس", la:35.08396, lo:10.97097, pla:35.03513, plo:10.90905, el:37, delegName:"جبنيانة"},
   {id:"ajanka", n:"العجانقة", g:"صفاقس", list:"العجانقة — صفاقس", la:35.10589, lo:10.94884, pla:35.03513, plo:10.90905, el:37, delegName:"جبنيانة"},
   {id:"jebeniana", n:"جبنيانة", g:"صفاقس", list:"جبنيانة — صفاقس", la:35.03456, lo:10.90897, pla:35.03513, plo:10.90905, el:37, delegName:"جبنيانة"},
@@ -1163,7 +1165,6 @@ const CITIES = [
   {id:"jendouba", n:"جندوبة", g:"جندوبة", la:36.5011, lo:8.7802, el:140},
   {id:"beja", n:"باجة", g:"باجة", la:36.7256, lo:9.1817, el:240},
   {id:"tabarka", n:"طبرقة", g:"جندوبة", la:36.9547, lo:8.7581, el:10},
-  {id:"sfax", n:"صفاقس", g:"صفاقس", la:34.7406, lo:10.7603, el:20},
   {id:"sidi-bouzid-est", n:"سيدي بوزيد الشرقي", g:"سيدي بوزيد", la:35.0100, lo:9.6000, el:250},
   {id:"gabes", n:"قابس", g:"قابس", la:33.8815, lo:10.0982, el:10},
   {id:"matmata", n:"مطماطة", g:"قابس", la:33.5333, lo:10.0500, el:600},
@@ -1179,8 +1180,9 @@ const CITIES = [
   {id:"nefta", n:"نفطة", g:"توزر", la:33.8733, lo:7.8783, el:50}
 ];
 
-/* مرجع مواقيت المعتمدية هو الأساس: كل قرية تتبع معتمديتها في الوقت
-   (المرادسة تتبع جبنيانة)، والولاية للتصنيف والبحث برك. GOV_REF يقعد
+const LOCAL_PLACES = CITIES.filter(c => c.delegName);
+/* مرجع مواقيت المعتمدية هو الأساس: كل قرية تتبع معتمديتها في الوقت،
+   والولاية للتصنيف والبحث برك. GOV_REF يقعد
    كان لاختيار الولاية نفسها ولا كحل احتياطي. القبلة بإحداثيات البلاصة. */
 const GOV_REF = {
   "تونس":{la:36.8065,lo:10.1815,el:10}, "أريانة":{la:36.8625,lo:10.1956,el:20},
@@ -1290,12 +1292,12 @@ let updStatusText = "";
 /* ---------- الإعدادات والترحيل من النسخة القديمة ---------- */
 const STORE_KEY = "maradsa_nour_v2";
 const DEFAULTS = {
-  cityId:"maradsa", method:"tunisia", madhhab:"maliki", asr:1, hijriOffset:0, h12:false,
+  cityId:"sfax", method:"tunisia", madhhab:"maliki", asr:1, hijriOffset:0, h12:false,
   adhan:true, mode:"full", voice:"tunisia", pre:0, vibrate:true, respectDnd:true,
   per:{fajr:"default", dhuhr:"default", asr:"default", maghrib:"default", isha:"default"},
   perPrev:{},
   quiet:{on:false, start:"23:00", end:"05:00", action:"vibrate"},
-  theme:"midnight", appearance:"dark", ramadan:"auto", custom:null,
+  theme:"midnight", appearance:"dark", ramadan:"auto", custom:null, placeChosen:false,
   friday:{khutba:"", iqama:"", kahf:true, salawat:true}
 };
 let S = JSON.parse(JSON.stringify(DEFAULTS));
@@ -1309,11 +1311,10 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
       S.perPrev = p.perPrev || {};
       S.quiet = Object.assign({}, DEFAULTS.quiet, p.quiet || {});
       S.friday = Object.assign({}, DEFAULTS.friday, p.friday || {});
-      return;
-    }
+      if(!("placeChosen" in p)) S.placeChosen = null;
+    } else {
     /* النسخة القديمة: كانت تحفظ المدينة كرقم في القائمة. نرحّل طريقة الحساب
-       والمذهب والتاريخ الهجري ونظام الوقت والتذكير، لكن المدينة تصبح المرادسة
-       في أول تشغيل لأن التطبيق صار مبنيًّا لها. */
+       والمذهب والتاريخ الهجري ونظام الوقت والتذكير، والمدينة الافتراضية صفاقس. */
     const old = localStorage.getItem("zaka_adhan_maradssa");
     if(old){
       const o = JSON.parse(old);
@@ -1323,11 +1324,16 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
       if(typeof o.h12 === "boolean") S.h12 = o.h12;
       if([0,5,10,15,30].indexOf(o.pre) >= 0) S.pre = o.pre;
     }
-    S.cityId = "maradsa";
+    S.cityId = "sfax";
     localStorage.setItem(STORE_KEY, JSON.stringify(S));
+    }
   }catch(e){}
-  if(S.cityId !== "__loc" && !CITIES.some(c => c.id === S.cityId)) S.cityId = "maradsa";
-  if(S.cityId === "__loc" && !S.custom) S.cityId = "maradsa";
+  /* ترحيل الخصوصية 3.27: الافتراضي القديم يرجع لصفاقس العامة؛
+     اللي حدّد موقعو (__loc) يقعد على بلاصتو هو */
+  if(S.placeChosen == null) S.placeChosen = !(S.cityId === "maradsa" || S.cityId === "sfax");
+  if(S.cityId === "maradsa") S.cityId = "sfax";
+  if(S.cityId !== "__loc" && !CITIES.some(c => c.id === S.cityId)) S.cityId = "sfax";
+  if(S.cityId === "__loc" && !S.custom) S.cityId = "sfax";
   /* ترحيل 3.25: البلاصة المحفوظة مواقيتها على مرجع معتمديتها؛
      التحديث الفعلي يتم كي تتحمّل بيانات المعتمديات (refreshDelegRef) */
   if(S.custom && S.custom.delegName && !S.custom.refDeleg) S.custom.refPending = true;
@@ -1345,8 +1351,16 @@ function city(){
   return CITIES.find(c => c.id === S.cityId) || CITIES[0];
 }
 /* الواجهة الرئيسية تظهر اسم البلاصة بالضبط كيف ما لقاها الـGPS، قرية وإلا
-   معتمدية («المرادسة — معتمدية جبنيانة · صفاقس»). الإخفاء والتصفح الهرمي
+   معتمدية («قرية — معتمدية كذا · ولاية كذا»). الإخفاء والتصفح الهرمي
    في الإعدادات برك، وين البحث عن البلاصة. */
+/* بلا تحديد موقع/اختيار: الوسم «موقعي بالضبط» والمواقيت على صفاقس داخليًا */
+function displayPlace(){ return S.placeChosen ? city().n : "موقعي بالضبط"; }
+function refreshPlaceBtn(){
+  const b = el("cityBtn"); if(!b) return;
+  b.innerHTML = icon("pin") + "<span>" + displayPlace() + "</span>";
+  b.title = S.placeChosen ? placeContext(city()) : "حدّد موقعك بالضبط";
+  const lb = el("locBtn"); if(lb) lb.style.display = S.placeChosen ? "" : "none";
+}
 function placeContext(c){
   if(!c) return "";
   if(c.delegName && c.delegName !== c.n) return c.n + " — معتمدية " + c.delegName + " · " + c.g;
@@ -1736,7 +1750,7 @@ function tick(){
   }
   el("nextName").textContent = prayerLabel(nextKey, tomorrow ? (p.wd+1)%7 : p.wd);
   el("nextAt").innerHTML = (tomorrow ? "غدًا على الساعة <b>" : "على الساعة <b>")
-    + fmtTime(tomorrow ? D.tt2.fajr : (friToday && nextKey === "dhuhr" ? ft.khutba : D.tt[nextKey])) + "</b> · " + c.n
+    + fmtTime(tomorrow ? D.tt2.fajr : (friToday && nextKey === "dhuhr" ? ft.khutba : D.tt[nextKey])) + "</b> · " + displayPlace()
     + (friToday && nextKey === "dhuhr"
         ? " · الخطبة" + (ft.iqama != null ? " · الإقامة <b>" + fmtTime(ft.iqama) + "</b>" : "") : "");
   const diff = Math.max(0, nextMs - now);
@@ -1852,7 +1866,7 @@ function renderMonth(){
 }
 function shareTimes(){
   const D = getDay(), c = city(), p = tnParts(Date.now());
-  const txt = "مواقيت الصلاة — " + c.n + "\n" +
+  const txt = "مواقيت الصلاة — " + (S.placeChosen ? c.n : "صفاقس") + "\n" +
     DAYS_AR[p.wd] + " " + p.d + " " + MONTHS_AR[p.m-1] + " " + p.y + "\n\n" +
     PRAYERS.map(x => prayerLabel(x.key, p.wd) + ": " + fmtTime(isFridayWd(p.wd) && x.key === "dhuhr" ? fridayTimes(D.tt).khutba : D.tt[x.key]) + (isFridayWd(p.wd) && x.key === "dhuhr" && fridayTimes(D.tt).iqama != null ? " (الإقامة " + fmtTime(fridayTimes(D.tt).iqama) + ")" : "")).join("\n") +
     "\n\n" + APP_NAME + " — powered by Ahmed Yassine Mansour";
@@ -2209,8 +2223,8 @@ function buildHier(delegs, places){
     return hit;
   };
   for(const x of places) assign(cleanName(x[0]), x[1], x[2], x[3]);
-  /* المرادسة وجيرانها المؤكدون عندنا (المرادسة موش في OSM) */
-  for(const c of CITIES.slice(0, 9)) assign(c.n, c.la, c.lo, 2);
+  /* بلايص بمرجع معتمدية صريح، بعضها موش في OSM */
+  for(const c of LOCAL_PLACES) assign(c.n, c.la, c.lo, 2);
   const govs = GOV_ORDER.filter(g => byGov[g]).map(g => {
     const ds = byGov[g].sort((a,b) => a.n.localeCompare(b.n, "ar"));
     for(const dd of ds) dd.places.sort((a,b) => (a.type-b.type) || a.n.localeCompare(b.n, "ar"));
@@ -2242,7 +2256,7 @@ function selectPlaceObj(o){
   const r = o.ref || GOV_REF[o.g] || {la:o.la, lo:o.lo, el:0};
   S.custom = {id:"__loc", n:o.n, delegName:o.delegName || o.n, g:o.g,
     la:o.la, lo:o.lo, pla:r.la, plo:r.lo, el:r.el, deleg:true, refDeleg:!!o.ref};
-  S.cityId = "__loc";
+  S.cityId = "__loc"; S.placeChosen = true;
   cityQuery = ""; hierBrowsing = false; searchDismissed = false;
   hierState = {gov:null, deleg:null};
   commit(true);
@@ -2321,7 +2335,7 @@ function renderSettings(){
   settingsDirty = false;
   const exactOk = bridge(a => a.canScheduleExact ? !!a.canScheduleExact() : true);
   const showWarn = S.adhan && exactOk === false;
-  const favs = CITIES.slice(0, 9);
+  const favs = ["sfax","tunis","sousse","monastir","kairouan","gabes","bizerte","nabeul"].map(id => CITIES.find(c => c.id === id)).filter(Boolean);
   const customChip = (S.custom && S.cityId === "__loc")
     ? `<button class="chip on" data-city="__loc">${placeContext(S.custom)} · موقعي</button>` : "";
   el("settingsBody").innerHTML = `
@@ -2330,7 +2344,7 @@ function renderSettings(){
     <div class="set-card">
       <div class="set-block">
         <p class="cap">البلاصة</p>
-        <p class="desc">اختر بلاصتك بالترتيب: الولاية، وبعدها المعتمدية، وبعدها قريتك، وإلا حدّد موقعك بالضبط. مواقيت كل قرية على مرجع معتمديتها، مثلا المرادسة تتبع جبنيانة، والولاية للتصنيف برك.</p>
+        <p class="desc">المواقيت افتراضيًا على صفاقس ويظهر «موقعي بالضبط» حتى تحدّد موقعك فتظهر بلاصتك أنت، أو اخترها يدويًا؛ ومواقيت كل قرية على مرجع معتمديتها.</p>
         <button class="big-btn" id="locBtn2" style="margin-bottom:10px">${icon("pin")} حدّد موقعي بالضبط</button>
         <div class="chips" style="margin-bottom:10px">${customChip}${favs.map(c =>
           `<button class="chip${c.id===S.cityId?" on":""}" data-city="${c.id}">${c.n}</button>`).join("")}</div>
@@ -2504,8 +2518,8 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صار التنقّل بين أقسام التطبيق أسرع وأخفّ، حتى مع التنقّل المتكرّر بسرعة،
-        مع بقاء مواقيت كل قرية على مرجع معتمديتها وفق النموذج الرسمي.
+        <p class="desc">صارت المواقيت افتراضيًا على صفاقس مع وسم «موقعي بالضبط» عند أول فتح،
+        فإذا حدّدت موقعك ظهرت بلاصتك أنت بمواقيت معتمديتها، وإذا لم تحدّده بقيت المواقيت على صفاقس حتى تختار بلاصتك.
         ميقاتنا يعمل دون إنترنت، وبياناتك تبقى في هاتفك.</p>
       </div>
       <div style="margin-top:14px">
@@ -2521,7 +2535,7 @@ function renderSettings(){
       <div class="credit">
         <div class="credit-powered" dir="ltr">powered by</div>
         <div class="credit-badge" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M12 5c3.2 1.6 5 4.2 5 7H7c0-2.8 1.8-5.4 5-7z"/><path d="M5 21h14"/><path d="M7 21v-6h10v6"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></svg><span>Ahmed Yassine Mansour</span></div>
-        <div class="credit-ver">نسخة الويب 1.8</div>
+        <div class="credit-ver">نسخة الويب 1.9</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
@@ -2576,7 +2590,7 @@ function commit(reschedule){
   dayCache = null;
   if(currentTab === "settings") renderSettings(); else settingsDirty = true;
   refreshBells(); lastDayKey = ""; lastMinuteKey = ""; tick(); updateQibla();
-  el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>"; el("cityBtn").title = placeContext(city());
+  refreshPlaceBtn();
   renderFriday();
   if(ramRenderedKey) renderRamadan(); else renderRamCompact(ramadanCalc(Date.now()), fastState(Date.now()));
   renderTabs();
@@ -2731,8 +2745,9 @@ el("tabs").addEventListener("click", e => {
 })();
 el("monthBtn").innerHTML = icon("cal") + "جدول الشهر";
 el("shareBtn").innerHTML = icon("share") + "مشاركة المواقيت";
-el("cityBtn").innerHTML = icon("pin") + "<span>" + city().n + "</span>"; el("cityBtn").title = placeContext(city());
+refreshPlaceBtn();
 el("cityBtn").addEventListener("click", () => {
+  if(!S.placeChosen){ openLoc(); return; }
   goTab("settings");
   const g = el("grp-city"); if(g) g.scrollIntoView({behavior:"smooth", block:"start"});
 });
@@ -2773,9 +2788,8 @@ function findLocality(lat, lon, list){
     if(score < bestScore){ bestScore = score; bestDist = dist; best = {n:name, type:type, dist:dist}; }
   };
   for(const x of list) consider(x[0], x[1], x[2], x[3], 0);
-  /* المرادسة وجيرانها: موش الكل في OSM، وإحداثياتهم مؤكدة عندنا،
-     فنعطيوهم أولوية باش ماتا يلقى «المرادسة» بالضبط موش أقرب قرية أخرى */
-  for(const c of CITIES.slice(0, 9)) consider(c.n, c.la, c.lo, 2, 1.2);
+  /* بلايص بمرجع صريح: أولوية صغيرة في مطابقة الموقع داخل الهاتف */
+  for(const c of LOCAL_PLACES) consider(c.n, c.la, c.lo, 2, 1.2);
   if(!best || bestDist > LOC_RADIUS[best.type]) return null;
   return best;
 }
@@ -2810,7 +2824,7 @@ function applyLocation(lat, lon){
     const name = loc ? loc.n : d.n;
     S.custom = {id:"__loc", n:name, delegName:d.n, g:d.g, la:lat, lo:lon,
       pla: (d.r||d.c)[0], plo: (d.r||d.c)[1], el: d.r ? d.r[2] : (d.e||0), deleg:true, refDeleg:true};
-    S.cityId = "__loc";
+    S.cityId = "__loc"; S.placeChosen = true;
     closeLoc(); commit(true);
     toast("موقعك: " + placeContext(S.custom).replace(" — ", "، "));
     goTab("home");
@@ -2956,7 +2970,7 @@ el("settingsBody").addEventListener("click", e => {
     renderSettings(); return;
   }
   const d = (t.closest("button") || {}).dataset || {};
-  if(d.city){ S.cityId = d.city; commit(true); }
+  if(d.city){ S.cityId = d.city; S.placeChosen = true; commit(true); }
   else if(d.method){ S.method = d.method; commit(true); }
   else if(d.madhhab && MADHHABS[d.madhhab]){ S.madhhab = d.madhhab; S.asr = MADHHABS[d.madhhab].asr; commit(true); }
   else if(d.hijri != null){ S.hijriOffset = +d.hijri; commit(false); }
