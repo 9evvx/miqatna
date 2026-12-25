@@ -4,7 +4,7 @@
    - بقية الملفات: الذاكرة مع تحديث في الخلفية.
    كل إصدار جديد: بدّل رقم النسخة تحت، والذاكرات القديمة تتمسح وحدها. */
 "use strict";
-var VERSION = "miqatna-web-v9";
+var VERSION = "miqatna-web-v10";
 var SHELL = [
   "./", "index.html", "web.js", "manifest.webmanifest",
   "fontone.woff2", "mihrab.webp", "logo-miqatna.webp",

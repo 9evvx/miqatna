@@ -1,7 +1,1 @@
-{
-    "apkUrl": "https://github.com/9evvx/miqatna/releases/download/v3.24/Miqatna-3.24.apk",
-    "mandatory": false,
-    "notes": "صار رصد التحديثات أسرع في ميقاتنا: يتحقّق التطبيق من وجود إصدار جديد عند كل دخول إليه، فإذا صدر تحديث ظهر لك عند فتح التطبيق دون انتظار، مع بقاء الفحص اليومي في الخلفية وإشعاره.",
-    "versionCode": 54,
-    "versionName": "3.24"
-}
+{"apkUrl":"https://github.com/9evvx/miqatna/releases/download/v3.25/Miqatna-3.25.apk","mandatory":false,"notes":"صارت مواقيت كل قرية على مرجع معتمديتها وفق النموذج الرسمي للمعهد الوطني للرصد الجوي، فتطابق أوقات مساجد جهتك بدقة أكبر. وأُصلح ظهور نافذة الموقع عند الدخول، مع تحسينات في الاستقرار والخفة.","versionCode":55,"versionName":"3.25"}
