@@ -23,6 +23,7 @@
 </script>
 <link rel="preload" href="fonts/thmanyah-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/mostakbal-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ts-ateq-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -181,6 +182,8 @@ try{
 
   /* نظام الخطوط: عناوين Mostakbal، نصوص ثمانية سانس، إعدادات وأرقام IBM Plex،
      أذكار وإلهام اليوم وسورة الكهف بخط نسخ قرآني واحد */
+  @font-face{ font-family:"MiqatnaTitle"; src:url("fonts/ts-ateq-regular.woff2") format("woff2");
+    font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaHeading"; src:url("fonts/mostakbal-regular.woff2") format("woff2");
     font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaSans"; src:url("fonts/thmanyah-sans-regular.woff2") format("woff2");
@@ -235,7 +238,7 @@ try{
   .brand{display:flex; align-items:center; gap:11px; min-width:0;}
   .logo{width:48px; height:48px; border-radius:16px; flex:0 0 auto; object-fit:cover;
     border:1px solid var(--line); box-shadow:var(--shadow);}
-  .brand h1{margin:0; font-size:18px; font-weight:400; letter-spacing:0;}
+  .brand h1{margin:0; font-family:"MiqatnaTitle","MiqatnaHeading","MiqatnaSans","Noto Sans Arabic",sans-serif; font-size:22px; font-weight:400; letter-spacing:0;}
   .brand p{margin:2px 0 0; font-size:11.5px; color:var(--dim);}
   .city-chip{flex:0 0 auto; display:flex; align-items:center; gap:6px;
     background:var(--surface); color:var(--accent2); border:1px solid var(--line);
@@ -998,7 +1001,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.17</div>
+        <div class="credit-ver">نسخة الويب 1.18</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -2567,7 +2570,7 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صارت خطوط ميقاتنا أوضح وأكثر توازنًا: أسماء الصلوات والعناوين بخط هادئ مريح، وإلهام اليوم وسورة الكهف بخط قرآني واضح، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
+        <p class="desc">صار عنوان ميقاتنا بخط جديد أوضح وأكثر توازنًا، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2583,7 +2586,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.17</div>
+        <div class="credit-ver">نسخة الويب 1.18</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
