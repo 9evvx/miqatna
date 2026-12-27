@@ -21,6 +21,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ميقاتنا","operatingSystem":"Android, Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TND"},"author":{"@type":"Person","name":"Ahmed Yassine Mansour"},"url":"https://9evvx.github.io/miqatna/","downloadUrl":"https://9evvx.github.io/miqatna/download.html","description":"ميقاتنا — مواقيت الصلاة والأذان في تونس، مواقيت مطابقة للجوامع ويعمل دون إنترنت."}
 </script>
+<link rel="preload" href="fonts/thmanyah-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyah-display-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -177,10 +179,24 @@ try{
     --rim:rgba(255,255,255,0.14);
   }
 
-  @font-face{ font-family:"MiqatnaDigits"; src:local("Roboto"),local("Arial"),local("Helvetica Neue"),local("Segoe UI");
-    unicode-range:U+0030-0039; font-weight:100 900; font-style:normal; }
-  @font-face{ font-family:"Fontone"; src:url("fontone.woff2") format("woff2");
-    font-weight:400; font-style:normal; font-display:swap; }
+  /* نظام الخطوط: عناوين ثمانية، نصوص ثمانية سانس، إعدادات وأرقام IBM Plex،
+     أذكار بخط نسخ قرآني، وسورة الكهف بخط مصحف بعلامات الوقف */
+  @font-face{ font-family:"MiqatnaDisplay"; src:url("fonts/thmanyah-display-bold.woff2") format("woff2");
+    font-weight:700 900; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaSans"; src:url("fonts/thmanyah-sans-regular.woff2") format("woff2");
+    font-weight:400 600; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaSans"; src:url("fonts/thmanyah-sans-bold.woff2") format("woff2");
+    font-weight:700 900; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaPlex"; src:url("fonts/plex-arabic-regular.woff2") format("woff2");
+    font-weight:400 500; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaPlex"; src:url("fonts/plex-arabic-semibold.woff2") format("woff2");
+    font-weight:600 900; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaDigits"; src:url("fonts/plex-arabic-semibold.woff2") format("woff2");
+    unicode-range:U+0030-0039; font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaNaskh"; src:url("fonts/quran-naskh.woff2") format("woff2");
+    font-weight:400 700; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaMushaf"; src:url("fonts/quran-mushaf.woff2") format("woff2");
+    font-weight:400 700; font-style:normal; font-display:swap; }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0;}
   body{
@@ -188,7 +204,7 @@ try{
     background:
       radial-gradient(900px 470px at 50% -12%, var(--glow) 0%, transparent 62%),
       linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
-    font-family:"MiqatnaDigits","Fontone","Noto Naskh Arabic","Droid Arabic Naskh","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:"MiqatnaDigits","MiqatnaSans","Noto Sans Arabic","Droid Arabic Naskh",system-ui,-apple-system,"Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;
     padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + var(--navH) + 26px);
     transition:background .35s, color .35s;
@@ -197,6 +213,20 @@ try{
   button{font-family:inherit; cursor:pointer; color:inherit;}
   svg.ic{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
   .num{font-variant-numeric:tabular-nums;}
+  h1,h2,h3,.next-name,.row .name,.card-head h3,.set-group > h2,.inspire-head h3,
+  .friday-head h3,.brand h1,.sheet h2,.dua-card h3{
+    font-family:"MiqatnaDigits","MiqatnaDisplay","MiqatnaSans","Noto Sans Arabic",sans-serif; }
+  .set-block,.set-block .desc,.desc,.note,.azkar-hint,.zikr .note,.zikr .rep,
+  .hero-sub,.lbl,.pill,.row .tag,.nightgrid .k,.tasbih-stats .k,.friday-sub,
+  .friday-cell .k,.friday-cell .s,.inspire-ref,.dua-card .r,.credit-ver,.upd-status{
+    font-family:"MiqatnaDigits","MiqatnaPlex","MiqatnaSans","Noto Sans Arabic",sans-serif; }
+  .countdown,.row .time,.nightgrid .v,.tasbih-stats .v,.tap-core .n,.tap-core .of,
+  .zikr .count,.friday-cell .v,.time-box input,.az-progress .txt{
+    font-family:"MiqatnaPlex","MiqatnaSans",sans-serif; font-variant-numeric:tabular-nums; }
+  .zikr .t,.dua-card .t,.inspire-txt,.tap-core .dhikr{
+    font-family:"MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif; }
+  .kahf-ayah,.inspire-txt.quran{
+    font-family:"MiqatnaMushaf","MiqatnaNaskh","Noto Naskh Arabic",serif; }
   .page{display:none;}
   .zikr,.set-group,.page .card{content-visibility:auto; contain-intrinsic-size:auto 180px;}
   .page.on{display:block; animation:fade .16s ease;}
@@ -970,7 +1000,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.15</div>
+        <div class="credit-ver">نسخة الويب 1.16</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -2539,7 +2569,7 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صار الأذان أثبت مع إغلاق الشاشة، ويظهر حجم التحديث قبل تنزيله، وتوحّدت الأرقام في التطبيق والموقع، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
+        <p class="desc">صارت خطوط ميقاتنا أجمل وأوضح في التطبيق والموقع: عناوين أنيقة، ونصوص مريحة للعين، وأذكار بخط قرآني واضح التشكيل، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2555,7 +2585,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.15</div>
+        <div class="credit-ver">نسخة الويب 1.16</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
