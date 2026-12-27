@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ميقاتنا","operatingSystem":"Android, Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TND"},"author":{"@type":"Person","name":"Ahmed Yassine Mansour"},"url":"https://9evvx.github.io/miqatna/","downloadUrl":"https://9evvx.github.io/miqatna/download.html","description":"ميقاتنا — مواقيت الصلاة والأذان في تونس، مواقيت مطابقة للجوامع ويعمل دون إنترنت."}
 </script>
 <link rel="preload" href="fonts/thmanyah-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/thmanyah-display-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mostakbal-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -179,10 +179,10 @@ try{
     --rim:rgba(255,255,255,0.14);
   }
 
-  /* نظام الخطوط: عناوين ثمانية، نصوص ثمانية سانس، إعدادات وأرقام IBM Plex،
-     أذكار بخط نسخ قرآني، وسورة الكهف بخط مصحف بعلامات الوقف */
-  @font-face{ font-family:"MiqatnaDisplay"; src:url("fonts/thmanyah-display-bold.woff2") format("woff2");
-    font-weight:700 900; font-style:normal; font-display:swap; }
+  /* نظام الخطوط: عناوين Mostakbal، نصوص ثمانية سانس، إعدادات وأرقام IBM Plex،
+     أذكار وإلهام اليوم وسورة الكهف بخط نسخ قرآني واحد */
+  @font-face{ font-family:"MiqatnaHeading"; src:url("fonts/mostakbal-regular.woff2") format("woff2");
+    font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaSans"; src:url("fonts/thmanyah-sans-regular.woff2") format("woff2");
     font-weight:400 600; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaSans"; src:url("fonts/thmanyah-sans-bold.woff2") format("woff2");
@@ -194,8 +194,6 @@ try{
   @font-face{ font-family:"MiqatnaDigits"; src:url("fonts/plex-arabic-semibold.woff2") format("woff2");
     unicode-range:U+0030-0039; font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaNaskh"; src:url("fonts/quran-naskh.woff2") format("woff2");
-    font-weight:400 700; font-style:normal; font-display:swap; }
-  @font-face{ font-family:"MiqatnaMushaf"; src:url("fonts/quran-mushaf.woff2") format("woff2");
     font-weight:400 700; font-style:normal; font-display:swap; }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0;}
@@ -215,7 +213,7 @@ try{
   .num{font-variant-numeric:tabular-nums;}
   h1,h2,h3,.next-name,.row .name,.card-head h3,.set-group > h2,.inspire-head h3,
   .friday-head h3,.brand h1,.sheet h2,.dua-card h3{
-    font-family:"MiqatnaDigits","MiqatnaDisplay","MiqatnaSans","Noto Sans Arabic",sans-serif; }
+    font-family:"MiqatnaDigits","MiqatnaHeading","MiqatnaSans","Noto Sans Arabic",sans-serif; }
   .set-block,.set-block .desc,.desc,.note,.azkar-hint,.zikr .note,.zikr .rep,
   .hero-sub,.lbl,.pill,.row .tag,.nightgrid .k,.tasbih-stats .k,.friday-sub,
   .friday-cell .k,.friday-cell .s,.inspire-ref,.dua-card .r,.credit-ver,.upd-status{
@@ -226,7 +224,7 @@ try{
   .zikr .t,.dua-card .t,.inspire-txt,.tap-core .dhikr{
     font-family:"MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif; }
   .kahf-ayah,.inspire-txt.quran{
-    font-family:"MiqatnaMushaf","MiqatnaNaskh","Noto Naskh Arabic",serif; }
+    font-family:"MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif; letter-spacing:0; }
   .page{display:none;}
   .zikr,.set-group,.page .card{content-visibility:auto; contain-intrinsic-size:auto 180px;}
   .page.on{display:block; animation:fade .16s ease;}
@@ -237,7 +235,7 @@ try{
   .brand{display:flex; align-items:center; gap:11px; min-width:0;}
   .logo{width:48px; height:48px; border-radius:16px; flex:0 0 auto; object-fit:cover;
     border:1px solid var(--line); box-shadow:var(--shadow);}
-  .brand h1{margin:0; font-size:17px; font-weight:800;}
+  .brand h1{margin:0; font-size:18px; font-weight:400; letter-spacing:0;}
   .brand p{margin:2px 0 0; font-size:11.5px; color:var(--dim);}
   .city-chip{flex:0 0 auto; display:flex; align-items:center; gap:6px;
     background:var(--surface); color:var(--accent2); border:1px solid var(--line);
@@ -274,7 +272,7 @@ try{
   .card{background:var(--surface); border:1px solid var(--line2); border-radius:var(--radius);
     margin-top:14px; overflow:hidden; box-shadow:var(--shadow); transition:background .35s;}
   .card-head{display:flex; align-items:center; justify-content:space-between; padding:15px 16px 10px;}
-  .card-head h3{margin:0; font-size:13.5px; font-weight:800; color:var(--accent2);}
+  .card-head h3{margin:0; font-size:15px; font-weight:400; letter-spacing:0; color:var(--accent2);}
   .card-head small{font-size:11px; color:var(--dim);}
   .row{display:flex; align-items:center; gap:12px; padding:12px 14px;
     border-bottom:1px solid var(--line2); transition:background .25s, opacity .25s;}
@@ -282,7 +280,7 @@ try{
   .row .ico{width:40px; height:40px; border-radius:13px; flex:0 0 auto; display:grid; place-items:center;
     background:var(--surface2); border:1px solid var(--line2); color:var(--accent2);}
   .row .ico svg{width:21px; height:21px;}
-  .row .name{flex:1; font-size:15.5px; font-weight:700; min-width:0;}
+  .row .name{flex:1; font-size:17px; font-weight:400; letter-spacing:0; min-width:0;}
   .row .tag{font-size:11px; color:var(--dim); margin-top:2px; font-weight:500;}
   .row .time{font-size:19px; font-weight:800; font-variant-numeric:tabular-nums;}
   .row.passed{opacity:.45;}
@@ -669,7 +667,7 @@ try{
   .hero-glass::before{content:""; position:absolute; top:0; left:8%; right:8%; height:55%;
     border-radius:26px 26px 60% 60%; pointer-events:none;
     background:linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0)); }
-  .next-name{ font-size:26px; margin:0; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+  .next-name{ font-size:25px; font-weight:400; letter-spacing:0; margin:0; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.55); }
   .countdown{ font-size:50px; color:#f6dfa4; }
   .hero-sub{ color:#e8ecff; }
   .progress{ margin-top:13px; background:rgba(255,255,255,.22);
@@ -742,8 +740,8 @@ try{
   .inspire-head svg{ width:19px; height:19px; color:var(--accent); }
   .inspire .seg{ margin-bottom:13px; }
   .inspire .seg button{ padding:9px 4px; font-size:13px; }
-  .inspire-txt{ font-size:17.5px; line-height:2.15; font-weight:500; margin:0; }
-  .inspire-txt.quran{ font-size:19px; text-align:center; line-height:2.25; }
+  .inspire-txt{ font-size:17.5px; line-height:2.05; letter-spacing:0; font-weight:500; margin:0; }
+  .inspire-txt.quran{ font-size:19px; text-align:center; line-height:2.05; letter-spacing:0; }
   .inspire-ref{ font-size:11.5px; color:var(--dim); font-weight:800; margin-top:11px; text-align:center; }
   .inspire-ref b{ color:var(--accent2); }
   .share-mini{ display:flex; align-items:center; gap:6px; }
@@ -769,7 +767,7 @@ try{
     font-size:15px; font-weight:800; cursor:pointer; transition:transform .08s; }
   .salawat-btn:active{ transform:scale(.985); }
   .salawat-btn small{ display:block; font-size:11.5px; color:var(--dim); font-weight:700; margin-top:3px; }
-  .kahf-ayah{ font-size:19px; line-height:2.25; padding:12px 6px; border-bottom:1px solid var(--line2);
+  .kahf-ayah{ font-size:19px; line-height:2.05; letter-spacing:0; padding:12px 6px; border-bottom:1px solid var(--line2);
     cursor:pointer; border-radius:12px; }
   .kahf-ayah .no{ display:inline-grid; place-items:center; min-width:26px; height:26px; padding:0 4px;
     border:1px solid var(--line); border-radius:99px; font-size:11px; font-weight:800;
@@ -811,7 +809,7 @@ try{
   .ram-grid .v{ font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; }
   .ram-grid .cell.hl .v{ color:var(--accent2); }
   .dua-card{ padding:18px; text-align:center; }
-  .dua-card .t{ font-size:17.5px; line-height:2.15; margin:0; }
+  .dua-card .t{ font-size:17.5px; line-height:2.05; letter-spacing:0; margin:0; }
   .dua-card .r{ font-size:11px; color:var(--dim); margin-top:9px; font-weight:700; }
   .imsakia-wrap{ padding:0 8px 12px; overflow-x:auto; }
   .imsakia-wrap .mtable td{ font-size:11px; padding:7px 1px; }
@@ -1000,7 +998,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.16</div>
+        <div class="credit-ver">نسخة الويب 1.17</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -2569,7 +2567,7 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صارت خطوط ميقاتنا أجمل وأوضح في التطبيق والموقع: عناوين أنيقة، ونصوص مريحة للعين، وأذكار بخط قرآني واضح التشكيل، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
+        <p class="desc">صارت خطوط ميقاتنا أوضح وأكثر توازنًا: أسماء الصلوات والعناوين بخط هادئ مريح، وإلهام اليوم وسورة الكهف بخط قرآني واضح، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2585,7 +2583,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.16</div>
+        <div class="credit-ver">نسخة الويب 1.17</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
