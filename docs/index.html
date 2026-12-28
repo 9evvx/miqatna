@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ميقاتنا","operatingSystem":"Android, Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TND"},"author":{"@type":"Person","name":"Ahmed Yassine Mansour"},"url":"https://9evvx.github.io/miqatna/","downloadUrl":"https://9evvx.github.io/miqatna/download.html","description":"ميقاتنا — مواقيت الصلاة والأذان في تونس، مواقيت مطابقة للجوامع ويعمل دون إنترنت."}
 </script>
 <link rel="preload" href="fonts/thmanyah-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/mostakbal-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyah-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ts-ateq-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -180,11 +180,12 @@ try{
     --rim:rgba(255,255,255,0.14);
   }
 
-  /* نظام الخطوط: عناوين Mostakbal، نصوص ثمانية سانس، إعدادات وأرقام IBM Plex،
-     أذكار وإلهام اليوم وسورة الكهف بخط نسخ قرآني، والمصحف بخط Amiri Quran */
+  /* نظام الخطوط: عناوين وأسماء صلوات ثمانية سانس العريض، نصوص ثمانية سانس،
+     إعدادات وأرقام IBM Plex، أذكار وإلهام اليوم وسورة الكهف بخط نسخ قرآني،
+     والمصحف بخط me_quran القرآني */
   @font-face{ font-family:"MiqatnaTitle"; src:url("fonts/ts-ateq-regular.woff2") format("woff2");
     font-weight:100 900; font-style:normal; font-display:swap; }
-  @font-face{ font-family:"MiqatnaHeading"; src:url("fonts/mostakbal-regular.woff2") format("woff2");
+  @font-face{ font-family:"MiqatnaHeading"; src:url("fonts/thmanyah-sans-bold.woff2") format("woff2");
     font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaSans"; src:url("fonts/thmanyah-sans-regular.woff2") format("woff2");
     font-weight:400 600; font-style:normal; font-display:swap; }
@@ -198,7 +199,7 @@ try{
     unicode-range:U+0030-0039; font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaNaskh"; src:url("fonts/quran-naskh.woff2") format("woff2");
     font-weight:400 700; font-style:normal; font-display:swap; }
-  @font-face{ font-family:"MiqatnaMushaf"; src:url("fonts/amiri-quran.woff2") format("woff2");
+  @font-face{ font-family:"MiqatnaMushaf"; src:url("fonts/me-quran.woff2") format("woff2");
     font-weight:400 700; font-style:normal; font-display:swap; }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0;}
@@ -253,7 +254,7 @@ try{
   /* ============ البطاقة الرئيسية: صورة الجامع ============ */
   .hero{position:relative; overflow:hidden; border-radius:28px; border:1px solid rgba(217,178,106,.45);
     box-shadow:0 20px 50px rgba(2,5,18,.45); color:#fdf8ec; isolation:isolate;}
-  .hero .bgimg{position:absolute; inset:0; background:url("mihrab.webp") 50% 10%/cover no-repeat; z-index:-2;}
+  .hero .bgimg{position:absolute; inset:0; background:url("mihrab.webp") calc(50% - 9px) 10%/cover no-repeat; z-index:-2;}
   .hero .veil{position:absolute; inset:0; z-index:-1;
     background:linear-gradient(180deg, rgba(6,10,30,.62) 0%, rgba(6,10,30,.78) 52%, rgba(5,8,24,.94) 100%);}
   .hero::after{content:""; position:absolute; inset:7px; border:1px solid rgba(240,214,154,.35);
@@ -277,7 +278,7 @@ try{
   .card{background:var(--surface); border:1px solid var(--line2); border-radius:var(--radius);
     margin-top:14px; overflow:hidden; box-shadow:var(--shadow); transition:background .35s;}
   .card-head{display:flex; align-items:center; justify-content:space-between; padding:15px 16px 10px;}
-  .card-head h3{margin:0; font-size:15px; font-weight:400; letter-spacing:0; color:var(--accent2);}
+  .card-head h3{margin:0; font-size:15px; font-weight:800; letter-spacing:0; color:var(--accent2);}
   .card-head small{font-size:11px; color:var(--dim);}
   .row{display:flex; align-items:center; gap:12px; padding:12px 14px;
     border-bottom:1px solid var(--line2); transition:background .25s, opacity .25s;}
@@ -285,7 +286,12 @@ try{
   .row .ico{width:40px; height:40px; border-radius:13px; flex:0 0 auto; display:grid; place-items:center;
     background:var(--surface2); border:1px solid var(--line2); color:var(--accent2);}
   .row .ico svg{width:21px; height:21px;}
-  .row .name{flex:1; font-size:17px; font-weight:400; letter-spacing:0; min-width:0;}
+  /* thmanyah يرسم الحروف أعلى من صندوقها: قياس حبر الحروف بيّن أن الاسم
+     يحتاج 10.5px ليتطابق مركزه مع مركز أيقونة الصلاة. ننزّلو الكتلة 9px
+     والاسم وحده 1.5px إضافية، حتى يبقى الوسم تحتها متوازنًا في الصف */
+  .row .name{flex:1; font-size:16.5px; font-weight:800; letter-spacing:0; min-width:0;
+    transform:translateY(9px);}
+  .row [data-name]{display:inline-block; transform:translateY(1.5px);}
   .row .tag{font-size:11px; color:var(--dim); margin-top:2px; font-weight:500;}
   .row .time{font-size:19px; font-weight:800; font-variant-numeric:tabular-nums;}
   .row.passed{opacity:.45;}
@@ -650,9 +656,11 @@ try{
     margin:4px auto 16px; border:none; box-shadow:none; }
 
   /* ============ البطاقة الرئيسية: محراب الجامع في المنتصف ============ */
+  /* الصورة مزاحة 9px لليسار: إطار المحراب في الصورة الأصلية يمين المركز،
+     وهكا يتساوى تباعد الجدار الأبيض يمينًا ويسارًا (3.38) */
   .hero{ border-radius:32px; border:1px solid var(--rim);
     box-shadow:0 24px 56px rgba(0,0,0,.42), inset 0 1px 0 var(--spec); }
-  .hero .bgimg{ background:url("mihrab.webp") 50% 10%/cover no-repeat;
+  .hero .bgimg{ background:url("mihrab.webp") calc(50% - 9px) 10%/cover no-repeat;
 }
   .hero .veil{ background:linear-gradient(180deg, rgba(4,6,20,.20) 0%, rgba(4,6,20,0) 22%,
       rgba(4,6,20,0) 52%, rgba(4,6,20,.30) 80%, rgba(4,6,20,.55) 100%); }
@@ -672,7 +680,7 @@ try{
   .hero-glass::before{content:""; position:absolute; top:0; left:8%; right:8%; height:55%;
     border-radius:26px 26px 60% 60%; pointer-events:none;
     background:linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0)); }
-  .next-name{ font-size:25px; font-weight:400; letter-spacing:0; margin:0; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+  .next-name{ font-size:24px; font-weight:800; letter-spacing:0; margin:0; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.55); }
   .countdown{ font-size:50px; color:#f6dfa4; }
   .hero-sub{ color:#e8ecff; }
   .progress{ margin-top:13px; background:rgba(255,255,255,.22);
@@ -686,9 +694,9 @@ try{
     background:linear-gradient(155deg, var(--surface2), var(--navbg) 60%);
     box-shadow:0 20px 48px rgba(0,0,0,.34), inset 0 1.5px 0 var(--spec), inset 0 -1px 0 rgba(255,255,255,.08);
     padding:7px; gap:2px; }
-  nav.tabs button{ border-radius:23px; font-size:10.5px; min-height:56px; padding:6px 1px 5px;
+  nav.tabs button{ border-radius:23px; font-size:10px; min-height:56px; padding:6px 0 5px; white-space:nowrap;
     border:1px solid transparent; }
-  nav.tabs button svg{ width:22px; height:22px; }
+  nav.tabs button svg{ width:20px; height:20px; }
   nav.tabs button.on{ color:var(--accent2);
     background:linear-gradient(160deg, var(--spec), var(--surface2) 62%, var(--glassLo));
     border-color:var(--rim);
@@ -821,6 +829,37 @@ try{
   .mushaf-nav{ display:flex; gap:10px; margin-top:16px; }
   .mushaf-nav .big-btn{ flex:1; margin-top:0; }
   .mushaf-nav .big-btn:disabled{ opacity:.4; }
+  /* قارئ المصحف: شاشة كاملة */
+  .reader{ position:fixed; inset:0; z-index:45; background:linear-gradient(180deg,var(--bg),var(--bg2));
+    display:none; flex-direction:column; }
+  .reader.show{ display:flex; animation:fade .18s ease; }
+  .reader-bar{ display:flex; align-items:center; gap:10px; flex:0 0 auto;
+    padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 10px;
+    background:var(--navbg); border-bottom:1px solid var(--line2); }
+  .reader-bar button{ font-size:12.5px; font-weight:800; background:var(--surface2);
+    border:1px solid var(--line2); border-radius:13px; padding:9px 13px; }
+  .reader-bar .ttl{ flex:1; text-align:center; font-size:15px; font-weight:800; color:var(--accent2);
+    font-family:"MiqatnaHeading","MiqatnaSans","Noto Sans Arabic",sans-serif; }
+  .reader-font{ display:flex; gap:6px; }
+  .reader-scroll{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 22px); }
+  .reader-tools{ display:flex; align-items:center; gap:8px; max-width:540px; margin:0 auto 12px; }
+  .reader-tools .jump{ width:96px; padding:9px 10px; }
+  .reader-tools .ghost-btn{ padding:9px 14px; font-size:13px; font-weight:800; }
+  .reader-hint{ flex:1; font-size:11px; color:var(--dim); font-weight:700; text-align:end; }
+  .reader-page{ max-width:540px; margin:0 auto; position:relative;
+    background:linear-gradient(165deg,var(--glassHi),var(--surface) 55%);
+    border:1px solid var(--line); border-radius:26px; padding:22px 20px 26px;
+    box-shadow:var(--shadow), inset 0 1px 0 var(--spec); }
+  .reader-page::before{ content:""; position:absolute; inset:7px; border:1px solid var(--line2);
+    border-radius:20px; pointer-events:none; }
+  .reader-page > *{ position:relative; }
+  .reader .mushaf-nav{ max-width:540px; margin:16px auto 0; }
+  .surah-orn{ display:flex; align-items:center; gap:12px; margin:2px 0 4px; color:var(--accent); }
+  .surah-orn::before,.surah-orn::after{ content:""; flex:1; height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent); }
+  .surah-orn span{ font-size:13px; }
+
   .kahf-ayah.last{ background:var(--surface2); opacity:1; }
   .ram-compact{ display:none; padding:15px 17px; cursor:pointer; position:relative; overflow:hidden; }
   .ram-compact.show{ display:block; }
@@ -899,6 +938,100 @@ try{
     box-shadow:inset 0 1px 0 var(--spec), 0 6px 16px rgba(0,0,0,.14); border:1px solid var(--rim); }
   .dial .ticks{ opacity:.8; }
   @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+
+  /* ============ هيدر مدمج في المحراب (3.38) ============ */
+  .hero .veil{ background:linear-gradient(180deg, rgba(4,6,20,.58) 0%, rgba(4,6,20,.16) 34%,
+      rgba(4,6,20,0) 52%, rgba(4,6,20,.30) 80%, rgba(4,6,20,.55) 100%); }
+  .hero-in{ min-height:548px; padding:18px 18px 18px; }
+  .hero-spacer{ min-height:64px; }
+  .hero-brand{ position:relative; z-index:2; display:flex; flex-direction:column;
+    align-items:center; text-align:center; margin:0 0 12px; }
+  .hero-brand .logo{ width:58px; height:58px; object-fit:contain;
+    filter:drop-shadow(0 6px 16px rgba(0,0,0,.55)); }
+  .hero-brand h1{ margin:1px 0 0; font-family:"MiqatnaTitle","MiqatnaHeading","MiqatnaSans","Noto Sans Arabic",sans-serif;
+    font-size:31px; font-weight:400; line-height:1.3; letter-spacing:0; color:#fff8e7;
+    text-shadow:0 2px 16px rgba(0,0,0,.75), 0 0 26px rgba(217,178,106,.35); }
+  .hero-brand #gregDate{ margin:3px 0 0; font-size:12.5px; font-weight:700; color:#fff7e6;
+    background:rgba(8,10,28,.48); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 13px; text-shadow:0 1px 8px rgba(0,0,0,.6);
+    font-variant-numeric:tabular-nums; }
+  .hero-chips{ display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin-top:9px; }
+  .hero .city-chip{ background:rgba(8,10,28,.68); color:#f3dc9f;
+    border:1px solid rgba(255,255,255,.40); padding:8px 16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px rgba(0,0,0,.30); }
+  .hero .city-chip svg{ color:#f3dc9f; }
+
+  /* ============ المصحف: واجهة أجمل (3.38) ============ */
+  .mushaf-hero{ position:relative; overflow:hidden; text-align:center;
+    background:linear-gradient(165deg, var(--glassHi), var(--surface) 58%);
+    border:1px solid var(--line); border-radius:26px; padding:20px 18px 16px;
+    box-shadow:var(--shadow), inset 0 1px 0 var(--spec); margin-bottom:13px; }
+  .mushaf-hero::before{ content:""; position:absolute; inset:7px; border:1px solid var(--line2);
+    border-radius:20px; pointer-events:none; }
+  .mushaf-hero > *{ position:relative; }
+  .mushaf-hero .orn{ color:var(--accent); font-size:15px; line-height:1; }
+  .mushaf-hero h2{ margin:5px 0 3px; font-size:25px; font-weight:800; color:var(--accent2); letter-spacing:0; }
+  .mushaf-hero p{ margin:0 auto; max-width:400px; font-size:12.5px; color:var(--dim); line-height:1.85; }
+  .mushaf-stats{ display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .mushaf-stats span{ font-size:11.5px; font-weight:800; color:var(--accent2);
+    background:var(--surface2); border:1px solid var(--line2); border-radius:999px;
+    padding:5px 12px; font-variant-numeric:tabular-nums; }
+  .mushaf-resume{ justify-content:flex-start; text-align:start; gap:12px; padding:14px 16px;
+    margin-bottom:12px; border-radius:20px; }
+  .mushaf-resume .mr-ico{ width:42px; height:42px; flex:0 0 auto; display:grid; place-items:center;
+    border-radius:14px; font-size:17px; color:var(--accent2);
+    background:var(--surface2); border:1px solid var(--line2); }
+  .mushaf-resume .mr-txt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .mushaf-resume .mr-txt b{ font-size:14.5px; }
+  .mushaf-resume .mr-txt small{ font-size:12px; font-weight:700; opacity:.82;
+    font-variant-numeric:tabular-nums; }
+  .mushaf-resume .mr-go{ font-size:22px; line-height:1; opacity:.75; }
+  .mushaf-search{ position:relative; margin-bottom:12px; }
+  .mushaf-search svg{ position:absolute; top:50%; inset-inline-start:15px; transform:translateY(-50%);
+    width:18px; height:18px; color:var(--dim); pointer-events:none;
+    fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+  .mushaf-search .search{ margin-bottom:0; padding:14px 44px 14px 14px; border-radius:17px;
+    background:linear-gradient(152deg, var(--glassHi), var(--surface2) 135%);
+    border-color:var(--rim); box-shadow:inset 0 1px 0 var(--spec); }
+  .surah-list-card{ padding:5px 10px; }
+  .surah-row{ gap:14px; padding:13px 8px; border-radius:14px; }
+  .surah-row:last-child{ border-bottom:0; }
+  .surah-row:active{ background:var(--surface2); }
+  .surah-no{ width:33px; height:33px; border-radius:10px; transform:rotate(45deg);
+    background:linear-gradient(152deg, var(--glassHi), var(--surface2) 135%);
+    box-shadow:inset 0 1px 0 var(--spec); margin-inline:3px; }
+  .surah-no i{ font-style:normal; transform:rotate(-45deg); }
+  .surah-row .nm{ font-size:18px; line-height:1.5; }
+  .surah-row .meta{ font-size:11px; background:var(--surface2); border:1px solid var(--line2);
+    border-radius:999px; padding:4px 10px; }
+  .surah-row .chev{ color:var(--dim); font-size:19px; line-height:1; flex:0 0 auto; }
+  .surah-row.last .nm{ color:var(--accent2); }
+  .surah-row.last .surah-no{ border-color:var(--accent); color:var(--accent2); }
+  .reader-bar{ background:linear-gradient(180deg, var(--surface2), var(--navbg));
+    box-shadow:0 10px 26px rgba(0,0,0,.16); }
+  .reader-bar button{ border-radius:999px; padding:9px 15px; }
+  .reader-bar .ttl{ font-family:"MiqatnaMushaf","MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif;
+    font-size:18px; letter-spacing:0; }
+  .reader-tools{ background:linear-gradient(152deg, var(--glassHi), var(--surface) 130%);
+    border:1px solid var(--line2); border-radius:18px; padding:9px 10px;
+    box-shadow:var(--shadow), inset 0 1px 0 var(--spec); }
+  .reader-tools .jump{ border-radius:13px; margin-bottom:0; }
+  .reader-page{ border-radius:28px; padding:24px 21px 28px;
+    background:linear-gradient(168deg, var(--glassHi), var(--surface) 46%, var(--surface2) 125%); }
+  .reader-page::before{ inset:7px; border-color:var(--line); border-radius:22px; }
+  .reader-page::after{ content:""; position:absolute; inset:11px; border:1px solid var(--line2);
+    border-radius:19px; pointer-events:none; }
+  .surah-band{ text-align:center; background:var(--surface2); border:1px solid var(--line);
+    border-radius:18px; padding:12px 14px 10px; margin:0 0 6px;
+    box-shadow:inset 0 1px 0 var(--spec); }
+  .surah-band .surah-orn{ margin:0 0 2px; }
+  .surah-band .surah-title{ margin:0; font-size:23px; line-height:1.55; }
+  .surah-band .surah-sub{ margin:1px 0 0; }
+  .bismillah{ margin:12px 0 16px; line-height:1.9; }
+  .mushaf-text .ano{ min-width:25px; height:25px; border-color:var(--line);
+    background:var(--surface2); box-shadow:inset 0 1px 0 var(--spec); }
+  .mushaf-text .ayah.marked{ background:var(--surface2);
+    box-shadow:0 0 0 4px var(--surface2), 0 0 0 5px var(--line); }
 </style>
 <style id="web-css">
   /* نسخة الويب: ارتفاع ديناميكي، بلا خلفية ثابتة (تتعب Safari)،
@@ -961,20 +1094,15 @@ try{
 
   <!-- ================= الرئيسية ================= -->
   <main class="page on" id="page-home">
-    <header>
-      <div class="brand">
-        <img class="logo" src="logo-miqatna.webp" alt="ميقاتنا">
-        <div>
-          <h1>ميقاتنا</h1>
-          <p id="gregDate">—</p>
-        </div>
-      </div>
-      <div style="display:flex;gap:7px;align-items:center;flex:0 0 auto"><button class="city-chip" id="locBtn" aria-label="تحديد موقعي بالضبط" title="موقعي"></button><button class="city-chip" id="cityBtn" aria-label="تغيير المدينة"></button></div>
-    </header>
-
     <section class="hero">
       <div class="bgimg"></div><div class="veil"></div>
       <div class="hero-in">
+        <div class="hero-brand">
+          <img class="logo" src="logo-miqatna.webp" alt="ميقاتنا">
+          <h1>ميقاتنا</h1>
+          <p id="gregDate">—</p>
+          <div class="hero-chips"><button class="city-chip" id="locBtn" aria-label="تحديد موقعي بالضبط" title="موقعي"></button><button class="city-chip" id="cityBtn" aria-label="تغيير المدينة"></button></div>
+        </div>
         <div class="hero-top">
           <span class="lbl">الصلاة القادمة</span>
           <span class="pill" id="hijri">—</span>
@@ -1046,7 +1174,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.19</div>
+        <div class="credit-ver">نسخة الويب 1.20</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -1058,11 +1186,6 @@ try{
   <main class="page" id="page-azkar">
     <h2 class="page-title">الأذكار</h2>
     <p class="page-sub">حصن المسلم — اضغط على البطاقة مع كل مرة تقرأ فيها الذكر، ويُحفظ تقدّمك لليوم تلقائيًا.</p>
-    <div class="card mushaf-card" id="mushafCard" role="button" aria-label="فتح المصحف">
-      <div class="mushaf-head"><span id="mushafIco"></span><h3>المصحف</h3></div>
-      <p>القرآن الكريم كاملًا، 114 سورة، للقراءة دون إنترنت مع حفظ موضعك.</p>
-      <div class="mushaf-last" id="mushafLast"></div>
-    </div>
     <div class="seg" id="azSeg"></div>
     <div class="az-progress">
       <span class="txt" id="azTxt">0 / 0</span>
@@ -1072,6 +1195,22 @@ try{
     <p class="azkar-hint" id="azHint"></p>
     <div id="azList"></div>
     <div class="az-done-msg" id="azDone">تقبّل الله منك<br><small style="color:var(--dim);font-weight:600">أتممت أذكارك لليوم، بارك الله في يومك وليلتك.</small></div>
+  </main>
+
+  <!-- ================= المصحف ================= -->
+  <main class="page" id="page-mushaf">
+    <div class="mushaf-hero">
+      <div class="orn">۞</div>
+      <h2>المصحف</h2>
+      <p>القرآن الكريم كاملًا للقراءة دون إنترنت، مع حفظ موضعك والرجوع إليه متى شئت.</p>
+      <div class="mushaf-stats"><span id="mushafCount">114 سورة · 6236 آية</span><span>دون إنترنت</span><span>حفظ الموضع</span></div>
+    </div>
+    <button class="big-btn mushaf-resume" id="mushafResume" style="display:none"></button>
+    <div class="mushaf-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input class="search" id="mushafSearch" type="search" placeholder="ابحث برقم السورة أو اسمها" autocomplete="off">
+    </div>
+    <div class="card surah-list-card"><div id="surahList"></div></div>
   </main>
 
   <!-- ================= التسبيح ================= -->
@@ -1166,27 +1305,22 @@ try{
   <button class="big-btn plain" id="kahfClose" style="margin-top:10px">إغلاق</button>
 </div>
 
-<div class="backdrop" id="mushafBackdrop"></div>
-<div class="sheet mushaf-sheet" id="mushafSheet" role="dialog" aria-label="المصحف">
-  <div class="grab"></div>
-  <div id="mushafListView">
-    <div class="mnav"><span class="ttl">المصحف</span><span id="mushafCount" style="font-size:12px;font-weight:800;color:var(--dim)"></span></div>
-    <button class="big-btn" id="mushafResume" style="display:none;margin-bottom:12px"></button>
-    <input class="search" id="mushafSearch" type="search" placeholder="ابحث برقم السورة أو اسمها" autocomplete="off">
-    <div id="surahList" style="margin-top:6px"></div>
-    <button class="big-btn plain" id="mushafClose" style="margin-top:14px">إغلاق</button>
+<div class="reader" id="mushafReader" role="dialog" aria-label="قراءة المصحف">
+  <div class="reader-bar">
+    <button id="mushafBack">‹ السور</button>
+    <span class="ttl" id="mushafReadTtl"></span>
+    <span class="reader-font">
+      <button id="fontDown" aria-label="تصغير الخط">A-</button>
+      <button id="fontUp" aria-label="تكبير الخط">A+</button>
+    </span>
   </div>
-  <div id="mushafReadView" style="display:none">
-    <div class="mnav"><button id="mushafBack">‹ السور</button><span class="ttl" id="mushafReadTtl"></span><span></span></div>
-    <div class="mushaf-tools">
-      <button class="ghost-btn" id="fontDown" aria-label="تصغير الخط">A-</button>
-      <button class="ghost-btn" id="fontUp" aria-label="تكبير الخط">A+</button>
-      <span class="sp"></span>
+  <div class="reader-scroll" id="readerScroll">
+    <div class="reader-tools">
       <input class="search jump" id="ayahJump" type="number" inputmode="numeric" min="1" placeholder="رقم الآية">
       <button class="ghost-btn" id="ayahGo">انتقال</button>
+      <span class="reader-hint">اضغط على آية لحفظ موضعك</span>
     </div>
-    <p class="friday-sub">اضغط على آية لحفظ موضعك، وتكمل من حيث توقّفت.</p>
-    <div id="mushafBody"></div>
+    <div class="reader-page"><div id="mushafBody"></div></div>
     <div class="mushaf-nav">
       <button class="big-btn plain" id="surahPrev">السورة السابقة</button>
       <button class="big-btn" id="surahNext">السورة التالية</button>
@@ -1738,10 +1872,11 @@ function closeKahf(){ el("kahfBackdrop").classList.remove("show"); el("kahfSheet
 
 /* ---------- المصحف ---------- */
 const MUSHAF_KEY = "miqatna_mushaf_v1";
-let MU = {surah:0, ayah:0, font:21};
+let MU = {surah:0, ayah:0, font:24, fontV:2};
 try{ const r = JSON.parse(localStorage.getItem(MUSHAF_KEY) || "null"); if(r) MU = Object.assign(MU, r); }catch(e){}
+if(MU.fontV !== 2){ MU.font = Math.min(34, (MU.font || 21) + 3); MU.fontV = 2; }
 function muSave(){ try{ localStorage.setItem(MUSHAF_KEY, JSON.stringify(MU)); }catch(e){} }
-let mushafLoading = null, mushafCur = 0;
+let mushafLoading = null, mushafCur = 0, mushafRendered = false;
 function muNorm(t){ return (t||"").replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").trim(); }
 function muLastText(){
   if(!MU.surah) return "";
@@ -1749,74 +1884,78 @@ function muLastText(){
   const name = s ? s[1] : "";
   return "آخر موضع: سورة " + name + (MU.ayah ? "، الآية " + MU.ayah : "");
 }
-function muPaintCard(){ const t = muLastText(); el("mushafLast").textContent = t; el("mushafLast").style.display = t ? "" : "none"; }
-function openMushaf(){
-  const show = () => {
-    el("mushafCount").textContent = "114 سورة · 6236 آية";
-    const rb = el("mushafResume");
-    if(MU.surah){ rb.style.display = ""; rb.textContent = "إكمال القراءة — " + muLastText().replace("آخر موضع: ",""); }
-    else rb.style.display = "none";
-    muRenderList("");
-    el("mushafListView").style.display = ""; el("mushafReadView").style.display = "none";
-    el("mushafBackdrop").classList.add("show"); el("mushafSheet").classList.add("show");
-    el("mushafSheet").scrollTop = 0;
-  };
-  if(window.MUSHAF){ show(); return; }
+function muPaintResume(){
+  const rb = el("mushafResume"); if(!rb) return;
+  if(MU.surah){ rb.style.display = "";
+    rb.innerHTML = '<span class="mr-ico">۞</span><span class="mr-txt"><b>إكمال القراءة</b><small>' +
+      muLastText().replace("آخر موضع: ","") + '</small></span><span class="mr-go">›</span>'; }
+  else rb.style.display = "none";
+}
+function ensureMushaf(cb){
+  if(window.MUSHAF){ cb(); return; }
   if(!mushafLoading) mushafLoading = loadScriptOnce("mushaf.js", "MUSHAF").catch(e => { mushafLoading = null; throw e; });
-  mushafLoading.then(() => { muPaintCard(); show(); }).catch(() => toast("تعذّر فتح المصحف"));
+  mushafLoading.then(cb).catch(() => toast("تعذّر فتح المصحف"));
+}
+function renderMushafTab(){
+  ensureMushaf(() => {
+    el("mushafCount").textContent = "114 سورة · 6236 آية";
+    muPaintResume();
+    if(!mushafRendered){ mushafRendered = true; muRenderList(el("mushafSearch").value || ""); }
+  });
 }
 function muRenderList(q){
   const nq = muNorm(q);
   const rows = window.MUSHAF.filter(s => !nq || String(s[0]) === nq || muNorm(s[1]).indexOf(nq) >= 0);
   el("surahList").innerHTML = rows.length ? rows.map(s =>
-    '<button class="surah-row" data-surah="' + s[0] + '"><span class="surah-no">' + s[0] + '</span>' +
+    '<button class="surah-row' + (MU.surah === s[0] ? " last" : "") + '" data-surah="' + s[0] + '">' +
+    '<span class="surah-no"><i>' + s[0] + '</i></span>' +
     '<span class="nm">سورة ' + s[1] + '</span>' +
-    '<span class="meta">' + s[2] + ' · ' + s[3].length + ' آية</span></button>').join("")
+    '<span class="meta">' + s[2] + ' · ' + s[3].length + ' آية</span>' +
+    '<span class="chev">‹</span></button>').join("")
     : '<p class="friday-sub" style="text-align:center;padding:18px 0">لا توجد سورة بهذا الاسم أو الرقم.</p>';
 }
 function muOpenSurah(n, ayah){
   const s = window.MUSHAF[n-1]; if(!s) return;
   mushafCur = n;
   if(n !== MU.surah && !ayah) MU.ayah = 0;
-  MU.surah = n; if(ayah) MU.ayah = ayah; muSave(); muPaintCard();
-  el("mushafListView").style.display = "none"; el("mushafReadView").style.display = "";
+  MU.surah = n; if(ayah) MU.ayah = ayah; muSave(); muPaintResume();
   el("mushafReadTtl").textContent = "سورة " + s[1];
-  const fs = Math.max(17, Math.min(30, MU.font || 21));
-  let html = '<h3 class="surah-title">سورة ' + s[1] + '</h3>' +
-    '<p class="surah-sub">' + s[2] + ' · ' + s[3].length + ' آية</p>';
+  const fs = Math.max(19, Math.min(34, MU.font || 24));
+  let html = '<div class="surah-band"><div class="surah-orn"><span>۞</span></div>' +
+    '<h3 class="surah-title">سورة ' + s[1] + '</h3>' +
+    '<p class="surah-sub">' + s[2] + ' · ' + s[3].length + ' آية</p></div>';
   if(n !== 1 && n !== 9) html += '<div class="bismillah" style="font-size:' + fs + 'px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
-  html += '<div class="mushaf-text" style="font-size:' + fs + 'px;line-height:2.15">' +
+  html += '<div class="mushaf-text" style="font-size:' + fs + 'px;line-height:2.2">' +
     s[3].map((t,i) => '<span class="ayah' + (MU.surah === n && MU.ayah === i+1 ? " marked" : "") +
       '" data-ayah="' + (i+1) + '">' + t + '<span class="ano">' + (i+1) + '</span></span>').join(" ") + '</div>';
   el("mushafBody").innerHTML = html;
   el("surahPrev").disabled = n <= 1; el("surahNext").disabled = n >= 114;
-  el("mushafSheet").scrollTop = 0;
+  el("surahPrev").textContent = n > 1 ? "السورة السابقة · " + window.MUSHAF[n-2][1] : "السورة السابقة";
+  el("surahNext").textContent = n < 114 ? "السورة التالية · " + window.MUSHAF[n][1] : "السورة التالية";
+  el("mushafReader").classList.add("show");
+  el("readerScroll").scrollTop = 0;
   if(ayah) setTimeout(() => {
     const a = el("mushafBody").querySelector('[data-ayah="' + ayah + '"]');
     if(a) a.scrollIntoView({block:"center"});
   }, 60);
 }
-function closeMushaf(){ el("mushafBackdrop").classList.remove("show"); el("mushafSheet").classList.remove("show"); }
+function closeReader(){ el("mushafReader").classList.remove("show"); muPaintResume(); if(mushafRendered && window.MUSHAF) muRenderList(el("mushafSearch").value || ""); }
 function muWire(){
-  el("mushafIco").innerHTML = icon("book");
-  muPaintCard();
-  el("mushafCard").addEventListener("click", openMushaf);
-  el("mushafClose").addEventListener("click", closeMushaf);
-  el("mushafBackdrop").addEventListener("click", closeMushaf);
-  el("mushafSearch").addEventListener("input", e => muRenderList(e.target.value));
+  muPaintResume();
+  el("mushafSearch").addEventListener("input", e => ensureMushaf(() => muRenderList(e.target.value)));
   el("surahList").addEventListener("click", e => {
-    const b = e.target.closest("[data-surah]"); if(b) muOpenSurah(+b.dataset.surah, 0);
+    const b = e.target.closest("[data-surah]"); if(b) ensureMushaf(() => muOpenSurah(+b.dataset.surah, 0));
   });
-  el("mushafResume").addEventListener("click", () => { if(MU.surah) muOpenSurah(MU.surah, MU.ayah || 0); });
-  el("mushafBack").addEventListener("click", openMushaf);
+  el("mushafResume").addEventListener("click", () => { if(MU.surah) ensureMushaf(() => muOpenSurah(MU.surah, MU.ayah || 0)); });
+  el("mushafBack").addEventListener("click", closeReader);
   el("mushafBody").addEventListener("click", e => {
     const a = e.target.closest("[data-ayah]"); if(!a) return;
-    MU.surah = mushafCur; MU.ayah = +a.dataset.ayah; muSave(); muPaintCard();
+    MU.surah = mushafCur; MU.ayah = +a.dataset.ayah; muSave(); muPaintResume();
     el("mushafBody").querySelectorAll(".ayah.marked").forEach(x => x.classList.remove("marked"));
     a.classList.add("marked");
     toast("حُفظ موضعك: سورة " + window.MUSHAF[mushafCur-1][1] + "، الآية " + MU.ayah);
   });
-  const setFont = d => { MU.font = Math.max(17, Math.min(30, (MU.font || 21) + d)); muSave(); muOpenSurah(mushafCur, MU.ayah || 0); };
+  const setFont = d => { MU.font = Math.max(19, Math.min(34, (MU.font || 24) + d)); muSave(); muOpenSurah(mushafCur, MU.ayah || 0); };
   el("fontUp").addEventListener("click", () => setFont(1));
   el("fontDown").addEventListener("click", () => setFont(-1));
   el("ayahGo").addEventListener("click", () => {
@@ -2740,7 +2879,7 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صار المصحف كاملًا داخل ميقاتنا: القرآن الكريم بسوره الـ114 للقراءة دون إنترنت، مع بحث بالاسم أو الرقم وحفظ موضع القراءة وحجم خط قابل للضبط، وتحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
+        <p class="desc">صار للمصحف قسمه الخاص في ميقاتنا، بقراءة أجمل على شاشة كاملة وخط قرآني واضح، وتجدّدت ترويسة الرئيسية مدمجة في صورة المحراب، وصارت أسماء الصلوات والعناوين بخط أوضح وأكثر توازنًا، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2756,7 +2895,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.19</div>
+        <div class="credit-ver">نسخة الويب 1.20</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
@@ -2837,7 +2976,8 @@ else if(darkQuery.addListener) darkQuery.addListener(() => { if(S.appearance ===
 const TABS = [
   {id:"home", label:"الرئيسية", icon:"mosque"},
   {id:"ramadan", label:"رمضان", icon:"lantern"},
-  {id:"azkar", label:"الأذكار", icon:"book"},
+  {id:"mushaf", label:"المصحف", icon:"book"},
+  {id:"azkar", label:"الأذكار", icon:"star"},
   {id:"tasbih", label:"التسبيح", icon:"beads"},
   {id:"settings", label:"الإعدادات", icon:"gear"}
 ];
@@ -2864,6 +3004,7 @@ function goTab(id){
       S.cityId, S.custom ? S.custom.n : "", S.method, S.asr, S.h12, S.ramadan, S.hijriOffset].join("|");
     if(rk !== ramRenderedKey) renderRamadan();
   }
+  if(id === "mushaf") renderMushafTab();
   if(id === "azkar" && !azRendered){ azRendered = true; renderAzkar(); }
   if(id === "tasbih" && !tsRendered){ tsRendered = true; renderTasbih(); }
 }
