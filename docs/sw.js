@@ -4,16 +4,16 @@
    - بقية الملفات: الذاكرة مع تحديث في الخلفية.
    كل إصدار جديد: بدّل رقم النسخة تحت، والذاكرات القديمة تتمسح وحدها. */
 "use strict";
-var VERSION = "miqatna-web-v22";
+var VERSION = "miqatna-web-v24";
 var SHELL = [
   "./", "index.html", "web.js", "manifest.webmanifest",
   "fonts/mostakbal-regular.woff2", "fonts/ts-ateq-regular.woff2", "fonts/thmanyah-sans-regular.woff2",
   "fonts/thmanyah-sans-bold.woff2", "fonts/plex-arabic-regular.woff2",
-  "fonts/plex-arabic-semibold.woff2", "fonts/quran-naskh.woff2",
+  "fonts/plex-arabic-semibold.woff2", "fonts/quran-naskh.woff2", "fonts/amiri-quran.woff2",
   "mihrab.webp", "logo-miqatna.webp",
   "icon-facebook.png", "icon-github.png",
   "icon-192.png", "apple-touch-icon.png",
-  "delegations.js", "localities.js", "kahf.js"
+  "delegations.js", "localities.js", "kahf.js", "mushaf.js"
 ];
 
 self.addEventListener("install", function(e){

@@ -181,7 +181,7 @@ try{
   }
 
   /* نظام الخطوط: عناوين Mostakbal، نصوص ثمانية سانس، إعدادات وأرقام IBM Plex،
-     أذكار وإلهام اليوم وسورة الكهف بخط نسخ قرآني واحد */
+     أذكار وإلهام اليوم وسورة الكهف بخط نسخ قرآني، والمصحف بخط Amiri Quran */
   @font-face{ font-family:"MiqatnaTitle"; src:url("fonts/ts-ateq-regular.woff2") format("woff2");
     font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaHeading"; src:url("fonts/mostakbal-regular.woff2") format("woff2");
@@ -197,6 +197,8 @@ try{
   @font-face{ font-family:"MiqatnaDigits"; src:url("fonts/plex-arabic-semibold.woff2") format("woff2");
     unicode-range:U+0030-0039; font-weight:100 900; font-style:normal; font-display:swap; }
   @font-face{ font-family:"MiqatnaNaskh"; src:url("fonts/quran-naskh.woff2") format("woff2");
+    font-weight:400 700; font-style:normal; font-display:swap; }
+  @font-face{ font-family:"MiqatnaMushaf"; src:url("fonts/amiri-quran.woff2") format("woff2");
     font-weight:400 700; font-style:normal; font-display:swap; }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0;}
@@ -776,6 +778,49 @@ try{
     border:1px solid var(--line); border-radius:99px; font-size:11px; font-weight:800;
     color:var(--accent2); margin-inline-start:8px; vertical-align:middle; }
   .kahf-ayah.read{ opacity:.55; }
+  /* ============ المصحف ============ */
+  .mushaf-card{ padding:16px 17px 15px; margin-bottom:14px; cursor:pointer; position:relative; overflow:hidden; }
+  .mushaf-card::before{content:""; position:absolute; top:-40%; inset-inline-start:-10%; width:60%; height:80%;
+    background:radial-gradient(circle, var(--orb2), transparent 70%); pointer-events:none;}
+  .mushaf-card > *{ position:relative; }
+  .mushaf-head{ display:flex; align-items:center; gap:10px; }
+  .mushaf-head svg{ width:24px; height:24px; color:var(--accent); flex:0 0 auto; }
+  .mushaf-head h3{ margin:0; font-size:16px; font-weight:800; color:var(--accent2); flex:1; }
+  .mushaf-card p{ margin:7px 0 0; font-size:12.5px; color:var(--dim); line-height:1.85; }
+  .mushaf-last{ margin-top:11px; font-size:12.5px; font-weight:800; color:var(--accent2); }
+  .mushaf-sheet{ max-height:94vh; }
+  .surah-row{ display:flex; align-items:center; gap:12px; width:100%; text-align:start;
+    background:transparent; border:0; border-bottom:1px solid var(--line2); padding:12px 4px;
+    font-family:inherit; color:var(--ink); content-visibility:auto; contain-intrinsic-size:auto 58px; }
+  .surah-row:active{ background:var(--surface2); }
+  .surah-no{ display:grid; place-items:center; width:34px; height:34px; flex:0 0 auto;
+    border:1px solid var(--line); border-radius:12px; font-size:12.5px; font-weight:800;
+    color:var(--accent2); font-variant-numeric:tabular-nums; }
+  .surah-row .nm{ flex:1; min-width:0; font-size:16.5px; font-weight:700;
+    font-family:"MiqatnaMushaf","MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif; letter-spacing:0; }
+  .surah-row .meta{ font-size:11px; color:var(--dim); font-weight:700; white-space:nowrap;
+    font-variant-numeric:tabular-nums; }
+  .mushaf-tools{ display:flex; align-items:center; gap:8px; margin:0 0 12px; flex-wrap:wrap; }
+  .mushaf-tools .ghost-btn{ padding:9px 13px; font-size:13px; font-weight:800; }
+  .mushaf-tools .jump{ width:92px; padding:9px 10px; }
+  .mushaf-tools .sp{ flex:1; }
+  .surah-title{ text-align:center; margin:4px 0 2px; font-size:21px; font-weight:700; color:var(--accent2);
+    font-family:"MiqatnaMushaf","MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif; letter-spacing:0; }
+  .surah-sub{ text-align:center; font-size:11.5px; color:var(--dim); font-weight:700; margin:0 0 10px;
+    font-variant-numeric:tabular-nums; }
+  .bismillah{ text-align:center; margin:8px 0 14px; color:var(--accent2); letter-spacing:0;
+    font-family:"MiqatnaMushaf","MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif; }
+  .mushaf-text{ text-align:justify; letter-spacing:0; word-spacing:.02em;
+    font-family:"MiqatnaMushaf","MiqatnaNaskh","MiqatnaSans","Noto Naskh Arabic",serif; }
+  .mushaf-text .ayah{ cursor:pointer; border-radius:8px; }
+  .mushaf-text .ayah.marked{ background:var(--surface2); box-shadow:0 0 0 4px var(--surface2); }
+  .mushaf-text .ano{ display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 4px;
+    border:1px solid var(--line); border-radius:99px; font-size:10.5px; font-weight:800;
+    color:var(--accent2); margin:0 5px; vertical-align:middle;
+    font-family:"MiqatnaPlex","MiqatnaSans",sans-serif; font-variant-numeric:tabular-nums; }
+  .mushaf-nav{ display:flex; gap:10px; margin-top:16px; }
+  .mushaf-nav .big-btn{ flex:1; margin-top:0; }
+  .mushaf-nav .big-btn:disabled{ opacity:.4; }
   .kahf-ayah.last{ background:var(--surface2); opacity:1; }
   .ram-compact{ display:none; padding:15px 17px; cursor:pointer; position:relative; overflow:hidden; }
   .ram-compact.show{ display:block; }
@@ -1001,7 +1046,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.18</div>
+        <div class="credit-ver">نسخة الويب 1.19</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -1013,6 +1058,11 @@ try{
   <main class="page" id="page-azkar">
     <h2 class="page-title">الأذكار</h2>
     <p class="page-sub">حصن المسلم — اضغط على البطاقة مع كل مرة تقرأ فيها الذكر، ويُحفظ تقدّمك لليوم تلقائيًا.</p>
+    <div class="card mushaf-card" id="mushafCard" role="button" aria-label="فتح المصحف">
+      <div class="mushaf-head"><span id="mushafIco"></span><h3>المصحف</h3></div>
+      <p>القرآن الكريم كاملًا، 114 سورة، للقراءة دون إنترنت مع حفظ موضعك.</p>
+      <div class="mushaf-last" id="mushafLast"></div>
+    </div>
     <div class="seg" id="azSeg"></div>
     <div class="az-progress">
       <span class="txt" id="azTxt">0 / 0</span>
@@ -1114,6 +1164,34 @@ try{
   <div id="kahfBody"></div>
   <button class="big-btn" id="kahfDone" style="margin-top:14px">أتممت القراءة</button>
   <button class="big-btn plain" id="kahfClose" style="margin-top:10px">إغلاق</button>
+</div>
+
+<div class="backdrop" id="mushafBackdrop"></div>
+<div class="sheet mushaf-sheet" id="mushafSheet" role="dialog" aria-label="المصحف">
+  <div class="grab"></div>
+  <div id="mushafListView">
+    <div class="mnav"><span class="ttl">المصحف</span><span id="mushafCount" style="font-size:12px;font-weight:800;color:var(--dim)"></span></div>
+    <button class="big-btn" id="mushafResume" style="display:none;margin-bottom:12px"></button>
+    <input class="search" id="mushafSearch" type="search" placeholder="ابحث برقم السورة أو اسمها" autocomplete="off">
+    <div id="surahList" style="margin-top:6px"></div>
+    <button class="big-btn plain" id="mushafClose" style="margin-top:14px">إغلاق</button>
+  </div>
+  <div id="mushafReadView" style="display:none">
+    <div class="mnav"><button id="mushafBack">‹ السور</button><span class="ttl" id="mushafReadTtl"></span><span></span></div>
+    <div class="mushaf-tools">
+      <button class="ghost-btn" id="fontDown" aria-label="تصغير الخط">A-</button>
+      <button class="ghost-btn" id="fontUp" aria-label="تكبير الخط">A+</button>
+      <span class="sp"></span>
+      <input class="search jump" id="ayahJump" type="number" inputmode="numeric" min="1" placeholder="رقم الآية">
+      <button class="ghost-btn" id="ayahGo">انتقال</button>
+    </div>
+    <p class="friday-sub">اضغط على آية لحفظ موضعك، وتكمل من حيث توقّفت.</p>
+    <div id="mushafBody"></div>
+    <div class="mushaf-nav">
+      <button class="big-btn plain" id="surahPrev">السورة السابقة</button>
+      <button class="big-btn" id="surahNext">السورة التالية</button>
+    </div>
+  </div>
 </div>
 
 <div class="backdrop" id="updBackdrop"></div>
@@ -1657,6 +1735,98 @@ function kahfPaint(){
   });
 }
 function closeKahf(){ el("kahfBackdrop").classList.remove("show"); el("kahfSheet").classList.remove("show"); }
+
+/* ---------- المصحف ---------- */
+const MUSHAF_KEY = "miqatna_mushaf_v1";
+let MU = {surah:0, ayah:0, font:21};
+try{ const r = JSON.parse(localStorage.getItem(MUSHAF_KEY) || "null"); if(r) MU = Object.assign(MU, r); }catch(e){}
+function muSave(){ try{ localStorage.setItem(MUSHAF_KEY, JSON.stringify(MU)); }catch(e){} }
+let mushafLoading = null, mushafCur = 0;
+function muNorm(t){ return (t||"").replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").trim(); }
+function muLastText(){
+  if(!MU.surah) return "";
+  const s = window.MUSHAF && window.MUSHAF[MU.surah-1];
+  const name = s ? s[1] : "";
+  return "آخر موضع: سورة " + name + (MU.ayah ? "، الآية " + MU.ayah : "");
+}
+function muPaintCard(){ const t = muLastText(); el("mushafLast").textContent = t; el("mushafLast").style.display = t ? "" : "none"; }
+function openMushaf(){
+  const show = () => {
+    el("mushafCount").textContent = "114 سورة · 6236 آية";
+    const rb = el("mushafResume");
+    if(MU.surah){ rb.style.display = ""; rb.textContent = "إكمال القراءة — " + muLastText().replace("آخر موضع: ",""); }
+    else rb.style.display = "none";
+    muRenderList("");
+    el("mushafListView").style.display = ""; el("mushafReadView").style.display = "none";
+    el("mushafBackdrop").classList.add("show"); el("mushafSheet").classList.add("show");
+    el("mushafSheet").scrollTop = 0;
+  };
+  if(window.MUSHAF){ show(); return; }
+  if(!mushafLoading) mushafLoading = loadScriptOnce("mushaf.js", "MUSHAF").catch(e => { mushafLoading = null; throw e; });
+  mushafLoading.then(() => { muPaintCard(); show(); }).catch(() => toast("تعذّر فتح المصحف"));
+}
+function muRenderList(q){
+  const nq = muNorm(q);
+  const rows = window.MUSHAF.filter(s => !nq || String(s[0]) === nq || muNorm(s[1]).indexOf(nq) >= 0);
+  el("surahList").innerHTML = rows.length ? rows.map(s =>
+    '<button class="surah-row" data-surah="' + s[0] + '"><span class="surah-no">' + s[0] + '</span>' +
+    '<span class="nm">سورة ' + s[1] + '</span>' +
+    '<span class="meta">' + s[2] + ' · ' + s[3].length + ' آية</span></button>').join("")
+    : '<p class="friday-sub" style="text-align:center;padding:18px 0">لا توجد سورة بهذا الاسم أو الرقم.</p>';
+}
+function muOpenSurah(n, ayah){
+  const s = window.MUSHAF[n-1]; if(!s) return;
+  mushafCur = n;
+  if(n !== MU.surah && !ayah) MU.ayah = 0;
+  MU.surah = n; if(ayah) MU.ayah = ayah; muSave(); muPaintCard();
+  el("mushafListView").style.display = "none"; el("mushafReadView").style.display = "";
+  el("mushafReadTtl").textContent = "سورة " + s[1];
+  const fs = Math.max(17, Math.min(30, MU.font || 21));
+  let html = '<h3 class="surah-title">سورة ' + s[1] + '</h3>' +
+    '<p class="surah-sub">' + s[2] + ' · ' + s[3].length + ' آية</p>';
+  if(n !== 1 && n !== 9) html += '<div class="bismillah" style="font-size:' + fs + 'px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+  html += '<div class="mushaf-text" style="font-size:' + fs + 'px;line-height:2.15">' +
+    s[3].map((t,i) => '<span class="ayah' + (MU.surah === n && MU.ayah === i+1 ? " marked" : "") +
+      '" data-ayah="' + (i+1) + '">' + t + '<span class="ano">' + (i+1) + '</span></span>').join(" ") + '</div>';
+  el("mushafBody").innerHTML = html;
+  el("surahPrev").disabled = n <= 1; el("surahNext").disabled = n >= 114;
+  el("mushafSheet").scrollTop = 0;
+  if(ayah) setTimeout(() => {
+    const a = el("mushafBody").querySelector('[data-ayah="' + ayah + '"]');
+    if(a) a.scrollIntoView({block:"center"});
+  }, 60);
+}
+function closeMushaf(){ el("mushafBackdrop").classList.remove("show"); el("mushafSheet").classList.remove("show"); }
+function muWire(){
+  el("mushafIco").innerHTML = icon("book");
+  muPaintCard();
+  el("mushafCard").addEventListener("click", openMushaf);
+  el("mushafClose").addEventListener("click", closeMushaf);
+  el("mushafBackdrop").addEventListener("click", closeMushaf);
+  el("mushafSearch").addEventListener("input", e => muRenderList(e.target.value));
+  el("surahList").addEventListener("click", e => {
+    const b = e.target.closest("[data-surah]"); if(b) muOpenSurah(+b.dataset.surah, 0);
+  });
+  el("mushafResume").addEventListener("click", () => { if(MU.surah) muOpenSurah(MU.surah, MU.ayah || 0); });
+  el("mushafBack").addEventListener("click", openMushaf);
+  el("mushafBody").addEventListener("click", e => {
+    const a = e.target.closest("[data-ayah]"); if(!a) return;
+    MU.surah = mushafCur; MU.ayah = +a.dataset.ayah; muSave(); muPaintCard();
+    el("mushafBody").querySelectorAll(".ayah.marked").forEach(x => x.classList.remove("marked"));
+    a.classList.add("marked");
+    toast("حُفظ موضعك: سورة " + window.MUSHAF[mushafCur-1][1] + "، الآية " + MU.ayah);
+  });
+  const setFont = d => { MU.font = Math.max(17, Math.min(30, (MU.font || 21) + d)); muSave(); muOpenSurah(mushafCur, MU.ayah || 0); };
+  el("fontUp").addEventListener("click", () => setFont(1));
+  el("fontDown").addEventListener("click", () => setFont(-1));
+  el("ayahGo").addEventListener("click", () => {
+    const s = window.MUSHAF[mushafCur-1], v = parseInt(el("ayahJump").value, 10);
+    if(!s || !(v >= 1 && v <= s[3].length)){ toast("أدخل رقم آية بين 1 و" + (s ? s[3].length : 0)); return; }
+    MU.ayah = v; muSave(); muOpenSurah(mushafCur, v);
+  });
+  el("surahPrev").addEventListener("click", () => { if(mushafCur > 1) muOpenSurah(mushafCur - 1, 0); });
+  el("surahNext").addEventListener("click", () => { if(mushafCur < 114) muOpenSurah(mushafCur + 1, 0); });
+}
 
 function buildAlarms(){
   const c = city(), now = Date.now(), out = [], base0 = tnDayStart(now);
@@ -2570,7 +2740,7 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صار عنوان ميقاتنا بخط جديد أوضح وأكثر توازنًا، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
+        <p class="desc">صار المصحف كاملًا داخل ميقاتنا: القرآن الكريم بسوره الـ114 للقراءة دون إنترنت، مع بحث بالاسم أو الرقم وحفظ موضع القراءة وحجم خط قابل للضبط، وتحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2586,7 +2756,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.18</div>
+        <div class="credit-ver">نسخة الويب 1.19</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
@@ -2940,6 +3110,7 @@ el("timesCard").addEventListener("click", e => {
 });
 
 /* الأذكار */
+muWire();
 el("azSeg").addEventListener("click", e => {
   const b = e.target.closest("[data-az]"); if(!b) return;
   azTab = b.dataset.az; renderAzkar();
