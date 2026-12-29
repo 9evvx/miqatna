@@ -459,6 +459,43 @@ function maybeIosBanner(){
 }
 setTimeout(maybeIosBanner, 2600);
 
+/* ---------- شريط تنزيل تطبيق أندرويد (بطاقة عائمة أعلى الموقع) ----------
+   يظهر لزوار أندرويد والكمبيوتر فقط: لا على iPhone (نسخة الويب لهم)،
+   ولا داخل WebView متاع التطبيق، ولا إذا الموقع مثبّت كتطبيق ويب.
+   الإغلاق يُتذكّر لهذا الإصدار، والزر يمشي لصفحة التنزيل موش للملف مباشرة. */
+function maybeDownloadBar(){
+  var ua = navigator.userAgent || "";
+  var isAndroidWebView = /Android/i.test(ua) && (/;\s*wv\)/i.test(ua) || typeof window.Android !== "undefined");
+  if(isIOS || isStandalone || isAndroidWebView) return;
+  try{ if(localStorage.getItem("miqatna_web_dl_bar_338")) return; }catch(e){}
+  var wrap = document.querySelector(".wrap");
+  if(!wrap || document.getElementById("webDlBar")) return;
+  var bar = document.createElement("div");
+  bar.className = "web-dl-bar";
+  bar.id = "webDlBar";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "تنزيل تطبيق ميقاتنا للأندرويد");
+  bar.innerHTML =
+    '<span class="web-dl-icon"><img src="logo-miqatna.webp" alt=""></span>' +
+    '<span class="web-dl-txt">' +
+      '<span class="web-dl-row"><span class="web-dl-h">حمّل تطبيق ميقاتنا</span>' +
+      '<span class="web-dl-ver">3.38</span></span>' +
+      '<span class="web-dl-sub">أندرويد · 6.2 ميغابايت<span class="web-dl-hide-sm"> · دون إنترنت</span></span>' +
+    '</span>' +
+    '<a class="web-dl-btn" href="https://miqatna.tn/download.html">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#241a02" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>' +
+      'تنزيل</a>' +
+    '<button type="button" class="web-dl-x" aria-label="إغلاق شريط تنزيل التطبيق">✕</button>';
+  bar.querySelector(".web-dl-x").addEventListener("click", function(){
+    bar.remove();
+    try{ localStorage.setItem("miqatna_web_dl_bar_338", "1"); }catch(e){}
+  });
+  wrap.insertBefore(bar, wrap.firstChild);
+  requestAnimationFrame(function(){ bar.classList.add("show"); });
+}
+maybeDownloadBar();
+
+
 /* ---------- البوصلة على iOS: إذن بلمسة على بطاقة القبلة ---------- */
 function maybeCompassButton(){
   if(typeof DeviceOrientationEvent === "undefined") return;
