@@ -1236,7 +1236,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.21</div>
+        <div class="credit-ver">نسخة الويب 1.22</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -1594,7 +1594,7 @@ let updStatusText = "";
 /* ---------- الإعدادات والترحيل من النسخة القديمة ---------- */
 const STORE_KEY = "maradsa_nour_v2";
 const DEFAULTS = {
-  cityId:"sfax", method:"tunisia", madhhab:"maliki", asr:1, hijriOffset:0, h12:false,
+  cityId:"sfax", method:"tunisia", madhhab:"maliki", asr:1, hijriOffset:1, hijriPlus1:false, h12:false,
   adhan:true, mode:"full", voice:"tunisia", pre:0, vibrate:true, respectDnd:true,
   per:{fajr:"default", dhuhr:"default", asr:"default", maghrib:"default", isha:"default"},
   perPrev:{},
@@ -1638,6 +1638,8 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
   /* ترحيل 3.25: البلاصة المحفوظة مواقيتها على مرجع معتمديتها؛
      التحديث الفعلي يتم كي تتحمّل بيانات المعتمديات (refreshDelegRef) */
   if(S.custom && S.custom.delegName) S.custom.refPending = true;
+  /* ترحيل 3.40: التصحيح الهجري المعتمد +1 في التطبيق والموقع */
+  if(!S.hijriPlus1){ S.hijriOffset = 1; S.hijriPlus1 = true; }
 })();
 /* الثيمات القديمة لم تعد موجودة: أي معرّف مجهول يرجع لملكي منتصف الليل بوضعه الداكن */
 if(["midnight","lavender","obsidian","burgundy","ocean","ivory"].indexOf(S.theme) < 0){ S.theme = "midnight"; S.appearance = "dark"; }
@@ -2392,20 +2394,26 @@ function hijriOfMs(ms){
   const p = tnParts(ms + (S.hijriOffset||0)*86400000);
   return toHijri(p.y, p.m, p.d);
 }
+/* حساب رمضان بتصحيح ثابت +1، حتى يتطابق التطبيق والموقع دائمًا
+   مهما كانت القيمة المحفوظة في كل منهما. رؤية الهلال الرسمية قد تختلف. */
+function hijriFixedOfMs(ms){
+  const p = tnParts(ms + 86400000);
+  return toHijri(p.y, p.m, p.d);
+}
 let ramCalcCache=null, ramCalcKey="";
 function ramadanCalc(now){
   now = now || Date.now();
-  const ck = tnDateKey(now) + "|" + (S.hijriOffset||0);
+  const ck = tnDateKey(now);
   if(ramCalcCache && ck === ramCalcKey) return ramCalcCache;
-  const today0 = tnDayStart(now), hj = hijriOfMs(today0 + 12*3600000);
+  const today0 = tnDayStart(now), hj = hijriFixedOfMs(today0 + 12*3600000);
   let start0 = null;
   if(hj.m === 9) start0 = today0 - (hj.d - 1)*86400000;
   else for(let i = 1; i <= 400; i++){
-    const t = today0 + i*86400000, x = hijriOfMs(t + 12*3600000);
+    const t = today0 + i*86400000, x = hijriFixedOfMs(t + 12*3600000);
     if(x.m === 9 && x.d === 1){ start0 = t; break; }
   }
-  const sy = hijriOfMs(start0 + 12*3600000).y;
-  const len = hijriOfMs(start0 + 29*86400000 + 12*3600000).m === 9 ? 30 : 29;
+  const sy = hijriFixedOfMs(start0 + 12*3600000).y;
+  const len = hijriFixedOfMs(start0 + 29*86400000 + 12*3600000).m === 9 ? 30 : 29;
   ramCalcKey = ck;
   ramCalcCache = {start0:start0, year:sy, len:len, inRam:hj.m === 9, day:hj.m === 9 ? hj.d : 0,
           daysUntil:Math.round((start0 - today0)/86400000), today0:today0};
@@ -2494,7 +2502,7 @@ function renderRamadan(){
       (R.inRam ? '' : '<p class="azkar-hint" style="margin:0 16px 10px">معاينة للشهر القادم، محسوبة فلكيًا في الهاتف. يبدأ الشهر رسميًا برؤية الهلال، وقد يتقدّم يومًا أو يتأخّر.</p>') +
       '<div class="imsakia-wrap"><table class="mtable"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الإمساك</th><th>الفجر</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr></thead><tbody>' +
       rows + '</tbody></table></div></section>';
-  ramRenderedKey = [tnDateKey(now), F.k, active, S.cityId, S.custom ? S.custom.n : "", S.method, S.asr, S.h12, S.ramadan, S.hijriOffset].join("|");
+  ramRenderedKey = [tnDateKey(now), F.k, active, S.cityId, S.custom ? S.custom.n : "", S.method, S.asr, S.h12, S.ramadan].join("|");
   renderRamCompact(R, F);
 }
 function renderRamCompact(R, F){
@@ -2797,7 +2805,7 @@ function renderSettings(){
           `<button class="chip${k===S.madhhab?" on":""}" data-madhhab="${k}">${MADHHABS[k].label}${MADHHABS[k].main ? " · الأساسي" : ""}</button>`).join(""))}
       </div>
       <div class="set-block">
-        <p class="cap">تصحيح التاريخ الهجري</p><p class="desc">إذا اختلفت رؤية الهلال عن الحساب.</p>
+        <p class="cap">تصحيح التاريخ الهجري</p><p class="desc">التصحيح المعتمد +1 للتاريخ الهجري ورمضان.</p>
         ${chipRow([-2,-1,0,1,2].map(v =>
           `<button class="chip${v===S.hijriOffset?" on":""}" data-hijri="${v}" dir="ltr">${v>0?"+":""}${v}</button>`).join(""))}
       </div>
@@ -2968,7 +2976,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.21</div>
+        <div class="credit-ver">نسخة الويب 1.22</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
@@ -3074,7 +3082,7 @@ function goTab(id){
   }
   if(id === "ramadan"){
     const rk = [tnDateKey(), fastState(Date.now()).k, ramadanActive(ramadanCalc(Date.now())),
-      S.cityId, S.custom ? S.custom.n : "", S.method, S.asr, S.h12, S.ramadan, S.hijriOffset].join("|");
+      S.cityId, S.custom ? S.custom.n : "", S.method, S.asr, S.h12, S.ramadan].join("|");
     if(rk !== ramRenderedKey) renderRamadan();
   }
   if(id === "mushaf") renderMushafTab();
