@@ -735,12 +735,14 @@ try{
   .dial .c-e{ left:calc(100% - 15px); top:50%; }
   .dial .c-s{ left:50%; top:calc(100% - 15px); }
   .dial .c-w{ left:15px; top:50%; }
-  .dial .kaaba{ width:52px; height:52px; background:none; border:0; border-radius:0;
-    box-shadow:none; z-index:2; filter:drop-shadow(0 5px 8px rgba(0,0,0,.45)); }
+  /* الكعبة علامة على محيط القرص في اتجاه القبلة: عند المحاذاة تكون في الأعلى (12) */
+  .dial .kaaba{ width:38px; height:38px; background:none; border:0; border-radius:0;
+    box-shadow:none; z-index:4; filter:drop-shadow(0 5px 8px rgba(0,0,0,.45));
+    transition:transform .25s linear; will-change:transform; pointer-events:none; }
   .dial .kaaba svg{ width:100%; height:100%; display:block; }
   .dial .needle{ z-index:3; }
-  .dial .needle::before{ top:6px; border-left:8px solid transparent; border-right:8px solid transparent;
-    border-bottom:34px solid var(--accent); filter:drop-shadow(0 2px 5px rgba(0,0,0,.45)); }
+  .dial .needle::before{ top:30px; border-left:7px solid transparent; border-right:7px solid transparent;
+    border-bottom:24px solid var(--accent); filter:drop-shadow(0 2px 5px rgba(0,0,0,.45)); }
   .dial .needle::after{ bottom:10px; height:20px; width:3px; }
 
   /* ============ الإلهام اليومي ورمضان ============ */
@@ -1206,7 +1208,7 @@ try{
           <div class="face"></div><div class="ticks"></div>
           <span class="card-l c-n">ش</span><span class="card-l c-e">ق</span>
           <span class="card-l c-s">ج</span><span class="card-l c-w">غ</span>
-          <div class="kaaba"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <div class="kaaba" id="kaabaMark"><svg viewBox="0 0 48 48" aria-hidden="true">
             <polygon points="24,5 41,13.5 24,22 7,13.5" fill="#3a342c"/>
             <polygon points="7,13.5 24,22 24,43 7,34.5" fill="#171310"/>
             <polygon points="24,22 41,13.5 41,34.5 24,43" fill="#26201a"/>
@@ -2208,6 +2210,9 @@ function applyCompass(){
   if(needleDeg == null) needleDeg = target;
   else needleDeg += ((target - needleDeg + 540) % 360) - 180; // أقصر طريق، بلا دورة عكسية عند 0
   el("needle").style.transform = "rotate(" + needleDeg + "deg)";
+  // الكعبة على المحيط في نفس اتجاه الإبرة، وتبقى معتدلة: heading=qibla => في الأعلى تمامًا
+  el("kaabaMark").style.transform = "translate(-50%,-50%) rotate(" + needleDeg +
+    "deg) translateY(-47px) rotate(" + (-needleDeg) + "deg)";
 }
 function setHeading(h, acc){
   if(typeof h !== "number" || isNaN(h)) return;
