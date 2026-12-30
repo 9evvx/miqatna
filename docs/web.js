@@ -8,7 +8,7 @@
    ============================================================ */
 (function(){
 "use strict";
-var WEB_VERSION = "1.21";
+var WEB_VERSION = "1.22";
 var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
             (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 var isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
@@ -484,8 +484,8 @@ function maybeDownloadPill(){
 }
 function maybeDownloadBar(){
   if(!downloadEligible()) return;
-  var KEY = "miqatna_web_dl_bar_339";
-  var OLD = "miqatna_web_dl_bar_338";
+  var KEY = "miqatna_web_dl_bar_340";
+  var OLD = "miqatna_web_dl_bar_339";
   var WEEK = 7 * 24 * 60 * 60 * 1000;
   try{
     var v = localStorage.getItem(KEY);
@@ -511,7 +511,7 @@ function maybeDownloadBar(){
     '<span class="web-dl-icon"><img src="logo-miqatna.webp" alt=""></span>' +
     '<span class="web-dl-txt">' +
       '<span class="web-dl-row"><span class="web-dl-h">حمّل تطبيق ميقاتنا</span>' +
-      '<span class="web-dl-ver">3.39</span></span>' +
+      '<span class="web-dl-ver">3.40</span></span>' +
       '<span class="web-dl-sub">أندرويد · 6.2 ميغابايت<span class="web-dl-hide-sm"> · دون إنترنت</span></span>' +
     '</span>' +
     '<a class="web-dl-btn" href="https://miqatna.tn/download.html">' +
