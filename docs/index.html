@@ -729,12 +729,15 @@ try{
     background:repeating-conic-gradient(from -.6deg, var(--dim) 0 1.2deg, transparent 1.2deg 10deg);
     -webkit-mask:radial-gradient(circle, transparent 78%, #000 79%, #000 88%, transparent 89%);
             mask:radial-gradient(circle, transparent 78%, #000 79%, #000 88%, transparent 89%); }
-  .dial .card-l{ position:absolute; font-size:10.5px; font-weight:800; color:var(--dim);
-    transform:translate(-50%,-50%); }
+  /* حلقة الجهات تدور عكس اتجاه الهاتف فتشير «شمال» للشمال الحقيقي دائمًا،
+     والحروف تبقى معتدلة. أسماء كاملة حتى لا تُقرأ «ق» (شرق) على أنها قبلة. */
+  .dial .ring{ position:absolute; inset:0; transition:transform .25s linear; will-change:transform; }
+  .dial .card-l{ position:absolute; font-size:9.5px; font-weight:800; color:var(--dim);
+    transform:translate(-50%,-50%); transition:transform .25s linear; white-space:nowrap; }
   .dial .c-n{ left:50%; top:15px; color:var(--accent2); }
-  .dial .c-e{ left:calc(100% - 15px); top:50%; }
+  .dial .c-e{ left:calc(100% - 17px); top:50%; }
   .dial .c-s{ left:50%; top:calc(100% - 15px); }
-  .dial .c-w{ left:15px; top:50%; }
+  .dial .c-w{ left:17px; top:50%; }
   /* الكعبة علامة على محيط القرص في اتجاه القبلة: عند المحاذاة تكون في الأعلى (12) */
   .dial .kaaba{ width:38px; height:38px; background:none; border:0; border-radius:0;
     box-shadow:none; z-index:4; filter:drop-shadow(0 5px 8px rgba(0,0,0,.45));
@@ -1205,9 +1208,11 @@ try{
     <section class="card">
       <div class="qibla">
         <div class="dial">
-          <div class="face"></div><div class="ticks"></div>
-          <span class="card-l c-n">ش</span><span class="card-l c-e">ق</span>
-          <span class="card-l c-s">ج</span><span class="card-l c-w">غ</span>
+          <div class="face"></div>
+          <div class="ring" id="dialRing"><div class="ticks"></div>
+            <span class="card-l c-n">شمال</span><span class="card-l c-e">شرق</span>
+            <span class="card-l c-s">جنوب</span><span class="card-l c-w">غرب</span>
+          </div>
           <div class="kaaba" id="kaabaMark"><svg viewBox="0 0 48 48" aria-hidden="true">
             <polygon points="24,5 41,13.5 24,22 7,13.5" fill="#3a342c"/>
             <polygon points="7,13.5 24,22 24,43 7,34.5" fill="#171310"/>
@@ -2204,12 +2209,19 @@ function tick(){
 }
 
 /* ---------- القبلة ---------- */
-let heading = null, qiblaVal = 0, needleDeg = null, compassAcc = null;
+let heading = null, qiblaVal = 0, needleDeg = null, ringDeg = null, compassAcc = null;
 function applyCompass(){
   const target = (heading == null) ? qiblaVal : (qiblaVal - heading);
   if(needleDeg == null) needleDeg = target;
   else needleDeg += ((target - needleDeg + 540) % 360) - 180; // أقصر طريق، بلا دورة عكسية عند 0
   el("needle").style.transform = "rotate(" + needleDeg + "deg)";
+  // حلقة الجهات: تدور ‎-heading‎ فتبقى «شمال» نحو الشمال الحقيقي، والحروف معتدلة
+  const ringTarget = (heading == null) ? 0 : -heading;
+  if(ringDeg == null) ringDeg = ringTarget;
+  else ringDeg += ((ringTarget - ringDeg + 540) % 360) - 180;
+  el("dialRing").style.transform = "rotate(" + ringDeg + "deg)";
+  document.querySelectorAll(".dial .card-l").forEach(s =>
+    s.style.transform = "translate(-50%,-50%) rotate(" + (-ringDeg) + "deg)");
   // الكعبة على المحيط في نفس اتجاه الإبرة، وتبقى معتدلة: heading=qibla => في الأعلى تمامًا
   el("kaabaMark").style.transform = "translate(-50%,-50%) rotate(" + needleDeg +
     "deg) translateY(-47px) rotate(" + (-needleDeg) + "deg)";
