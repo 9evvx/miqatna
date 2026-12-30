@@ -1118,6 +1118,18 @@ try{
     .web-dl-bar{ transition:none; transform:none; }
     .web-dl-btn{ transition:none; }
   }
+  .web-dl-pill{ position:fixed; left:50%; transform:translateX(-50%);
+    bottom:calc(env(safe-area-inset-bottom,0px) + var(--navH) + 18px); z-index:39;
+    display:flex; align-items:center; gap:7px; padding:9px 18px; border-radius:999px;
+    background:linear-gradient(180deg,#f6d67c,#d9a93f); color:#241a02;
+    font-size:14px; font-weight:800; text-decoration:none; white-space:nowrap;
+    border:1px solid rgba(255,244,196,.75);
+    box-shadow:0 8px 22px rgba(0,0,0,.38), 0 4px 14px rgba(217,169,63,.32);
+    transition:transform .15s; }
+  .web-dl-pill:active{ transform:translateX(-50%) scale(.96); }
+  .web-dl-pill:focus-visible{ outline:2px solid var(--accent2); outline-offset:2px; }
+  body:has(.reader.show) .web-dl-pill{ display:none; }
+  @media (prefers-reduced-motion:reduce){ .web-dl-pill{ transition:none; } }
   .web-welcome-back{ z-index:80; }
   .web-welcome{ z-index:81; max-width:560px; margin:0 auto; background:var(--solid); }
   .web-welcome .big-btn:disabled{ opacity:.55; }
@@ -1224,7 +1236,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.20</div>
+        <div class="credit-ver">نسخة الويب 1.21</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -1625,7 +1637,7 @@ let S = JSON.parse(JSON.stringify(DEFAULTS));
   if(S.cityId === "__loc" && !S.custom) S.cityId = "sfax";
   /* ترحيل 3.25: البلاصة المحفوظة مواقيتها على مرجع معتمديتها؛
      التحديث الفعلي يتم كي تتحمّل بيانات المعتمديات (refreshDelegRef) */
-  if(S.custom && S.custom.delegName && !S.custom.refDeleg) S.custom.refPending = true;
+  if(S.custom && S.custom.delegName) S.custom.refPending = true;
 })();
 /* الثيمات القديمة لم تعد موجودة: أي معرّف مجهول يرجع لملكي منتصف الليل بوضعه الداكن */
 if(["midnight","lavender","obsidian","burgundy","ocean","ivory"].indexOf(S.theme) < 0){ S.theme = "midnight"; S.appearance = "dark"; }
@@ -2609,6 +2621,15 @@ function buildHier(delegs, places){
   for(const x of places) assign(cleanName(x[0]), x[1], x[2], x[3]);
   /* بلايص بمرجع معتمدية صريح، بعضها موش في OSM */
   for(const c of LOCAL_PLACES) assign(c.n, c.la, c.lo, 2);
+  /* البلايص بمعتمدية صريحة تبقى على معتمديتها حتى لو حدود المضلّع
+     حطّتها في معتمدية مجاورة (القرى القريبة من المرادسة ← جبنيانة،
+     والعامرة على معتمديتها وحدها) */
+  for(const c of LOCAL_PLACES){
+    const home = all.find(dd => dd.n === c.delegName && dd.g === c.g);
+    if(!home) continue;
+    for(const dd of all) dd.places = dd.places.filter(x => x.n !== c.n);
+    home.places.push({n:c.n, la:c.la, lo:c.lo, type:2});
+  }
   const govs = GOV_ORDER.filter(g => byGov[g]).map(g => {
     const ds = byGov[g].sort((a,b) => a.n.localeCompare(b.n, "ar"));
     for(const dd of ds) dd.places.sort((a,b) => (a.type-b.type) || a.n.localeCompare(b.n, "ar"));
@@ -2617,12 +2638,14 @@ function buildHier(delegs, places){
   return govs;
 }
 function refreshDelegRef(delegs){
-  if(!S.custom || !S.custom.refPending) return;
-  const d = delegs.find(x => cleanName(x.n) === S.custom.delegName && x.g === S.custom.g);
+  if(!S.custom || !S.custom.delegName) return;
+  const d = delegs.find(x => cleanName(cleanName(x.n)) === cleanName(S.custom.delegName) && x.g === S.custom.g);
   if(!d) return;
-  const rr = d.r || [d.c[0], d.c[1], d.e||0]; S.custom.pla = rr[0]; S.custom.plo = rr[1]; S.custom.el = rr[2] || 0;
+  const rr = d.r || [d.c[0], d.c[1], d.e||0];
+  const changed = S.custom.pla !== rr[0] || S.custom.plo !== rr[1] || (S.custom.el || 0) !== (rr[2] || 0) || !S.custom.refDeleg;
+  S.custom.pla = rr[0]; S.custom.plo = rr[1]; S.custom.el = rr[2] || 0;
   S.custom.refDeleg = true; delete S.custom.refPending;
-  save(); commit(true);
+  if(changed){ save(); commit(true); }
 }
 function ensureHier(){
   if(HIER || hierLoading) return;
@@ -2929,7 +2952,7 @@ function renderSettings(){
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
       <div style="margin-top:14px">
         <p class="cap">ما الجديد في هذا الإصدار</p>
-        <p class="desc">صار للمصحف قسمه الخاص في ميقاتنا، بقراءة أجمل على شاشة كاملة وخط قرآني واضح، وتجدّدت ترويسة الرئيسية مدمجة في صورة المحراب، وصارت أسماء الصلوات والعناوين بخط أوضح وأكثر توازنًا، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
+        <p class="desc">صارت مواقيت الأماكن المحفوظة تُحدَّث على مرجع معتمديتها عند كل فتح، فتتطابق مواقيت القرى التابعة للمعتمدية نفسها، وصار تنزيل التطبيق من الموقع أوضح وأقرب، مع تحسينات في الاستقرار والخفة. ميقاتنا يعمل دون إنترنت.</p>
       </div>
       <div style="margin-top:14px">
         <p class="cap">تثبيت التطبيق على هاتفك</p>
@@ -2945,7 +2968,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.20</div>
+        <div class="credit-ver">نسخة الويب 1.21</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
