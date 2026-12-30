@@ -1236,7 +1236,7 @@ try{
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.22</div>
+        <div class="credit-ver">نسخة الويب 1.23</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
       <div class="socials"><a class="social-link" href="#" data-fb aria-label="فيسبوك" title="فيسبوك"><img src="icon-facebook.png" alt=""></a><a class="social-link" href="#" data-gh aria-label="GitHub" title="GitHub"><img src="icon-github.png" alt=""></a></div>
@@ -2202,9 +2202,23 @@ function tick(){
 }
 
 /* ---------- القبلة ---------- */
-let heading = null, qiblaVal = 0;
+let heading = null, qiblaVal = 0, needleDeg = null, compassAcc = null;
 function applyCompass(){
-  el("needle").style.transform = "rotate(" + ((heading == null) ? qiblaVal : (qiblaVal - heading)) + "deg)";
+  const target = (heading == null) ? qiblaVal : (qiblaVal - heading);
+  if(needleDeg == null) needleDeg = target;
+  else needleDeg += ((target - needleDeg + 540) % 360) - 180; // أقصر طريق، بلا دورة عكسية عند 0
+  el("needle").style.transform = "rotate(" + needleDeg + "deg)";
+}
+function setHeading(h, acc){
+  if(typeof h !== "number" || isNaN(h)) return;
+  h = ((h % 360) + 360) % 360;
+  if(heading != null && Math.abs(((h - heading + 540) % 360) - 180) < 0.4) return;
+  const first = heading == null;
+  // تنعيم دائري خفيف ضد اهتزاز الحساس
+  heading = first ? h : ((heading + (((h - heading + 540) % 360) - 180) * 0.35) + 360) % 360;
+  if(typeof acc === "number" && !isNaN(acc)) compassAcc = acc;
+  if(currentTab === "home") applyCompass();
+  if(first) updateQibla();
 }
 function updateQibla(){
   const c = city();
@@ -2212,21 +2226,31 @@ function updateQibla(){
   el("qiblaDeg").textContent = Math.round(qiblaVal) + "°";
   el("qiblaHint").textContent = "من الشمال باتجاه عقارب الساعة — " + c.n +
     " · المسافة لمكة " + distanceToMakkah(c.la, c.lo) + " كم" +
-    (heading == null ? " · حرّك الهاتف لتعمل البوصلة" : "");
+    (heading == null ? " · حرّك الهاتف لتعمل البوصلة" :
+      (compassAcc != null && compassAcc <= 1 ? " · حرّك الهاتف على شكل 8 لمعايرة البوصلة" : ""));
   applyCompass();
+  try{ if(window.Android && Android.startCompass) Android.startCompass(c.la, c.lo); }catch(e){}
 }
 function initCompass(){
+  // أندرويد: الحساس الأصلي عبر الجسر (اتجاه حقيقي + انحراف مغناطيسي)
+  window.__compassEvent = function(h, acc){ setHeading(h, acc); };
+  try{
+    if(window.Android && Android.startCompass){
+      const c = city(); Android.startCompass(c.la, c.lo); return;
+    }
+  }catch(e){}
   const handler = e => {
     let h = null;
-    if(typeof e.webkitCompassHeading === "number" && e.webkitCompassHeading >= 0 && !isNaN(e.webkitCompassHeading))
-      h = e.webkitCompassHeading;
-    else if(e.absolute && typeof e.alpha === "number" && !isNaN(e.alpha))
-      h = (360 - e.alpha) % 360;
-    if(h == null || currentTab !== "home") return;
-    if(heading != null && Math.abs(((h - heading + 540) % 360) - 180) < 0.6) return;
-    const first = heading == null;
-    heading = h; applyCompass();
-    if(first) updateQibla();
+    if(typeof e.webkitCompassHeading === "number" && e.webkitCompassHeading >= 0 && !isNaN(e.webkitCompassHeading)){
+      h = e.webkitCompassHeading; // iOS: اتجاه مغناطيسي جاهز، عقارب الساعة من الشمال
+      if(typeof e.webkitCompassAccuracy === "number" && e.webkitCompassAccuracy >= 0)
+        compassAcc = e.webkitCompassAccuracy > 25 ? 1 : 3;
+    } else if(e.type === "deviceorientationabsolute" && typeof e.alpha === "number" && !isNaN(e.alpha)){
+      h = (360 - e.alpha) % 360; // alpha عكس عقارب الساعة
+    } else return; // deviceorientation العادي نسبي على أندرويد: لا يُستعمل
+    const so = (screen.orientation && typeof screen.orientation.angle === "number")
+      ? screen.orientation.angle : (typeof window.orientation === "number" ? window.orientation : 0);
+    setHeading(h + so, compassAcc);
   };
   if(typeof DeviceOrientationEvent !== "undefined"){
     if("ondeviceorientationabsolute" in window)
@@ -2976,7 +3000,7 @@ function renderSettings(){
         <div class="credit-rule" aria-hidden="true"></div>
         <div class="credit-powered" dir="ltr">Powered by</div>
         <div class="credit-name" dir="ltr">Ahmed Yassine Mansour</div>
-        <div class="credit-ver">نسخة الويب 1.22</div>
+        <div class="credit-ver">نسخة الويب 1.23</div>
         <div class="credit-osm" dir="ltr">© OpenStreetMap contributors · ODbL</div>
       </div>
     </div></div>
